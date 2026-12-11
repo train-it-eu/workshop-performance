@@ -39,3 +39,8 @@
 
 # debug information files
 *.dwo
+
+# Build and measurement output
+build/
+__pycache__/
+*.bak
