@@ -21,6 +21,31 @@ cmake --preset conan-gcc-16-23
 cmake --build --preset conan-gcc-16-23-relwithdebinfo
 ```
 
+## Demos
+
+Every demo of the presenter notes has a name, `demo 5-hot-cold`: it builds what it needs, picks
+the cores (performance cores, one hardware thread each, never cpu0) and runs.
+
+```bash
+demo                 # every demo, in the order of the slides
+demo 5               # the demos of chapter 5
+demo 5-hot-cold      # build, pin, run; a unique prefix is enough
+demo -n 5-hot-cold   # print the command only
+demo --clang ...     # the Clang build
+```
+
+In VS Code: **Terminal > Run Task > Demo**, then type a part of the slide's title. In a terminal,
+Tab completes the names. The container sets both up; outside it, put the script on the PATH and
+turn on completion once:
+
+```bash
+ln -s "$PWD/exercises/demo" ~/.local/bin/demo
+echo 'eval "$(demo --completion)"' >> ~/.bashrc
+```
+
+The demos are listed in `exercises/demos.json`. After changing them or the slides, `demo --check`
+compares them with the presenter notes, and `demo --vscode` regenerates `.vscode/tasks.json`.
+
 ## Hardware counters
 
 `perf stat` and `perf record` on hardware events need the CPU's counters, and a container gets

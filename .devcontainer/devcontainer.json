@@ -18,9 +18,16 @@
 		"CXX_GCC": "g++-16",
 		"CXX_CLANG": "clang++-23"
 	},
+	// `demo <name>` from any directory: the demos of the presenter notes
+	"remoteEnv": {
+		"PATH": "${containerWorkspaceFolder}/exercises:${containerEnv:PATH}"
+	},
+	// Tracy: its GUI runs on the host and connects to 127.0.0.1, which this forwards in
+	"forwardPorts": [8086],
 	// Google Benchmark is prebuilt in the image for exactly these settings, so this only writes the
 	// CMake presets: conan-gcc-16-23 and conan-clang-23-23, each with a relwithdebinfo build
-	"postCreateCommand": "cd exercises && conan install . -pr gcc16 -s build_type=RelWithDebInfo && conan install . -pr clang23 -s build_type=RelWithDebInfo -s compiler.libcxx=libstdc++11",
+	// and Tab completion of `demo <name>` in every new terminal
+	"postCreateCommand": "echo 'eval \"$(demo --completion)\"' >> ~/.bashrc && cd exercises && conan install . -pr gcc16 -s build_type=RelWithDebInfo && conan install . -pr clang23 -s build_type=RelWithDebInfo -s compiler.libcxx=libstdc++11",
 	// perf for a normal user, and kernel symbols in perf report. A sysctl is not namespaced: this
 	// changes the host's (or the WSL2 VM's) setting until it reboots.
 	"postStartCommand": "sudo sysctl -w kernel.perf_event_paranoid=1 kernel.kptr_restrict=0 || true",

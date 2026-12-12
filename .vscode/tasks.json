@@ -1,0 +1,538 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Rebuild Dev Container",
+      "type": "shell",
+      "command": "code --folder-uri vscode-remote://dev-container+$(echo ${PWD} | sed 's/\\//%2F/g')/.devcontainer/devcontainer.json .",
+      "group": "build",
+      "problemMatcher": [],
+      "isBackground": false
+    },
+    {
+      "label": "Demo",
+      "type": "shell",
+      "command": "${workspaceFolder}/exercises/demo ${input:demo}",
+      "problemMatcher": [],
+      "presentation": {
+        "focus": true,
+        "clear": true
+      }
+    },
+    {
+      "label": "Demo (Clang)",
+      "type": "shell",
+      "command": "${workspaceFolder}/exercises/demo --clang ${input:demo}",
+      "problemMatcher": [],
+      "presentation": {
+        "focus": true,
+        "clear": true
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "demo",
+      "type": "pickString",
+      "description": "The demo (type a part of the slide title)",
+      "options": [
+        {
+          "label": "1-batching  ·  One can be bought with the other",
+          "value": "1-batching"
+        },
+        {
+          "label": "1-latency  ·  Latency is not one number",
+          "value": "1-latency"
+        },
+        {
+          "label": "1-price-list  ·  The price list",
+          "value": "1-price-list"
+        },
+        {
+          "label": "1-deadline  ·  Exercise: Is the deadline met?",
+          "value": "1-deadline"
+        },
+        {
+          "label": "1-deadline-solution  ·  Solution: Is the deadline met?",
+          "value": "1-deadline-solution"
+        },
+        {
+          "label": "2-mystery-slow  ·  The first measurement",
+          "value": "2-mystery-slow"
+        },
+        {
+          "label": "2-clock-cost-solution  ·  The clocks of the standard library",
+          "value": "2-clock-cost-solution"
+        },
+        {
+          "label": "2-strace-clock-cost  ·  What does `steady_clock::now()` do?",
+          "value": "2-strace-clock-cost"
+        },
+        {
+          "label": "2-clock-cost  ·  Exercise: What does the clock cost?",
+          "value": "2-clock-cost"
+        },
+        {
+          "label": "2-tsc-flags  ·  The time stamp counter",
+          "value": "2-tsc-flags"
+        },
+        {
+          "label": "2-perf-stat-mystery  ·  `perf` in three commands",
+          "value": "2-perf-stat-mystery"
+        },
+        {
+          "label": "2-flame-graph  ·  Flame graphs",
+          "value": "2-flame-graph"
+        },
+        {
+          "label": "2-tracy  ·  A timeline, not an average",
+          "value": "2-tracy"
+        },
+        {
+          "label": "2-perf-report-mystery  ·  Solution: Where does the time go?",
+          "value": "2-perf-report-mystery"
+        },
+        {
+          "label": "2-mystery-slow-solution  ·  Solution: Where does the time go?",
+          "value": "2-mystery-slow-solution"
+        },
+        {
+          "label": "2-lying-benchmark-solution  ·  Google Benchmark",
+          "value": "2-lying-benchmark-solution"
+        },
+        {
+          "label": "2-min-time  ·  What the columns mean",
+          "value": "2-min-time"
+        },
+        {
+          "label": "2-lying-benchmark  ·  Exercise: A benchmark that lies",
+          "value": "2-lying-benchmark"
+        },
+        {
+          "label": "2-elision  ·  Step 1: nobody reads the result",
+          "value": "2-elision"
+        },
+        {
+          "label": "2-timing-samples  ·  200 000 calls of the same function",
+          "value": "2-timing-samples"
+        },
+        {
+          "label": "2-first-call  ·  The first call",
+          "value": "2-first-call"
+        },
+        {
+          "label": "2-predictor-sweep  ·  Exercise: The benchmark and the field disagree",
+          "value": "2-predictor-sweep"
+        },
+        {
+          "label": "2-coordinated-omission  ·  Coordinated omission",
+          "value": "2-coordinated-omission"
+        },
+        {
+          "label": "2-slow-replies  ·  Exercise: What does the average hide?",
+          "value": "2-slow-replies"
+        },
+        {
+          "label": "2-slow-replies-solution  ·  Solution: What does the average hide?",
+          "value": "2-slow-replies-solution"
+        },
+        {
+          "label": "3-llvm-mca  ·  `llvm-mca`: the model, run for you",
+          "value": "3-llvm-mca"
+        },
+        {
+          "label": "3-branches  ·  Measuring a branch",
+          "value": "3-branches"
+        },
+        {
+          "label": "3-perf-stat-alarms  ·  TODO capture on the delivery machine",
+          "value": "3-perf-stat-alarms"
+        },
+        {
+          "label": "3-topdown-route  ·  TODO capture on the delivery machine",
+          "value": "3-topdown-route"
+        },
+        {
+          "label": "3-perf-stat-fingerprint  ·  TODO capture on the delivery machine",
+          "value": "3-perf-stat-fingerprint"
+        },
+        {
+          "label": "3-vtune-route  ·  Solution: Four slow programs",
+          "value": "3-vtune-route"
+        },
+        {
+          "label": "4-copy-strings  ·  Small-buffer types",
+          "value": "4-copy-strings"
+        },
+        {
+          "label": "4-clang-tidy  ·  Solution: Remove the hidden copies",
+          "value": "4-clang-tidy"
+        },
+        {
+          "label": "4-branchy-filter-solution  ·  Solution: A filter the branch predictor cannot learn",
+          "value": "4-branchy-filter-solution"
+        },
+        {
+          "label": "4-decode-layer-asm  ·  What one layer compiles to",
+          "value": "4-decode-layer-asm"
+        },
+        {
+          "label": "4-eh-sections  ·  Where the machinery lives",
+          "value": "4-eh-sections"
+        },
+        {
+          "label": "4-front-end-sizes  ·  Hot code, cold code",
+          "value": "4-front-end-sizes"
+        },
+        {
+          "label": "4-multiversioning  ·  Function multiversioning",
+          "value": "4-multiversioning"
+        },
+        {
+          "label": "5-member-order  ·  Ordering the members",
+          "value": "5-member-order"
+        },
+        {
+          "label": "5-pahole  ·  Ordering the members",
+          "value": "5-pahole"
+        },
+        {
+          "label": "5-sample-type  ·  Smaller types",
+          "value": "5-sample-type"
+        },
+        {
+          "label": "5-bitfield  ·  Bit-fields",
+          "value": "5-bitfield"
+        },
+        {
+          "label": "5-hot-cold  ·  Hot and cold members",
+          "value": "5-hot-cold"
+        },
+        {
+          "label": "5-readings  ·  Exercise: A smaller reading",
+          "value": "5-readings"
+        },
+        {
+          "label": "5-readings-solution  ·  Solution: A smaller reading",
+          "value": "5-readings-solution"
+        },
+        {
+          "label": "5-one-field  ·  One member of every element",
+          "value": "5-one-field"
+        },
+        {
+          "label": "5-access-pattern  ·  It depends on the access pattern",
+          "value": "5-access-pattern"
+        },
+        {
+          "label": "5-scene  ·  Exercise: Only the visible ones",
+          "value": "5-scene"
+        },
+        {
+          "label": "5-scene-solution  ·  Solution: Only the visible ones",
+          "value": "5-scene-solution"
+        },
+        {
+          "label": "5-iterate  ·  The state of the heap, again",
+          "value": "5-iterate"
+        },
+        {
+          "label": "5-lookup  ·  Lookup",
+          "value": "5-lookup"
+        },
+        {
+          "label": "5-eytzinger  ·  The layout of a binary search",
+          "value": "5-eytzinger"
+        },
+        {
+          "label": "5-order-book  ·  When the keys are not uniform",
+          "value": "5-order-book"
+        },
+        {
+          "label": "5-by-key  ·  No search at all",
+          "value": "5-by-key"
+        },
+        {
+          "label": "5-sessions  ·  Exercise: The session table",
+          "value": "5-sessions"
+        },
+        {
+          "label": "5-strided  ·  The same data, a different order",
+          "value": "5-strided"
+        },
+        {
+          "label": "5-traverse  ·  Traversing a matrix",
+          "value": "5-traverse"
+        },
+        {
+          "label": "5-multiply  ·  Loop interchange",
+          "value": "5-multiply"
+        },
+        {
+          "label": "5-transpose  ·  Power-of-two sizes",
+          "value": "5-transpose"
+        },
+        {
+          "label": "5-blocking  ·  Blocking",
+          "value": "5-blocking"
+        },
+        {
+          "label": "5-prefetch  ·  Asking early: software prefetch",
+          "value": "5-prefetch"
+        },
+        {
+          "label": "5-batched  ·  Batching: the size of the batch",
+          "value": "5-batched"
+        },
+        {
+          "label": "5-non-temporal  ·  Non-temporal stores",
+          "value": "5-non-temporal"
+        },
+        {
+          "label": "5-huge-pages  ·  Huge pages",
+          "value": "5-huge-pages"
+        },
+        {
+          "label": "5-page-faults  ·  Page faults",
+          "value": "5-page-faults"
+        },
+        {
+          "label": "5-malloc-latency  ·  What does an allocation cost?",
+          "value": "5-malloc-latency"
+        },
+        {
+          "label": "5-per-frame  ·  An allocation in a loop",
+          "value": "5-per-frame"
+        },
+        {
+          "label": "5-reserve-reuse  ·  `reserve()`, and reuse",
+          "value": "5-reserve-reuse"
+        },
+        {
+          "label": "5-sso  ·  The small-buffer optimization",
+          "value": "5-sso"
+        },
+        {
+          "label": "5-pmr  ·  `std::pmr`: measured",
+          "value": "5-pmr"
+        },
+        {
+          "label": "5-cross-thread-free  ·  Freeing on another thread",
+          "value": "5-cross-thread-free"
+        },
+        {
+          "label": "5-jemalloc  ·  Another allocator",
+          "value": "5-jemalloc"
+        },
+        {
+          "label": "5-algorithms-allocate  ·  Which standard algorithms allocate?",
+          "value": "5-algorithms-allocate"
+        },
+        {
+          "label": "5-telemetry-lines  ·  Exercise: The allocations of a hot loop",
+          "value": "5-telemetry-lines"
+        },
+        {
+          "label": "5-telemetry-lines-solution  ·  Solution: The allocations of a hot loop",
+          "value": "5-telemetry-lines-solution"
+        },
+        {
+          "label": "5-syscall-cost  ·  What a system call costs",
+          "value": "5-syscall-cost"
+        },
+        {
+          "label": "5-buffered-writes  ·  Buffered and unbuffered writes",
+          "value": "5-buffered-writes"
+        },
+        {
+          "label": "5-endl  ·  `std::endl`",
+          "value": "5-endl"
+        },
+        {
+          "label": "5-reading-a-file  ·  Reading a file",
+          "value": "5-reading-a-file"
+        },
+        {
+          "label": "5-fsync  ·  `fsync()`",
+          "value": "5-fsync"
+        },
+        {
+          "label": "5-send  ·  Sending over the network",
+          "value": "5-send"
+        },
+        {
+          "label": "5-event-log  ·  Exercise: A log that keeps up",
+          "value": "5-event-log"
+        },
+        {
+          "label": "6-sharing-shared  ·  True sharing: one counter for everybody",
+          "value": "6-sharing-shared"
+        },
+        {
+          "label": "6-sharing-adjacent-padded  ·  False sharing: nothing is shared",
+          "value": "6-sharing-adjacent-padded"
+        },
+        {
+          "label": "6-sharing-padded64  ·  Fix: a cache line per thread",
+          "value": "6-sharing-padded64"
+        },
+        {
+          "label": "6-sharing-local  ·  Fix: do not write the shared line at all",
+          "value": "6-sharing-local"
+        },
+        {
+          "label": "6-line-transfer  ·  Reading is not free either",
+          "value": "6-line-transfer"
+        },
+        {
+          "label": "6-histogram-solution  ·  Solution: A histogram that does not scale",
+          "value": "6-histogram-solution"
+        },
+        {
+          "label": "6-wakeup  ·  When the mutex is taken",
+          "value": "6-wakeup"
+        },
+        {
+          "label": "6-sync-primitives  ·  Measured: one counter, seven ways to protect it",
+          "value": "6-sync-primitives"
+        },
+        {
+          "label": "6-sync-primitives-work  ·  Measured: with private work between two increments",
+          "value": "6-sync-primitives-work"
+        },
+        {
+          "label": "6-lock-free-report  ·  Ask the compiler",
+          "value": "6-lock-free-report"
+        },
+        {
+          "label": "6-spsc  ·  Measured: throughput",
+          "value": "6-spsc"
+        },
+        {
+          "label": "6-seqlock-tsan  ·  Exercise: A configuration read by a hot thread",
+          "value": "6-seqlock-tsan"
+        },
+        {
+          "label": "6-par-crossover  ·  The standard parallel algorithms",
+          "value": "6-par-crossover"
+        },
+        {
+          "label": "6-cores  ·  Not all cores are equal",
+          "value": "6-cores"
+        },
+        {
+          "label": "7-optimizer-map-asm  ·  Inlining, then constants",
+          "value": "7-optimizer-map-asm"
+        },
+        {
+          "label": "7-read-any  ·  Devirtualization",
+          "value": "7-read-any"
+        },
+        {
+          "label": "7-average-volts  ·  The same function, in a `.cpp` and in a header",
+          "value": "7-average-volts"
+        },
+        {
+          "label": "7-inline-missed  ·  What decides whether a call is inlined",
+          "value": "7-inline-missed"
+        },
+        {
+          "label": "7-inline-size  ·  When inlining hurts",
+          "value": "7-inline-size"
+        },
+        {
+          "label": "7-amplify  ·  A reference parameter",
+          "value": "7-amplify"
+        },
+        {
+          "label": "7-mix-versioned  ·  Buffers that may overlap",
+          "value": "7-mix-versioned"
+        },
+        {
+          "label": "7-assume  ·  `[[assume(expr)]]`",
+          "value": "7-assume"
+        },
+        {
+          "label": "7-unreachable  ·  `std::unreachable()`",
+          "value": "7-unreachable"
+        },
+        {
+          "label": "7-helping  ·  \"Helping\" the compiler",
+          "value": "7-helping"
+        },
+        {
+          "label": "7-asking-why  ·  Asking why",
+          "value": "7-asking-why"
+        },
+        {
+          "label": "7-loudness-remarks  ·  Exercise: Make it vectorize",
+          "value": "7-loudness-remarks"
+        },
+        {
+          "label": "7-interposition  ·  Shared libraries: who is being called?",
+          "value": "7-interposition"
+        },
+        {
+          "label": "7-crc8  ·  When it does not matter",
+          "value": "7-crc8"
+        },
+        {
+          "label": "8-rng-latency  ·  Fast on average is not bounded",
+          "value": "8-rng-latency"
+        },
+        {
+          "label": "8-warm-up  ·  Warming up",
+          "value": "8-warm-up"
+        },
+        {
+          "label": "8-wakeup-latency  ·  Waiting for work: sleep or spin",
+          "value": "8-wakeup-latency"
+        },
+        {
+          "label": "8-jitter-solution  ·  Solution: How quiet is this core?",
+          "value": "8-jitter-solution"
+        },
+        {
+          "label": "8-pinned-threads  ·  Pinning threads and interrupts",
+          "value": "8-pinned-threads"
+        },
+        {
+          "label": "8-virtualization  ·  Virtual machines and containers",
+          "value": "8-virtualization"
+        },
+        {
+          "label": "8-gamma-digit  ·  Compute less, or store more?",
+          "value": "8-gamma-digit"
+        },
+        {
+          "label": "8-route  ·  Change the interface, not the function",
+          "value": "8-route"
+        },
+        {
+          "label": "8-gain-benchmark  ·  Performance tests in CI",
+          "value": "8-gain-benchmark"
+        },
+        {
+          "label": "8-callgrind  ·  Counting instructions",
+          "value": "8-callgrind"
+        },
+        {
+          "label": "8-gate  ·  Solution: A gate that fails only on a real regression",
+          "value": "8-gate"
+        },
+        {
+          "label": "8-clock  ·  Metrics built into the system",
+          "value": "8-clock"
+        },
+        {
+          "label": "8-telemetry  ·  Exercise: Run the whole loop",
+          "value": "8-telemetry"
+        },
+        {
+          "label": "8-fade-cost  ·  Solution: Run the whole loop",
+          "value": "8-fade-cost"
+        }
+      ]
+    }
+  ]
+}

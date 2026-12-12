@@ -1,0 +1,388 @@
+#!/usr/bin/env python3
+"""Run a demo of the High-Performance and Low-Latency C++ workshop by its name.
+
+    ./demo                     list every demo, in the order of the slides
+    ./demo 5                   list the demos of chapter 5
+    ./demo 5-hot-cold          build what it needs, pin it, run it
+    ./demo 5-hot               a unique prefix is enough
+    ./demo -n 5-hot-cold       print the command only
+    ./demo --clang 5-hot-cold  the Clang build instead of GCC
+    ./demo --check             every `demo <name>` in the presenter notes exists, and every demo is used
+    ./demo --vscode            rewrite ../.vscode/tasks.json, so "Run Task > Demo" offers the same list
+    eval "$(./demo --completion)"   Tab completes the names in bash (once per shell, or in ~/.bashrc)
+
+The demos live in demos.json, next to this script. A demo names the CMake target it runs, its
+arguments, and how many cores it needs; the script picks those cores (performance cores, one
+hardware thread each, never cpu0), so no command line carries this machine's core numbers.
+"""
+
+import argparse
+import glob
+import json
+import os
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+EX = Path(__file__).resolve().parent
+DEMOS = EX / "demos.json"
+RUN_DIR = EX / "build" / "demo-run"   # where demos write their files (CSV, perf.data, in.tmp)
+
+
+def load_demos():
+    return json.loads(DEMOS.read_text())["demos"]
+
+
+# ---------------------------------------------------------------------------------------------
+# Choosing the cores
+# ---------------------------------------------------------------------------------------------
+
+def read_cpu_list(text):
+    cpus = []
+    for part in text.strip().split(","):
+        if not part:
+            continue
+        if "-" in part:
+            a, b = part.split("-")
+            cpus += range(int(a), int(b) + 1)
+        else:
+            cpus.append(int(part))
+    return cpus
+
+
+def pick_cores(n):
+    """n cores of the fastest kind, one hardware thread each, highest numbers first, never cpu0."""
+    if n <= 0:
+        return []
+    allowed = sorted(os.sched_getaffinity(0))
+    pcores = Path("/sys/devices/cpu_core/cpus")
+    if pcores.exists():
+        allowed = [c for c in allowed if c in set(read_cpu_list(pcores.read_text()))] or allowed
+    taken, picked = set(), []
+    cpu0_siblings = {0}
+    s0 = Path("/sys/devices/system/cpu/cpu0/topology/thread_siblings_list")
+    if s0.exists():
+        cpu0_siblings = set(read_cpu_list(s0.read_text()))
+    for c in sorted(allowed, reverse=True):
+        if c in cpu0_siblings or c in taken:
+            continue
+        sib = Path(f"/sys/devices/system/cpu/cpu{c}/topology/thread_siblings_list")
+        taken |= set(read_cpu_list(sib.read_text())) if sib.exists() else {c}
+        picked.append(c)
+        if len(picked) == n:
+            return sorted(picked)
+    # a small machine: take whatever is left, cpu0 last
+    rest = [c for c in sorted(allowed, reverse=True) if c not in picked]
+    return sorted((picked + rest)[:n])
+
+
+# ---------------------------------------------------------------------------------------------
+# Tools on this machine
+# ---------------------------------------------------------------------------------------------
+
+def newest(pattern, fallback):
+    """The highest-versioned executable on PATH matching e.g. g++-NN."""
+    found = []
+    for d in os.environ.get("PATH", "").split(os.pathsep):
+        for p in glob.glob(os.path.join(d, pattern)):
+            m = re.search(r"-(\d+)$", p)
+            if m and os.access(p, os.X_OK):
+                found.append((int(m.group(1)), os.path.basename(p)))
+    return max(found)[1] if found else fallback
+
+
+def compiler_of(kind, env, driver):
+    """The compiler a command-line demo uses: $CXX_GCC/$CXX_CLANG, else the version of the Conan
+    preset the build uses (so the remarks match the binaries), else the newest one installed."""
+    if os.environ.get(env):
+        return os.environ[env]
+    conf, _ = presets()
+    versions = [int(m.group(1)) for c in conf for m in [re.search(rf"{kind}-(\d+)-\d+$", c["name"])] if m]
+    for v in sorted(versions, reverse=True):
+        if shutil.which(f"{driver}-{v}"):
+            return f"{driver}-{v}"
+    return newest(f"{driver}-*", driver)
+
+
+def benchmark_include(bdir):
+    """Google Benchmark's headers, from the package the build itself uses (Conan's generators)."""
+    for data in sorted(Path(bdir, "generators").glob("benchmark-*-data.cmake")):
+        m = re.search(r'set\(benchmark_PACKAGE_FOLDER_\w+ "([^"]+)"\)', data.read_text())
+        if m:
+            return str(Path(m.group(1)) / "include")
+    return "/usr/include"
+
+
+def jemalloc():
+    out = subprocess.run(["ldconfig", "-p"], capture_output=True, text=True).stdout
+    m = re.search(r"=> (\S*libjemalloc\.so\.2)", out)
+    return m.group(1) if m else "libjemalloc.so.2"
+
+
+def flamegraph_dir():
+    for d in [os.environ.get("FLAMEGRAPH_DIR"), str(Path.home() / "FlameGraph"), "/opt/FlameGraph"]:
+        if d and Path(d, "flamegraph.pl").exists():
+            return d
+    return "FlameGraph-not-found"
+
+
+# ---------------------------------------------------------------------------------------------
+# The build: Conan's CMake presets
+# ---------------------------------------------------------------------------------------------
+
+def presets():
+    """(configure presets, build presets) from CMakeUserPresets.json and the files it includes."""
+    user = EX / "CMakeUserPresets.json"
+    if not user.exists():
+        return [], []
+    conf, build = [], []
+    files = [user] + [EX / inc for inc in json.loads(user.read_text()).get("include", [])]
+    for f in files:
+        if not f.exists():
+            continue
+        data = json.loads(f.read_text())
+        for p in data.get("configurePresets", []):
+            p["_dir"] = f.parent
+            conf.append(p)
+        build += data.get("buildPresets", [])
+    return conf, build
+
+
+def choose_build(compiler):
+    conf, build = presets()
+    conf = [c for c in conf if compiler in c["name"]]
+    if not conf:
+        sys.exit(f"No Conan preset for {compiler}. In {EX} run once:\n"
+                 f"  conan install . -b missing -s build_type=RelWithDebInfo"
+                 + (" -s compiler=clang ..." if compiler == "clang" else "")
+                 + "\n(the devcontainer does it for GCC and Clang when it is created)")
+    def version(c):
+        m = re.search(r"-(\d+)-\d+$", c["name"])
+        return int(m.group(1)) if m else 0
+    cp = max(conf, key=version)
+    bps = [b for b in build if b.get("configurePreset") == cp["name"]]
+    order = {"RelWithDebInfo": 0, "Release": 1}
+    bp = min(bps, key=lambda b: order.get(b.get("configuration"), 2)) if bps else None
+    bdir = Path(cp["binaryDir"].replace("${sourceDir}", str(EX)))
+    if not bdir.is_absolute():
+        bdir = (cp["_dir"] / bdir).resolve()
+    return cp["name"], (bp["name"] if bp else None), (bp or {}).get("configuration", "Release"), bdir
+
+
+def build(targets, compiler, dry):
+    cpreset, bpreset, config, bdir = choose_build(compiler)
+    if not (bdir / "CMakeCache.txt").exists():
+        cmd = ["cmake", "--preset", cpreset]
+        print("+", " ".join(cmd), flush=True)
+        if not dry:
+            subprocess.run(cmd, cwd=EX, check=True, stdout=subprocess.DEVNULL)
+    if targets:
+        cmd = ["cmake", "--build", "--preset", bpreset, "--target", *targets] if bpreset else \
+              ["cmake", "--build", str(bdir), "--config", config, "--target", *targets]
+        print("+", " ".join(cmd), flush=True)
+        if not dry:
+            r = subprocess.run(cmd, cwd=EX, capture_output=True, text=True)
+            if r.returncode:
+                sys.stdout.write(r.stdout[-4000:] + r.stderr[-2000:])
+                sys.exit("build failed")
+    return bdir, config
+
+
+def find_binary(bdir, config, target):
+    hits = [p for p in bdir.rglob(target) if p.is_file() and os.access(p, os.X_OK)
+            and "CMakeFiles" not in p.parts]
+    hits.sort(key=lambda p: (config not in p.parts, -p.stat().st_mtime))
+    return str(hits[0]) if hits else f"{bdir}/<{target} not built>"
+
+
+# ---------------------------------------------------------------------------------------------
+# Commands
+# ---------------------------------------------------------------------------------------------
+
+def command(demo, compiler, dry):
+    targets = demo.get("target", [])
+    targets = [targets] if isinstance(targets, str) else targets
+    bdir, config = build(targets, compiler, dry)
+    cores = pick_cores(demo.get("cores", 1))
+    values = {
+        "bin": shlex.quote(find_binary(bdir, config, targets[0])) if targets else "",
+        "pin": f"taskset -c {','.join(map(str, cores))}" if cores else "",
+        "ex": shlex.quote(str(EX)),
+        "builddir": shlex.quote(str(bdir)),
+        "gcc": compiler_of("gcc", "CXX_GCC", "g++"),
+        "clang": compiler_of("clang", "CXX_CLANG", "clang++"),
+        "clang_tidy": newest("clang-tidy-*", "clang-tidy"),
+        "llvm_mca": newest("llvm-mca-*", "llvm-mca"),
+        "bench_inc": shlex.quote(benchmark_include(bdir)),
+        "jemalloc": jemalloc(),
+        "flamegraph": flamegraph_dir(),
+    }
+    for i, c in enumerate(cores):
+        values[f"c{i}"] = str(c)
+    template = demo.get("run", "{pin} {bin} {args}")
+    values["args"] = demo.get("args", "").format(**values)
+    cmd = template.format(**values)
+    return re.sub(r"  +", " ", cmd).strip()
+
+
+def resolve(name, demos):
+    exact = [d for d in demos if d["id"] == name]
+    if exact:
+        return exact[0]
+    hits = [d for d in demos if d["id"].startswith(name)]
+    if len(hits) == 1:
+        return hits[0]
+    if not hits:
+        hits = [d for d in demos if name.lower() in (d["id"] + " " + d["slide"]).lower()]
+        if len(hits) == 1:
+            return hits[0]
+    if not hits:
+        sys.exit(f"no demo matches '{name}': ./demo lists them")
+    listing(hits)
+    sys.exit(f"'{name}' matches {len(hits)} demos: be more specific")
+
+
+def shown(d):
+    """The demo's command as a person would type it: target names instead of paths."""
+    tgt = d.get("target", "")
+    tgt = tgt if isinstance(tgt, str) else tgt[0]
+    run = d.get("run", "{pin} {bin} {args}")
+    run = run.replace("{pin} ", "").replace("{bin}", tgt).replace("{args}", d.get("args", ""))
+    run = run.replace("{c0} {c1}", "<cores>").replace("{ex}/", "").replace(" -isystem {bench_inc}", "")
+    return re.sub(r"  +", " ", run).strip()
+
+
+def listing(demos):
+    chapter = None
+    for d in demos:
+        ch = d["id"].split("-")[0]
+        if ch != chapter:
+            chapter = ch
+            print(f"\nChapter {ch}")
+        print(f"  {d['id']:<28} {d['slide'][:40]:<40}  {shown(d)}"[:160])
+
+
+# ---------------------------------------------------------------------------------------------
+# --check and --vscode
+# ---------------------------------------------------------------------------------------------
+
+def deck_dir():
+    d = os.environ.get("HPLL_DECK")
+    if d:
+        return Path(d)
+    manifest = EX / "measure" / "manifest.json"
+    if manifest.exists():
+        deck = json.loads(manifest.read_text()).get("deck")
+        if deck:
+            return Path(deck)
+    return Path.home() / "repos/slides/trainings/High-Performance and Low-Latency C++"
+
+
+def check(demos):
+    deck = deck_dir()
+    if not deck.exists():
+        sys.exit(f"deck not found: {deck} (set HPLL_DECK)")
+    used, titles, problems = {}, {}, 0
+    for f in sorted(deck.glob("0*/slides.md")):
+        ch = str(int(f.parent.name[:2]))
+        title = None
+        for n, line in enumerate(f.read_text().splitlines(), 1):
+            if line.startswith("# "):
+                title = line[2:]
+                titles.setdefault(ch, set()).add(title)
+            for m in re.finditer(r"`demo ([0-9]+-[a-z0-9-]+)`", line):
+                used.setdefault(m.group(1), []).append(f"{f.parent.name}/slides.md:{n}")
+    ids = {d["id"] for d in demos}
+    for name, where in sorted(used.items()):
+        if name not in ids:
+            problems += 1
+            print(f"unknown demo '{name}' in {', '.join(where)}")
+    for d in demos:
+        if d["id"] not in used:
+            problems += 1
+            print(f"demo '{d['id']}' is not used by any note")
+        ch = d["id"].split("-")[0]
+        if d["slide"] not in titles.get(ch, set()):
+            problems += 1
+            print(f"demo '{d['id']}': no slide titled '{d['slide']}' in chapter {ch} any more")
+    if len(ids) != len(demos):
+        problems += 1
+        print("duplicate ids in demos.json")
+    print(f"{len(demos)} demos, {len(used)} used in the notes, {problems} problems")
+    return problems == 0
+
+
+def vscode(demos):
+    tasks_file = EX.parent / ".vscode" / "tasks.json"
+    tasks = {"version": "2.0.0", "tasks": [], "inputs": []}
+    if tasks_file.exists():
+        text = re.sub(r"^\s*//.*$", "", tasks_file.read_text(), flags=re.M)
+        tasks = json.loads(text)
+    tasks["tasks"] = [t for t in tasks.get("tasks", []) if not t.get("label", "").startswith("Demo")]
+    tasks["inputs"] = [i for i in tasks.get("inputs", []) if i.get("id") not in ("demo", "demoCompiler")]
+    tasks["tasks"] += [
+        {"label": "Demo", "type": "shell",
+         "command": "${workspaceFolder}/exercises/demo ${input:demo}",
+         "problemMatcher": [], "presentation": {"focus": True, "clear": True}},
+        {"label": "Demo (Clang)", "type": "shell",
+         "command": "${workspaceFolder}/exercises/demo --clang ${input:demo}",
+         "problemMatcher": [], "presentation": {"focus": True, "clear": True}},
+    ]
+    tasks["inputs"].append({
+        "id": "demo", "type": "pickString", "description": "The demo (type a part of the slide title)",
+        "options": [{"label": f"{d['id']}  ·  {d['slide']}", "value": d["id"]} for d in demos]})
+    tasks_file.parent.mkdir(exist_ok=True)
+    tasks_file.write_text(json.dumps(tasks, indent=2, ensure_ascii=False) + "\n")
+    print(f"wrote {tasks_file}: {len(demos)} demos")
+
+
+# Asks `demo --ids` on every Tab, so a demo added to demos.json completes without a new shell.
+COMPLETION = r'''_demo() {
+    local cur=${COMP_WORDS[COMP_CWORD]}
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W "-n --dry-run --clang --check --vscode --ids" -- "$cur"))
+    else
+        COMPREPLY=($(compgen -W "$(demo --ids 2>/dev/null)" -- "$cur"))
+    fi
+}
+complete -F _demo demo'''
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("name", nargs="?")
+    ap.add_argument("-n", "--dry-run", action="store_true", help="print the command, run nothing")
+    ap.add_argument("--clang", action="store_true", help="the Clang build instead of GCC")
+    ap.add_argument("--check", action="store_true", help="compare demos.json with the presenter notes")
+    ap.add_argument("--vscode", action="store_true", help="rewrite ../.vscode/tasks.json")
+    ap.add_argument("--ids", action="store_true", help="print the names only, one per line")
+    ap.add_argument("--completion", action="store_true", help="print the bash completion, for eval")
+    args = ap.parse_args()
+    if args.completion:
+        return print(COMPLETION)
+    demos = load_demos()
+    if args.ids:
+        return print("\n".join(d["id"] for d in demos))
+    if args.check:
+        sys.exit(0 if check(demos) else 1)
+    if args.vscode:
+        return vscode(demos)
+    if not args.name:
+        return listing(demos)
+    if re.fullmatch(r"[0-9]+", args.name):
+        return listing([d for d in demos if d["id"].split("-")[0] == args.name])
+    demo = resolve(args.name, demos)
+    print(f"# {demo['id']}: {demo['slide']}", flush=True)
+    cmd = command(demo, "clang" if args.clang else "gcc", args.dry_run)
+    print(f"$ {cmd}", flush=True)
+    if args.dry_run:
+        return
+    RUN_DIR.mkdir(parents=True, exist_ok=True)
+    sys.exit(subprocess.run(["bash", "-c", cmd], cwd=RUN_DIR).returncode)
+
+
+if __name__ == "__main__":
+    main()
