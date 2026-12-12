@@ -1,6 +1,9 @@
 # The measurements behind the slides of the chapter: one file per section.
 add_benchmark(demo_copies demo_copies.cpp)
 add_benchmark(demo_branches demo_branches.cpp)
+# gcc's identical code folding (-fipa-icf, on at -O2) ignores [[likely]]/[[unlikely]] and merges
+# checksum_likely with checksum_unlikely, so both rows would time one function (GCC bug 106716)
+target_compile_options(demo_branches PRIVATE $<$<CXX_COMPILER_ID:GNU>:-fno-ipa-icf>)
 
 add_benchmark(demo_chains demo_chains.cpp reduce_strict.cpp reduce_fast_math.cpp)
 # Both at -O3, so that the only difference is the permission to reorder floating-point additions.
