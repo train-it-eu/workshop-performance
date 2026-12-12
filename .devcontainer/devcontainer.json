@@ -1,0 +1,39 @@
+// The High-Performance and Low-Latency C++ workshop: compilers, Conan, perf, heaptrack, valgrind,
+// FlameGraph and Google Benchmark's compare.py come with the image (trainiteu/docker-images).
+{
+	"name": "High-Performance and Low-Latency C++",
+	"image": "trainiteu/cpp-performance",
+	// perf needs the kernel's performance counters. With --privileged the container uses the
+	// host's: on native Linux all of them, under WSL2 or Docker Desktop only what Hyper-V passes
+	// through (often none, so perf falls back to software events).
+	"runArgs": [
+		"--privileged",
+		"--cap-add=SYS_ADMIN",
+		"--cap-add=SYS_PTRACE",
+		"--cap-add=PERFMON",
+		"--security-opt=seccomp=unconfined"
+	],
+	"containerEnv": {
+		// the compilers of the image, for exercises/measure/run_all.sh
+		"CXX_GCC": "g++-16",
+		"CXX_CLANG": "clang++-23"
+	},
+	// Google Benchmark is prebuilt in the image for exactly these settings, so this only writes the
+	// CMake presets: conan-gcc-16-23 and conan-clang-23-23, each with a relwithdebinfo build
+	"postCreateCommand": "cd exercises && conan install . -pr gcc16 -s build_type=RelWithDebInfo && conan install . -pr clang23 -s build_type=RelWithDebInfo -s compiler.libcxx=libstdc++11",
+	// perf for a normal user, and kernel symbols in perf report. A sysctl is not namespaced: this
+	// changes the host's (or the WSL2 VM's) setting until it reboots.
+	"postStartCommand": "sudo sysctl -w kernel.perf_event_paranoid=1 kernel.kptr_restrict=0 || true",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-vscode.cpptools-extension-pack",
+				"ms-vscode.cmake-tools"
+			],
+			"settings": {
+				"cmake.sourceDirectory": "${workspaceFolder}/exercises",
+				"cmake.useCMakePresets": "always"
+			}
+		}
+	}
+}
