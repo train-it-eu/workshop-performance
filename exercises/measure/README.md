@@ -11,7 +11,9 @@ This directory re-runs all of it on one machine and puts the new numbers next to
 | `run_all.sh` | records the machine, builds with gcc and clang, runs the entries pinned |
 | `runner.py` | the part of `run_all.sh` that runs the entries; writes `status.jsonl` |
 | `compare.py` | slide value, new value and ratio, per chapter and slide; then what was skipped and why |
-| `results/<host>-<date>/` | `machine.txt`, the build logs, one raw output per command, `status.jsonl` |
+| `compare.py --worklist` | `WORKLIST.md`: what to change on which slide, and the procedure for doing it |
+| `../demo --run-all` | every demo once, as the room sees it; `run_all.sh` calls it after the entries |
+| `results/<host>-<date>/` | `machine.txt`, the build logs, one raw output per command, `status.jsonl`, `demos/`, `WORKLIST.md` |
 
 ## Quick start
 
@@ -21,6 +23,9 @@ cd exercises/measure
 ./run_all.sh                              # the full run
 ./compare.py results/<host>-<date>        # or: --changed, --threshold 0.1, --only '^05-', --json out.json
 ```
+
+A full run ends by writing `results/<host>-<date>/WORKLIST.md`, which is what the run is for:
+see [Applying a run to the slides](#applying-a-run-to-the-slides).
 
 Options of `run_all.sh`:
 
@@ -36,6 +41,8 @@ Options of `run_all.sh`:
 - `--compilers gcc,clang`: either or both (`CXX_GCC`, `CXX_CLANG` choose the executables; the
   defaults are `g++-15` and `clang++-22`, which the slides were measured with)
 - `--results <dir>`, `--dry-run` (print the commands, run nothing)
+- `--no-demos`; `--demos <regex>` to run the matching demos also with `--only` or `--quick`
+  (a full run runs all of them; demo ids are `<chapter>-<name>`, e.g. `'^5-'`)
 
 What needs something this machine lacks is **skipped and reported, never faked**: `perf` without
 hardware counters, root, `strace`, `heaptrack`, `valgrind`, the FlameGraph scripts, jemalloc,
@@ -124,6 +131,32 @@ planned from the first, or split with `--only` (e.g. one chapter per session: `-
 
 A `--quick` run of every entry takes about 45 minutes and is only good for checking that every
 command still runs and every regex still matches.
+
+## Applying a run to the slides
+
+```bash
+./compare.py results/<host>-<date> --worklist          # run_all.sh already did it
+```
+
+`WORKLIST.md` opens with the procedure, so a person or a session that did not write these
+scripts can act on a run, not just start it. In short:
+
+- **A. Values beyond the threshold**, per slide: the old value, the new one rounded the way the
+  slide writes it, and where it lives: a markdown `table`, a ```vega_lite `chart` (the point's
+  label), an `svg:` file, `text` or `code`. An entry is updated as a whole, never one value of
+  it, so a table never mixes two machines; and if the claim of the slide no longer holds, the
+  bullet is rewritten or reported, not just renumbered.
+- **B. TODOs the run resolved**: the entry's comment says what to fill; the `TODO` line becomes
+  a `- Measured:` line.
+- **C.** outputs to read by hand, **D.** what was skipped and why, **E.** the `TODO` notes no
+  script runs (listed in `ignored_notes` of the manifest).
+- **F. Demos**: each demo's status, time and the end of its output, next to the `- Demo:` note
+  that tells the presenter what to point at. A failed demo, one slower than 30 s, or an output
+  that no longer shows what the note says, is fixed in `demos.json` or in the note.
+
+After editing, `./compare.py <results> --accept '<entry ids>'` writes the new values into the
+manifest, so the next run is compared with the slides as they are now; then
+`./compare.py --check-notes` and `../demo --check` must come out clean.
 
 ## Reading the comparison
 

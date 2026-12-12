@@ -9,6 +9,8 @@
     ./demo --clang 5-hot-cold  the Clang build instead of GCC
     ./demo --check             every `demo <name>` in the presenter notes exists, and every demo is used
     ./demo --vscode            rewrite ../.vscode/tasks.json, so "Run Task > Demo" offers the same list
+    ./demo --run-all DIR       run every demo once, unattended: DIR/<id>.txt and DIR/demos.jsonl
+                               (run_all.sh does it; measure/compare.py --worklist reads it)
     eval "$(./demo --completion)"   Tab completes the names in bash (once per shell, or in ~/.bashrc)
 
 The demos live in demos.json, next to this script. A demo names the CMake target it runs, its
@@ -339,11 +341,68 @@ def vscode(demos):
     print(f"wrote {tasks_file}: {len(demos)} demos")
 
 
+# ---------------------------------------------------------------------------------------------
+# --run-all: every demo once, as the room would see it
+# ---------------------------------------------------------------------------------------------
+# A demo is run live, in front of the room, so the delivery machine has to have run each one at
+# least once: it builds, it finishes in a time worth waiting for, and its output is still what
+# the presenter note's "- Demo:" line says to point at. This records all three; judging the third
+# is left to a person (or a session) reading measure/compare.py --worklist, which puts each
+# output next to its note.
+
+SLOW = 30   # seconds: a demo slower than this is flagged as long to run live
+
+
+def run_all(demos, out, only, timeout, compiler):
+    import signal
+    import time
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    status = out / "demos.jsonl"
+    RUN_DIR.mkdir(parents=True, exist_ok=True)
+    failed = 0
+    with status.open("a") as st:
+        for d in demos:
+            if only and not re.search(only, d["id"]):
+                continue
+            rec = {"id": d["id"], "slide": d["slide"], "compiler": compiler}
+            log = out / f"{d['id']}.txt"
+            try:
+                cmd = command(d, compiler, False)
+            except SystemExit as e:                  # build() and choose_build() exit on failure
+                rec.update(status="build-failed", why=str(e.code), seconds=0)
+                log.write_text(f"build failed: {e.code}\n")
+            else:
+                rec["cmd"] = cmd
+                print(f"[{d['id']}] $ {cmd}", flush=True)
+                t0 = time.monotonic()
+                with log.open("w") as f:
+                    f.write(f"$ {cmd}\n")
+                    f.flush()
+                    proc = subprocess.Popen(["bash", "-c", cmd], cwd=RUN_DIR, stdin=subprocess.DEVNULL,
+                                            stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
+                    try:
+                        rc = proc.wait(timeout=timeout)
+                        rec.update(status="ok" if rc == 0 else "failed", rc=rc)
+                    except subprocess.TimeoutExpired:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                        proc.wait()
+                        rec.update(status="timeout", why=f"killed after {timeout} s")
+                rec["seconds"] = round(time.monotonic() - t0, 1)
+            if rec["status"] != "ok":
+                failed += 1
+            print(f"[{d['id']}] {rec['status']} in {rec.get('seconds', 0)} s", flush=True)
+            st.write(json.dumps(rec) + "\n")
+            st.flush()
+    print(f"demos: {failed} not ok; outputs in {out}")
+    return failed
+
+
 # Asks `demo --ids` on every Tab, so a demo added to demos.json completes without a new shell.
 COMPLETION = r'''_demo() {
     local cur=${COMP_WORDS[COMP_CWORD]}
     if [[ $cur == -* ]]; then
-        COMPREPLY=($(compgen -W "-n --dry-run --clang --check --vscode --ids" -- "$cur"))
+        COMPREPLY=($(compgen -W "-n --dry-run --clang --check --vscode --ids --run-all" -- "$cur"))
     else
         COMPREPLY=($(compgen -W "$(demo --ids 2>/dev/null)" -- "$cur"))
     fi
@@ -360,6 +419,9 @@ def main():
     ap.add_argument("--vscode", action="store_true", help="rewrite ../.vscode/tasks.json")
     ap.add_argument("--ids", action="store_true", help="print the names only, one per line")
     ap.add_argument("--completion", action="store_true", help="print the bash completion, for eval")
+    ap.add_argument("--run-all", metavar="DIR", help="run every demo once, unattended, outputs into DIR")
+    ap.add_argument("--only", help="with --run-all: a regex on the demo ids")
+    ap.add_argument("--timeout", type=int, default=600, help="with --run-all: seconds per demo (600)")
     args = ap.parse_args()
     if args.completion:
         return print(COMPLETION)
@@ -370,6 +432,9 @@ def main():
         sys.exit(0 if check(demos) else 1)
     if args.vscode:
         return vscode(demos)
+    if args.run_all:
+        sys.exit(1 if run_all(demos, args.run_all, args.only, args.timeout,
+                              "clang" if args.clang else "gcc") else 0)
     if not args.name:
         return listing(demos)
     if re.fullmatch(r"[0-9]+", args.name):

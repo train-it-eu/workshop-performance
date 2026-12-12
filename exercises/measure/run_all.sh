@@ -1,22 +1,33 @@
 #!/bin/bash
 # Re-measures every number of the workshop's slides: records the machine, builds the exercises
-# with gcc and clang, runs every entry of manifest.json pinned to the chosen cores.
+# with gcc and clang, runs every entry of manifest.json pinned to the chosen cores, then runs
+# every demo of ../demos.json once, as the room would see it.
 #
 #   run_all.sh [--only <regex>] [--quick] [--skip-root] [--cores "<list>"] [--no-build]
-#              [--compilers gcc,clang] [--results <dir>] [--dry-run]
+#              [--compilers gcc,clang] [--results <dir>] [--dry-run] [--no-demos] [--demos <regex>]
 #
-# Then:  ./compare.py results/<host>-<date>
+# Then:  ./compare.py results/<host>-<date> --worklist
 # See README.md for what to set up on the machine first.
+#
+# FOR THE SESSION THAT RUNS THIS (native Ubuntu, bare metal):
+#   The run is not the deliverable; the slides changed by it are. After the run, generate
+#   results/<host>-<date>/WORKLIST.md with compare.py --worklist and work through it: it says,
+#   per slide, which numbers to replace and where they live (table, vega_lite chart, SVG,
+#   prose), which TODOs the run resolved and what each asks for, the notes no script can run,
+#   and each demo's output next to the note telling the presenter what to show. Its first
+#   section is the procedure, including the checks to run before handing over. Edit the
+#   slides; do not commit or push them (Mateusz reviews first).
 set -uo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
 src=$(cd "$here/.." && pwd)
 only="" quick="" skip_root="" cores="" build=1 dry="" compilers="gcc,clang" results=""
+demos=default
 CXX_GCC=${CXX_GCC:-g++-15}
 CXX_CLANG=${CXX_CLANG:-clang++-22}
 export CXX_GCC CXX_CLANG
 
-usage() { sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+usage() { sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 while [[ $# -gt 0 ]]; do
   case $1 in
     --only) only=$2; shift 2 ;;
@@ -27,6 +38,8 @@ while [[ $# -gt 0 ]]; do
     --compilers) compilers=$2; shift 2 ;;
     --results) results=$2; shift 2 ;;
     --dry-run) dry=--dry-run; build=0; shift ;;
+    --no-demos) demos=""; shift ;;
+    --demos) demos=$2; shift 2 ;;
     -h|--help) usage ;;
     *) echo "unknown option: $1" >&2; usage 1 ;;
   esac
@@ -199,5 +212,18 @@ python3 "$here/runner.py" --results "$results" --cores "$cores" --compilers "$co
   --cxx-gcc "$CXX_GCC" --cxx-clang "$CXX_CLANG" \
   ${only:+--only "$only"} $quick $skip_root $dry ${FLAMEGRAPH_DIR:+--flamegraph "$FLAMEGRAPH_DIR"}
 rc=$?
-[[ -z $dry ]] && echo "results: $results   compare with: $here/compare.py $results"
+
+# The demos: every one once, unattended, the way the presenter will run it live. By default only
+# on a full run; with --only, pass --demos <regex on demo ids such as '^5-'> to include them.
+[[ $demos == default ]] && demos=$( [[ -z $only && -z $quick ]] && echo . )
+if [[ -z $dry && -n $demos ]]; then
+  echo "running the demos (outputs: $results/demos)"
+  "$src/demo" --run-all "$results/demos" --only "$demos" || echo "WARNING: some demos failed: see the worklist" >&2
+fi
+
+if [[ -z $dry ]]; then
+  "$here/compare.py" "$results" --worklist > /dev/null
+  echo "results: $results"
+  echo "next:    read $results/WORKLIST.md and apply it to the slides (its first section says how)"
+fi
 exit $rc
