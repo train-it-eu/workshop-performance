@@ -403,11 +403,14 @@ def run_all(demos, out, only, timeout, compiler):
                                             stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
                     try:
                         rc = proc.wait(timeout=timeout)
-                        rec.update(status="ok" if rc == 0 else "failed", rc=rc)
+                        # "exit": the codes that mean the demo showed what it should (TSan exits 66 on a race)
+                        rec.update(status="ok" if rc in d.get("exit", [0]) else "failed", rc=rc)
                     except subprocess.TimeoutExpired:
                         os.killpg(proc.pid, signal.SIGKILL)
                         proc.wait()
-                        rec.update(status="timeout", why=f"killed after {timeout} s")
+                        # "interactive": it waits for a person (a GUI to connect), so running out the clock is expected
+                        rec.update(status="ok" if d.get("interactive") else "timeout",
+                                   why=f"killed after {timeout} s" + (", interactive" if d.get("interactive") else ""))
                 rec["seconds"] = round(time.monotonic() - t0, 1)
             if rec["status"] != "ok":
                 failed += 1

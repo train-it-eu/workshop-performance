@@ -91,21 +91,22 @@ int main(int argc, char* argv[])
     const double value = 90.0 + static_cast<double>(i % 30);
 
     for (int k = 0; k < 64; ++k) sink += static_cast<std::uint64_t>(handler.on_message(id, value));
-    std::uint64_t start = ticks();
+    std::uint64_t start = ticks_fenced();
     sink += static_cast<std::uint64_t>(handler.on_message(id, value));
-    hot.push_back(static_cast<double>(ticks() - start) * ns_per_tick);
+    hot.push_back(static_cast<double>(ticks_fenced() - start) * ns_per_tick);
 
     sink += other_work(memory);
-    start = ticks();
-    sink += static_cast<std::uint64_t>(handler.on_message(any_id(rng), value));
-    cold.push_back(static_cast<double>(ticks() - start) * ns_per_tick);
+    const std::uint64_t cold_id = any_id(rng);
+    start = ticks_fenced();
+    sink += static_cast<std::uint64_t>(handler.on_message(cold_id, value));
+    cold.push_back(static_cast<double>(ticks_fenced() - start) * ns_per_tick);
 
     sink += other_work(memory);
     const std::uint64_t next_id = any_id(rng);
     sink += static_cast<std::uint64_t>(handler.on_message(next_id, value, true));   // the dummy message
-    start = ticks();
+    start = ticks_fenced();
     sink += static_cast<std::uint64_t>(handler.on_message(next_id, value));
-    warmed.push_back(static_cast<double>(ticks() - start) * ns_per_tick);
+    warmed.push_back(static_cast<double>(ticks_fenced() - start) * ns_per_tick);
   }
   report("hot", hot);
   report("cold", cold);

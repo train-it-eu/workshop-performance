@@ -15,6 +15,7 @@ void parallel_for_spawn(std::size_t size, int threads, Body body)
   std::vector<std::jthread> workers;
   for (int t = 1; t < threads; ++t)
     workers.emplace_back([=] {
+      bench::pin_to(t);   // as the pool's threads do: a new thread inherits its creator's one-core mask
       const auto first = chunk * static_cast<std::size_t>(t);
       body(first, t == threads - 1 ? size : first + chunk);
     });

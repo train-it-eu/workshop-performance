@@ -185,8 +185,13 @@ record_machine() {
 
 # ---------------------------------------------------------------------------------------------
 find_toolchain() {
-  local t
+  # $1: gcc or clang. Each compiler takes its own Conan toolchain when there is one (the devcontainer
+  # installs gcc-16-23 and clang-23-23): another compiler's carries that compiler's flags.
+  local t name=${1:-gcc} cxx
   [[ -n ${CONAN_TOOLCHAIN:-} ]] && { echo "$CONAN_TOOLCHAIN"; return; }
+  case $name in gcc) cxx=$CXX_GCC ;; clang) cxx=$CXX_CLANG ;; esac
+  t=$(find "$here/build/conan" "$src/build" -path "*/$name-$("$cxx" -dumpversion | cut -d. -f1)-*/conan_toolchain.cmake" 2>/dev/null | head -1)
+  [[ -n $t ]] && { echo "$t"; return; }
   t=$(find "$here/build/conan" "$src/build" -name conan_toolchain.cmake 2>/dev/null | head -1)
   if [[ -z $t ]]; then
     echo "no Conan toolchain: running conan install for Google Benchmark" >&2
@@ -201,16 +206,25 @@ find_toolchain() {
 
 build_all() {
   local tc name cxx
-  tc=$(find_toolchain) || { echo "conan install failed" >&2; exit 1; }
   for name in ${compilers//,/ }; do
     case $name in gcc) cxx=$CXX_GCC ;; clang) cxx=$CXX_CLANG ;; *) echo "unknown compiler $name" >&2; exit 1 ;; esac
     command -v "$cxx" > /dev/null || { echo "$cxx not found: install it, or set CXX_${name^^}" >&2; exit 1; }
+    tc=$(find_toolchain "$name") || { echo "conan install failed" >&2; exit 1; }
     echo "building with $cxx into build/$name (log: $results/build-$name.log)"
+    # Conan's toolchain says set(CMAKE_CXX_COMPILER "g++-N"), which beats -DCMAKE_CXX_COMPILER: on
+    # 2026-12-14 the whole clang column was a second gcc run. A wrapper sets the compiler after it.
+    mkdir -p "$here/build"
+    printf 'include("%s")\nset(CMAKE_CXX_COMPILER "%s")\n' "$tc" "$(command -v "$cxx")" > "$here/build/$name-toolchain.cmake"
     {
-      cmake -S "$src" -B "$here/build/$name" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$tc" \
+      cmake -S "$src" -B "$here/build/$name" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$here/build/$name-toolchain.cmake" \
             -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_COMPILER="$cxx" &&
       cmake --build "$here/build/$name" -- -k 0     # keep going: one broken target is reported, not fatal
     } > "$results/build-$name.log" 2>&1
+    local got
+    got=$(sed -n 's/^CMAKE_CXX_COMPILER:[A-Z]*=//p' "$here/build/$name/CMakeCache.txt")
+    if [[ $(readlink -f "$(command -v "$got")") != $(readlink -f "$(command -v "$cxx")") ]]; then
+      echo "build/$name was configured with $got, not $cxx: delete build/$name and run again" >&2; exit 1
+    fi
     if [[ $? -ne 0 ]]; then
       echo "WARNING: the $name build has failures; entries using those targets will fail:" >&2
       grep -E '^FAILED:' "$results/build-$name.log" | sed 's/^/  /' >&2

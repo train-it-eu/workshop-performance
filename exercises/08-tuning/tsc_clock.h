@@ -11,6 +11,18 @@
 // It counts ticks, not nanoseconds, so it is calibrated against the steady clock once.
 inline std::uint64_t ticks() { return __rdtsc(); }
 
+// For timing one short call. A bare rdtsc may run before the work ahead of it has finished, so a
+// cache miss still in flight (a dummy message's, say) is charged to the call being timed: on
+// 2026-12-14 that made warm_up's warmed call look 3 times slower than a cold one. The fences keep
+// exactly the call between the two reads, at a cost of a few ns per read.
+inline std::uint64_t ticks_fenced()
+{
+  _mm_lfence();
+  const std::uint64_t t = __rdtsc();
+  _mm_lfence();
+  return t;
+}
+
 inline double nanoseconds_per_tick()
 {
   using clock = std::chrono::steady_clock;

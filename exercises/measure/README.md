@@ -86,6 +86,16 @@ The build needs Google Benchmark from Conan: `run_all.sh` uses an existing
 `exercises/build/*/generators/conan_toolchain.cmake`, or runs `conan install` into
 `build/conan` (run `conan profile detect` once first).
 
+A Conan toolchain file sets `CMAKE_CXX_COMPILER` itself, over any `-D` on the command line, so
+one toolchain shared by both builds made the whole clang column of the 2026-12-14 run gcc
+binaries. `run_all.sh` now picks a toolchain per compiler, wraps it so that the compiler it was
+asked for wins, and stops if a build directory's cache names another compiler: delete that
+`build/<name>` and run again.
+
+Google Benchmark's `benchmark_main` re-executes the program once with address randomization off.
+A tool that works through `LD_PRELOAD` (heaptrack) then traces only the first, short-lived
+process: run it under `setarch -R`, as the manifest does, so that there is no re-exec.
+
 ### Before measuring
 
 ```bash

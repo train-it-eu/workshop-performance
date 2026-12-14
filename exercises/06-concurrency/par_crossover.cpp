@@ -44,6 +44,9 @@ int main()
   const int threads = static_cast<int>(bench::allowed_cpus().size());
   constexpr std::size_t max_size = std::size_t{1} << 24;
   std::vector<float> in(max_size, 0.25f), out(max_size);
+  // TBB starts its workers on the first parallel call, and a new thread inherits its creator's CPU
+  // mask: started after pin_to(0), all of them shared one core (found 2026-12-14, 113% CPU in all).
+  std::transform(std::execution::par, in.data(), in.data() + max_size, out.data(), [](float x) { return x; });
   bench::pin_to(0);
   ForkJoinPool pool(threads);
 
