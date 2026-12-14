@@ -353,8 +353,9 @@ markdown, never commit or push without Mateusz's review).
 7. **Section E: notes the harness does not run.** Do each by hand, as its text says.
 8. **Section F: demos.** Each must have finished, in a time fit to run live, and printed what
    its `- Demo:` note tells the presenter to point at (a column, a row, a warning). Fix the demo
-   in `demos.json` or the note, whichever is wrong; a demo whose numbers disagree with the slide
-   it illustrates is item 2 again.
+   in `demos.json` or the note, whichever is wrong. A demo is shortened to run live (a smaller
+   size, fewer repetitions, `--quick`), so its numbers may differ from the slide's: the slide
+   keeps the full run's numbers (items 2 to 4) and never changes to match a demo.
 9. **Afterwards**, in this order:
    - `./compare.py {results} --accept '<regex of the entry ids you applied>'`: the manifest's
      `slide` values become the new ones, so the next comparison is against the slides as edited
