@@ -3,7 +3,7 @@
 # Solution
 #
 # Builds sensor_report five ways and prints what each build measures.
-#   usage: build_variants.sh [g++-15|clang++-22] [core]
+#   usage: build_variants.sh [g++-N|clang++-N] [core]     (default: the newest released g++-N on the PATH)
 #
 # The steps are what a build system does for you:
 #   LTO   -flto at compile AND link time: the linker hands all seven files to the
@@ -14,7 +14,13 @@
 #         function is hot
 
 set -e
-cxx=${1:-g++-15}
+newest_release() {   # never a trunk snapshot, e.g. Ubuntu 26.04's g++-16 "(experimental)"
+  local c
+  for c in $(compgen -c | grep -E '^g\+\+-[0-9]+$' | sort -uV -r); do
+    "$c" --version | head -1 | grep -qiE 'experimental|prerelease|trunk|git' || { echo "$c"; return; }
+  done
+}
+cxx=${1:-$(newest_release)}
 core=${2:-3}
 src=$(dirname "$(readlink -f "$0")")
 out=$(mktemp -d)

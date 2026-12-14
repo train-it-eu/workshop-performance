@@ -15,6 +15,34 @@ import sys
 import time
 from pathlib import Path
 
+
+def is_release(cxx):
+    """False for a trunk snapshot, e.g. Ubuntu 26.04's g++-16, "16.0.1 20260322 (experimental)"."""
+    try:
+        first = subprocess.run([cxx, "--version"], capture_output=True, text=True).stdout.splitlines()[0]
+    except (OSError, IndexError):
+        return False
+    return not re.search(r"experimental|prerelease|trunk|git", first, re.I)
+
+
+def newest_compiler(prefix):
+    """The newest released `<prefix>N` on the PATH: Train IT always measures on the newest compiler
+    releases, never on a trunk snapshot."""
+    found = set()
+    for d in os.environ.get("PATH", "").split(os.pathsep):
+        try:
+            names = os.listdir(d)
+        except OSError:
+            continue
+        for n in names:
+            m = re.fullmatch(re.escape(prefix) + r"(\d+)", n)
+            if m and os.access(os.path.join(d, n), os.X_OK):
+                found.add(int(m.group(1)))
+    for v in sorted(found, reverse=True):
+        if is_release(f"{prefix}{v}"):
+            return f"{prefix}{v}"
+    return prefix.rstrip("-")
+
 HERE = Path(__file__).resolve().parent
 SRC = HERE.parent
 
@@ -158,8 +186,8 @@ def main():
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--skip-root", action="store_true")
     ap.add_argument("--flamegraph")
-    ap.add_argument("--cxx-gcc", default=os.environ.get("CXX_GCC", "g++-15"))
-    ap.add_argument("--cxx-clang", default=os.environ.get("CXX_CLANG", "clang++-22"))
+    ap.add_argument("--cxx-gcc", default=os.environ.get("CXX_GCC") or newest_compiler("g++-"))
+    ap.add_argument("--cxx-clang", default=os.environ.get("CXX_CLANG") or newest_compiler("clang++-"))
     ap.add_argument("--compilers", default="gcc,clang")
     ap.add_argument("--dry-run", action="store_true", help="print the commands, run nothing")
     ap.add_argument("--estimate", action="store_true",

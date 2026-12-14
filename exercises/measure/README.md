@@ -39,7 +39,8 @@ Options of `run_all.sh`:
   performance cores, never cpu0 or its SMT sibling
 - `--no-build`: reuse `build/gcc` and `build/clang`
 - `--compilers gcc,clang`: either or both (`CXX_GCC`, `CXX_CLANG` choose the executables; the
-  defaults are `g++-15` and `clang++-22`, which the slides were measured with)
+  defaults are the newest *released* `g++-N` and `clang++-N` on the PATH: the slides are always
+  measured with the newest compiler releases, and a trunk snapshot is skipped with a message)
 - `--results <dir>`, `--dry-run` (print the commands, run nothing)
 - `--no-demos`; `--demos <regex>` to run the matching demos also with `--only` or `--quick`
   (a full run runs all of them; demo ids are `<chapter>-<name>`, e.g. `'^5-'`)
@@ -55,13 +56,15 @@ per command, so the commands of the same entry that do not use the missing tool 
 Native Linux on bare metal. Not WSL2 and not an ordinary cloud VM: neither exposes hardware
 performance counters, and a hypervisor takes a core away for milliseconds (the slides measured
 on WSL2 say so in their notes). A rented bare-metal server works (Hetzner AX/EX, OVH bare
-metal, AWS `*.metal`, Equinix Metal); give it a recent Ubuntu.
+metal, AWS `*.metal`, Equinix Metal). The more current the numbers, the better: the newest
+Ubuntu release (an interim one if it is newer than the LTS), fully updated and rebooted before
+the run, with the newest compiler releases (see below).
 
 ### Packages (Ubuntu 24.04 or later)
 
 ```bash
 sudo apt install build-essential cmake ninja-build python3-pip python3-scipy git \
-                 g++-15 clang-22 llvm-22 libc++-22-dev libc++abi-22-dev \
+                 g++-<newest> clang-<newest> llvm-<newest> libc++-<newest>-dev libc++abi-<newest>-dev \
                  linux-tools-$(uname -r) linux-tools-generic \
                  strace valgrind heaptrack libjemalloc2 libtbb-dev numactl \
                  linux-cpupower util-linux
@@ -71,9 +74,13 @@ git clone https://github.com/google/benchmark ~/gbench && pip install -r ~/gbenc
 export GBENCH_COMPARE=~/gbench/tools/compare.py
 ```
 
-If `g++-15` or `clang-22` is not packaged for the release, take them from the
-`ubuntu-toolchain-r/test` PPA and `apt.llvm.org`. Other versions work (`CXX_GCC=g++-14`), but
-then the numbers differ for a second reason, and `machine.txt` records it.
+The slides are measured with the newest released GCC and Clang, never a trunk snapshot. Check
+what the distribution ships: Ubuntu 26.04's `g++-16` is a snapshot ("16.0.1 20260322
+(experimental)"), and so is the PPA's. A GCC release missing from the packages is built from
+the release tarball (`--program-suffix=-<major>`, its `bin` first on the PATH); Clang releases
+come from `apt.llvm.org`. The harness
+picks the highest-numbered `g++-N` and `clang++-N` it finds, so install the newest before a run;
+`CXX_GCC`/`CXX_CLANG` override it, and `machine.txt` records what was used.
 
 The build needs Google Benchmark from Conan: `run_all.sh` uses an existing
 `exercises/build/*/generators/conan_toolchain.cmake`, or runs `conan install` into

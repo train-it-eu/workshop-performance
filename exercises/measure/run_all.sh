@@ -23,8 +23,20 @@ here=$(cd "$(dirname "$0")" && pwd)
 src=$(cd "$here/.." && pwd)
 only="" quick="" skip_root="" cores="" build=1 dry="" compilers="gcc,clang" results=""
 demos=default
-CXX_GCC=${CXX_GCC:-g++-15}
-CXX_CLANG=${CXX_CLANG:-clang++-22}
+# The newest released g++-N and clang++-N on the PATH: Train IT always measures on the newest compiler
+# releases, never on a trunk snapshot (Ubuntu 26.04's g++-16 is one: "16.0.1 20260322 (experimental)").
+newest() {
+  local c
+  for c in $(compgen -c | grep -E "^$1[0-9]+$" | sort -uV -r); do
+    if "$c" --version 2>/dev/null | head -1 | grep -qiE 'experimental|prerelease|trunk|git'; then
+      echo "skipping $c: not a release ($("$c" --version | head -1))" >&2
+    else
+      echo "$c"; return
+    fi
+  done
+}
+CXX_GCC=${CXX_GCC:-$(newest 'g\+\+-')}
+CXX_CLANG=${CXX_CLANG:-$(newest 'clang\+\+-')}
 export CXX_GCC CXX_CLANG
 
 usage() { sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
