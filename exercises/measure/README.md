@@ -141,6 +141,11 @@ command still runs and every regex still matches.
 
 ## Applying a run to the slides
 
+Every chart, table, timing and number on a slide comes from a full run of `run_all.sh` (the long,
+precise one), never from a demo. A demo is what the room sees live: it may run a smaller size,
+fewer repetitions or a `--quick` mode so it finishes in seconds, and its numbers may differ from
+the slide's; the slide does not change to match it.
+
 ```bash
 ./compare.py results/<host>-<date> --worklist          # run_all.sh already did it
 ```

@@ -33,6 +33,10 @@ EX = Path(__file__).resolve().parent
 DEMOS = EX / "demos.json"
 RUN_DIR = EX / "build" / "demo-run"   # where demos write their files (CSV, perf.data, in.tmp)
 
+# perf report and perf script ask Ubuntu's debuginfod server for the symbols of every system library the
+# first time: 20 s of a 1 s report, and longer on a conference Wi-Fi. The demos need only their own symbols.
+os.environ["DEBUGINFOD_URLS"] = ""
+
 
 def load_demos():
     return json.loads(DEMOS.read_text())["demos"]
@@ -122,6 +126,20 @@ def jemalloc():
     out = subprocess.run(["ldconfig", "-p"], capture_output=True, text=True).stdout
     m = re.search(r"=> (\S*libjemalloc\.so\.2)", out)
     return m.group(1) if m else "libjemalloc.so.2"
+
+
+def tracy_dir():
+    """Tracy's sources (the client in public/) and its GUI, installed ahead: never cloned during a demo."""
+    for d in [os.environ.get("TRACY_DIR"), str(Path.home() / "opt" / "tracy"), "/opt/tracy"]:
+        if d and Path(d, "public", "TracyClient.cpp").exists():
+            return d
+    return "tracy-not-found"
+
+
+def vtune():
+    """VTune is on the PATH only after its vars.sh; the demo finds it without that."""
+    return shutil.which("vtune") or next(
+        (p for p in ["/opt/intel/oneapi/vtune/latest/bin64/vtune"] if os.access(p, os.X_OK)), "vtune")
 
 
 def flamegraph_dir():
@@ -221,6 +239,8 @@ def command(demo, compiler, dry):
         "bench_inc": shlex.quote(benchmark_include(bdir)),
         "jemalloc": jemalloc(),
         "flamegraph": flamegraph_dir(),
+        "tracy": shlex.quote(tracy_dir()),
+        "vtune": vtune(),
     }
     for i, c in enumerate(cores):
         values[f"c{i}"] = str(c)

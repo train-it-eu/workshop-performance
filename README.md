@@ -43,7 +43,9 @@ ln -s "$PWD/exercises/demo" ~/.local/bin/demo
 echo 'eval "$(demo --completion)"' >> ~/.bashrc
 ```
 
-The demos are listed in `exercises/demos.json`. After changing them or the slides, `demo --check`
+A demo is shortened to finish in seconds (a smaller size, fewer repetitions, `--quick`), so its
+numbers may differ from the slide's: the slides come from the full measurement of
+`exercises/measure/`, never from a demo. The demos are listed in `exercises/demos.json`. After changing them or the slides, `demo --check`
 compares them with the presenter notes, and `demo --vscode` regenerates `.vscode/tasks.json`.
 
 ## Hardware counters

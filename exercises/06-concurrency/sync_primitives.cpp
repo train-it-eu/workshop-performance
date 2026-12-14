@@ -1,10 +1,13 @@
 // Throughput of one shared counter behind different synchronisation primitives.
-//   taskset -c 6-9 ./sync_primitives [private_work] [thread counts...]
+//   taskset -c 6-9 ./sync_primitives [--quick] [private_work] [thread counts...]
 // private_work: xorshift steps every thread does on its own between two critical sections.
+// --quick: the best of 3 runs of 2 million increments instead of 7 of 8 million, for showing it live
+//   (about 10 times faster); the slides' numbers come from the full run.
 #include "harness.h"
 #include "spinlock.h"
 
 #include <cstdlib>
+#include <string_view>
 #include <mutex>
 #include <print>
 #include <shared_mutex>
@@ -74,9 +77,14 @@ double cas_loop(int threads, std::uint64_t operations)
 
 int main(int argc, char** argv)
 {
-  if (argc > 1) private_work = std::atoi(argv[1]);
+  int first = 1;
+  const bool quick = argc > 1 && std::string_view(argv[1]) == "--quick";
+  if (quick) ++first;
+  const int repetitions = quick ? 3 : 7;
+  const std::uint64_t total_operations = quick ? 2'000'000 : 8'000'000;
+  if (argc > first) private_work = std::atoi(argv[first]);
   std::vector<int> thread_counts;
-  for (int i = 2; i < argc; ++i) thread_counts.push_back(std::atoi(argv[i]));
+  for (int i = first + 1; i < argc; ++i) thread_counts.push_back(std::atoi(argv[i]));
   if (thread_counts.empty()) thread_counts = {1, 2, 3, 4};
 
   struct Row {
@@ -100,8 +108,8 @@ int main(int argc, char** argv)
     std::print("{:>18}", row.name);
     for (const int threads : thread_counts) {
       const std::uint64_t operations =
-        8'000'000 / static_cast<std::uint64_t>(1 + private_work / 4) / static_cast<std::uint64_t>(threads);
-      const double seconds = bench::best_of(7, [&] { return row.run(threads, operations); });
+        total_operations / static_cast<std::uint64_t>(1 + private_work / 4) / static_cast<std::uint64_t>(threads);
+      const double seconds = bench::best_of(repetitions, [&] { return row.run(threads, operations); });
       std::print(" | {:7.1f}", static_cast<double>(operations) * threads / seconds / 1e6);
     }
     std::println("");
