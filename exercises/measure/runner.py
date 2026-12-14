@@ -102,7 +102,11 @@ def detect_capabilities(args, cores):
     if perf:
         r = sh("perf stat -x, -e instructions,cycles true 2>&1")
         out = r.stdout if r else ""
-        if r is None or r.returncode != 0 or "<not supported>" in out or "<not counted>" in out:
+        # A hybrid CPU reports one line per core type (cpu_core/, cpu_atom/, cpu_lowpower/), and the types the
+        # process did not run on say "<not counted>": the counters work if any line of each event has a count.
+        counted = {ev for ev in ("instructions", "cycles")
+                   if re.search(rf"^\d+,[^,]*,[^,\n]*\b{ev}\b", out, re.M)}
+        if r is None or r.returncode != 0 or counted != {"instructions", "cycles"}:
             cap["counters"] = "no hardware counters (perf stat -e instructions fails: virtual machine, or perf_event_paranoid)"
         else:
             cap["counters"] = None

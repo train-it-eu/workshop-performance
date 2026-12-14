@@ -18,6 +18,8 @@
 #   section is the procedure, including the checks to run before handing over. Edit the
 #   slides; do not commit or push them (Mateusz reviews first).
 set -uo pipefail
+# perf and the programs print numbers in the locale (pl_PL: "1 196,72"); the manifest's regexes read the C locale
+export LC_ALL=C
 
 here=$(cd "$(dirname "$0")" && pwd)
 src=$(cd "$here/.." && pwd)

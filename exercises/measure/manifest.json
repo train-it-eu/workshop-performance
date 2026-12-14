@@ -2900,7 +2900,7 @@
      "unit": "%",
      "where": "text",
      "command": "n1024",
-     "regex": "([0-9.]+)% of all branches"
+     "regex": "([0-9.]+)\\s?%\\s+(?:of all branches|branch_miss_rate)"
     },
     {
      "label": "branch-miss share, 1048576 samples",
@@ -2908,7 +2908,7 @@
      "unit": "%",
      "where": "text",
      "command": "n1048576",
-     "regex": "([0-9.]+)% of all branches"
+     "regex": "([0-9.]+)\\s?%\\s+(?:of all branches|branch_miss_rate)"
     }
    ],
    "vague": null,
@@ -3863,7 +3863,7 @@
      "unit": "IPC",
      "where": "code",
      "command": "gcc",
-     "regex": "([0-9.]+)\\s+insn per cycle"
+     "regex": "([0-9.]+)\\s+(?:insn per cycle|instructions\\s+insn_per_cycle)"
     },
     {
      "label": "branch-misses share",
@@ -3871,7 +3871,7 @@
      "unit": "%",
      "where": "code",
      "command": "gcc",
-     "regex": "([0-9.]+)% of all branches"
+     "regex": "([0-9.]+)\\s?%\\s+(?:of all branches|branch_miss_rate)"
     }
    ],
    "vague": null,
@@ -5501,7 +5501,7 @@
      "unit": "IPC",
      "where": "code",
      "command": "gcc",
-     "regex": "([0-9.]+)\\s+insn per cycle"
+     "regex": "([0-9.]+)\\s+(?:insn per cycle|instructions\\s+insn_per_cycle)"
     },
     {
      "label": "branch-misses share",
@@ -5509,7 +5509,7 @@
      "unit": "%",
      "where": "code",
      "command": "gcc",
-     "regex": "([0-9.]+)% of all branches"
+     "regex": "([0-9.]+)\\s?%\\s+(?:of all branches|branch_miss_rate)"
     },
     {
      "label": "seconds time elapsed",
@@ -15707,7 +15707,7 @@
      "unit": "IPC",
      "where": "code",
      "command": "gcc",
-     "regex": "([0-9.]+)\\s+insn per cycle"
+     "regex": "([0-9.]+)\\s+(?:insn per cycle|instructions\\s+insn_per_cycle)"
     }
    ],
    "vague": null,
@@ -15755,7 +15755,7 @@
      "unit": "IPC",
      "where": "code",
      "command": "one_thread",
-     "regex": "([0-9.]+)\\s+insn per cycle"
+     "regex": "([0-9.]+)\\s+(?:insn per cycle|instructions\\s+insn_per_cycle)"
     },
     {
      "label": "instructions per cycle, 4 threads",
@@ -15763,7 +15763,7 @@
      "unit": "IPC",
      "where": "code",
      "command": "four_threads",
-     "regex": "([0-9.]+)\\s+insn per cycle"
+     "regex": "([0-9.]+)\\s+(?:insn per cycle|instructions\\s+insn_per_cycle)"
     },
     {
      "label": "IPC 4 threads / 1 thread (expected below 1)",
