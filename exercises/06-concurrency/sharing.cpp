@@ -1,5 +1,5 @@
 // What a write to a shared cache line costs: N threads, each incrementing a counter.
-//   taskset -c 6-9 ./sharing [layout] [threads]
+//   taskset -c 2-5 ./sharing [layout] [threads]
 // layout: shared, adjacent, padded64, padded128 or local runs only that column (for `perf c2c`);
 //   all (the default) runs all five. threads: only that many threads (default: 1, 2, ..., the
 //   CPUs taskset allows).

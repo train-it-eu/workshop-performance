@@ -2,8 +2,8 @@
 // Built with -O3: gcc uses its full vectorizer cost model only from that level up.
 //
 // Ask the compiler why:
-//   g++-15     -O3 -fopt-info-vec-missed ...
-//   clang++-22 -O2 -Rpass=loop-vectorize -Rpass-missed=loop-vectorize
+//   g++-16     -O3 -fopt-info-vec-missed ...
+//   clang++-23 -O2 -Rpass=loop-vectorize -Rpass-missed=loop-vectorize
 //                  -Rpass-analysis=loop-vectorize ...
 
 #include "../02-measurement/checksum.h"

@@ -1,5 +1,5 @@
 // Throughput of one shared counter behind different synchronisation primitives.
-//   taskset -c 6-9 ./sync_primitives [--quick] [private_work] [thread counts...]
+//   taskset -c 2-5 ./sync_primitives [--quick] [private_work] [thread counts...]
 // private_work: xorshift steps every thread does on its own between two critical sections.
 // --quick: the best of 3 runs of 2 million increments instead of 7 of 8 million, for showing it live
 //   (about 10 times faster); the slides' numbers come from the full run.

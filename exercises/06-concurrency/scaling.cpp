@@ -1,5 +1,5 @@
 // Strong scaling of three workloads: the same total work, split over 1..N threads.
-//   taskset -c 6-9 ./scaling [max_threads] [cpu] [--loop=cpu|memory|shared] [--threads=N]
+//   taskset -c 2-5 ./scaling [max_threads] [cpu] [--loop=cpu|memory|shared] [--threads=N]
 // max_threads: run 1, 2, ..., max_threads threads (default: the CPUs taskset allows).
 // cpu: the time is the CPU time of the slowest thread, not the wall clock: the scaling the
 //   program would show on a machine that runs nothing else. Oversubscription is invisible that way.

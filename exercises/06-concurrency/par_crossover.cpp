@@ -1,5 +1,5 @@
 // When is a parallel loop worth starting? The same loop, sequential and on four threads.
-//   taskset -c 6-9 ./par_crossover
+//   taskset -c 2-5 ./par_crossover
 // The last column is std::transform(std::execution::par, ...). libstdc++ runs it in parallel only
 // when Intel TBB is installed (CMake links TBB::tbb when it finds it); without TBB it compiles to the
 // serial backend and the column is a second sequential one. The program prints which it got.

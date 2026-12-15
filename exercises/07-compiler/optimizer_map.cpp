@@ -1,5 +1,5 @@
 // The examples of the "what an optimizing compiler does" map. Nothing to run: compile with
-//   g++-15 -std=c++23 -O2 -S -masm=intel -o - optimizer_map.cpp
+//   g++-16 -std=c++23 -O2 -S -masm=intel -o - optimizer_map.cpp
 // and read the code generated for each function.
 
 #include <cmath>

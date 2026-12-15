@@ -1,5 +1,5 @@
 // What one log line costs the thread that writes it.
-//   taskset -c 6-7 ./logging
+//   taskset -c 2-3 ./logging
 #include "harness.h"
 #include "spsc_ring.h"
 

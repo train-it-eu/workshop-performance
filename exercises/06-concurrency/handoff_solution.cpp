@@ -5,7 +5,7 @@
 // The indices sit on separate cache lines, the capacity is a power of two, and each side
 // re-reads the other side's index only when its own copy says "full" or "empty".
 //
-//   taskset -c 6-7 ./handoff_solution
+//   taskset -c 2-3 ./handoff_solution
 #include "handoff_measure.h"
 
 #include <bit>

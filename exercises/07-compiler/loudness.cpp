@@ -6,8 +6,8 @@
 // Ask the compiler why, and change as little as possible until it does not. The
 // level it reports may differ in the last digits; nothing else may change.
 //
-//   g++-15     -fopt-info-vec-missed ...
-//   clang++-22 -Rpass=loop-vectorize -Rpass-missed=loop-vectorize
+//   g++-16     -fopt-info-vec-missed ...
+//   clang++-23 -Rpass=loop-vectorize -Rpass-missed=loop-vectorize
 //                  -Rpass-analysis=loop-vectorize ...
 
 #include "adc.h"

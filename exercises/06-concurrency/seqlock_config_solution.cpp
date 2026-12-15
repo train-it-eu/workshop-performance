@@ -10,8 +10,8 @@
 // stores of 64-bit words, which are plain `mov` instructions on x86. They are acquire and release
 // so that a reader that saw a word of a new configuration also sees the odd sequence number.
 //
-//   taskset -c 6-7 ./seqlock_config_solution
-//   taskset -c 6-7 ./seqlock_config_solution_tsan
+//   taskset -c 2-3 ./seqlock_config_solution
+//   taskset -c 2-3 ./seqlock_config_solution_tsan
 #include "seqlock_config_measure.h"
 
 #include <array>

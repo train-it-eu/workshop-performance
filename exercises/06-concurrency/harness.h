@@ -16,7 +16,7 @@
 
 namespace bench {
 
-// The CPUs this process may run on (`taskset -c 6-9 ./program` leaves four).
+// The CPUs this process may run on (`taskset -c 2-5 ./program` leaves four).
 inline std::vector<int> allowed_cpus()
 {
   static const std::vector<int> cpus = [] {

@@ -1,7 +1,7 @@
 // What it costs to touch a cache line after another core touched it.
 // The main thread times one read or one write of `field`, after a helper on another core
 // did nothing, read the field, or wrote it.
-//   taskset -c 6-9 ./line_transfer
+//   taskset -c 2-5 ./line_transfer
 #include "harness.h"
 
 #include <print>

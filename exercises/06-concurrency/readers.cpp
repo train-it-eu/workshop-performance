@@ -1,5 +1,5 @@
 // Read-mostly data: N threads read a 40-byte configuration, one writer replaces it now and then.
-//   taskset -c 6-9 ./readers [updates_per_second]
+//   taskset -c 2-5 ./readers [updates_per_second]
 #include "harness.h"
 #include "seqlock.h"
 #include "spinlock.h"

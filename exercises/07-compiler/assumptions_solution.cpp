@@ -2,7 +2,7 @@
 // Solution
 //
 // Every function is here twice, with and without its assumption, so that one run shows
-// what each assumption buys. Measured with gcc 15 and clang 22 at -O2:
+// what each assumption buys. Measured with gcc 16 and clang 23 at -O2:
 //   limit            nothing: the loop loses its remainder handling, which is code
 //                    that never ran anyway
 //   magnitudes       clang vectorizes the loop (4 times faster), gcc does not. The flag

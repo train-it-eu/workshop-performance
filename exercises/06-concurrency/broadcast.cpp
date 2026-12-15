@@ -1,5 +1,5 @@
 // One producer, several consumers, and one consumer that cannot keep up.
-//   taskset -c 6-9 ./broadcast
+//   taskset -c 2-5 ./broadcast
 #include "broadcast_ring.h"
 #include "harness.h"
 

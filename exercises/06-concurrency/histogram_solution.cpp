@@ -6,7 +6,7 @@
 //   fix 1: give every thread's histogram its own cache line
 //   fix 2: count in a local histogram and write the shared one once
 //
-//   taskset -c 6-9 ./histogram_solution
+//   taskset -c 2-5 ./histogram_solution
 #include "harness.h"
 
 #include <array>

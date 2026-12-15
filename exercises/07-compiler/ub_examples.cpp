@@ -1,5 +1,5 @@
 // Undefined behavior as an optimization licence. Nothing to run: compile with
-//   g++-15 -std=c++23 -O2 -S -masm=intel -o - ub_examples.cpp
+//   g++-16 -std=c++23 -O2 -S -masm=intel -o - ub_examples.cpp
 // and read the code generated for each function.
 
 #include <cmath>

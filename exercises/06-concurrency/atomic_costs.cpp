@@ -1,5 +1,5 @@
 // What the building blocks cost when nobody else wants them: one thread, no contention.
-//   taskset -c 6 ./atomic_costs
+//   taskset -c 2 ./atomic_costs
 #include "spinlock.h"
 
 #include <benchmark/benchmark.h>

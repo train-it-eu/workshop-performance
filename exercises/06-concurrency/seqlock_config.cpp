@@ -7,8 +7,8 @@
 // Decide whether it is correct. `seqlock_config_tsan` is the same program built with
 // -fsanitize=thread: make it run clean, and keep the hot thread as fast as it is now.
 //
-//   taskset -c 6-7 ./seqlock_config
-//   taskset -c 6-7 ./seqlock_config_tsan
+//   taskset -c 2-3 ./seqlock_config
+//   taskset -c 2-3 ./seqlock_config_tsan
 #include "seqlock_config_measure.h"
 
 class LatestConfig {

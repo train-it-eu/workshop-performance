@@ -7,7 +7,7 @@
 // The decoding is independent work, and still four threads decode fewer frames per second
 // than one. Change Statistics so that adding a thread adds throughput. Measure every step.
 //
-//   taskset -c 6-9 ./frame_stats
+//   taskset -c 2-5 ./frame_stats
 #include "frame_stats_measure.h"
 
 #include <mutex>

@@ -41,6 +41,19 @@ level* find_binary(std::vector<level>& book, std::int64_t price)
   return &*it;
 }
 
+// the same search as find_binary, with arithmetic instead of a jump (search.cpp's search_branchless)
+level* find_branchless(std::vector<level>& book, std::int64_t price)
+{
+  level* base = book.data();
+  std::size_t n = book.size();
+  while (n > 1) {
+    const std::size_t half = n / 2;
+    base += (base[half - 1].price > price) * half;
+    n -= half;
+  }
+  return base;
+}
+
 level* find_linear(std::vector<level>& book, std::int64_t price)
 {
   auto it = std::find_if(book.rbegin(), book.rend(),
@@ -62,4 +75,5 @@ void update(benchmark::State& state)
   state.SetLabel(state.range(0) ? "top of book" : "uniform");
 }
 BENCHMARK(update<find_binary>)->ArgName("top_heavy")->Arg(1)->Arg(0);
+BENCHMARK(update<find_branchless>)->ArgName("top_heavy")->Arg(1)->Arg(0);
 BENCHMARK(update<find_linear>)->ArgName("top_heavy")->Arg(1)->Arg(0);

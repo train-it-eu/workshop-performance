@@ -6,7 +6,7 @@
 // Replace its implementation, keeping the interface, so that neither thread can ever make
 // the other one wait. Measure the throughput and the latency of a frame before and after.
 //
-//   taskset -c 6-7 ./handoff
+//   taskset -c 2-3 ./handoff
 #include "handoff_measure.h"
 
 #include <deque>

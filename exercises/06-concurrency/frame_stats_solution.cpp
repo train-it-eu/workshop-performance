@@ -6,7 +6,7 @@
 // Step 2 gives every thread its own line. Each counter has one writer, so a load and a store
 //        replace the locked fetch_add, and totals() adds the lines up when somebody asks.
 //
-//   taskset -c 6-9 ./frame_stats_solution
+//   taskset -c 2-5 ./frame_stats_solution
 #include "frame_stats_measure.h"
 
 #include <memory>

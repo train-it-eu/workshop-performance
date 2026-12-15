@@ -1,5 +1,5 @@
 // What the hot thread pays to read or publish a 40-byte value, with nobody in its way.
-//   taskset -c 6-7 ./hot_thread_costs
+//   taskset -c 2-3 ./hot_thread_costs
 #include "latest_value.h"
 #include "seqlock.h"
 #include "spinlock.h"

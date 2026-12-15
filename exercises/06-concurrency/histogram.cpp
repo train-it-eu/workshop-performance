@@ -6,7 +6,7 @@
 //
 // Make it scale. There are two different fixes: find both, and measure both.
 //
-//   taskset -c 6-9 ./histogram
+//   taskset -c 2-5 ./histogram
 #include "harness.h"
 
 #include <array>

@@ -1,5 +1,5 @@
 // What it costs to hand work to a thread that is asleep, compared to one that is spinning.
-//   taskset -c 6-9 ./wakeup
+//   taskset -c 2-5 ./wakeup
 #include "harness.h"
 
 #include <condition_variable>

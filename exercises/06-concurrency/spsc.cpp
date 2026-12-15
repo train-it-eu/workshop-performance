@@ -1,5 +1,5 @@
 // One producer, one consumer: throughput, and the latency of a single message.
-//   taskset -c 6-9 ./spsc
+//   taskset -c 2-5 ./spsc
 #include "harness.h"
 #include "mutex_queue.h"
 #include "spsc_ring.h"

@@ -873,7 +873,7 @@
    "slide_title": "The time stamp counter",
    "file": "02 - Measuring performance/slides.md",
    "line": 335,
-   "note": "- Measured: `taskset -c 2 ./clock_cost_solution`, its last line: 0.2713 ns, 3.69 GHz",
+   "note": "- Measured: `taskset -c 5 ./clock_cost_solution`, its last line: 0.2713 ns, 3.69 GHz",
    "kind": "program",
    "compilers": [
     "gcc"
@@ -1269,7 +1269,7 @@
    "slide_title": "Step 1: nobody reads the result",
    "file": "02 - Measuring performance/slides.md",
    "line": 1217,
-   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, `unused_result`, gcc 16 and clang 23 `-O2`",
+   "note": "- Measured: `taskset -c 5 ./elision --benchmark_repetitions=5`, `unused_result`, gcc 16 and clang 23 `-O2`",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -1323,7 +1323,7 @@
    "slide_title": "Step 2: the input is a constant",
    "file": "02 - Measuring performance/slides.md",
    "line": 1252,
-   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, `constant_input`, gcc 16 `-O2`, median; clang 23: 0.35 ns",
+   "note": "- Measured: `taskset -c 5 ./elision --benchmark_repetitions=5`, `constant_input`, gcc 16 `-O2`, median; clang 23: 0.35 ns",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -1377,7 +1377,7 @@
    "slide_title": "Step 3: a `volatile` variable",
    "file": "02 - Measuring performance/slides.md",
    "line": 1285,
-   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, `volatile_sink`, gcc 16 `-O2`, median; clang 23: 0.17 ns",
+   "note": "- Measured: `taskset -c 5 ./elision --benchmark_repetitions=5`, `volatile_sink`, gcc 16 `-O2`, median; clang 23: 0.17 ns",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -1431,7 +1431,7 @@
    "slide_title": "Step 4: an empty assembly statement",
    "file": "02 - Measuring performance/slides.md",
    "line": 1354,
-   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, `keep_result`, gcc 16 and clang 23 `-O2`, median",
+   "note": "- Measured: `taskset -c 5 ./elision --benchmark_repetitions=5`, `keep_result`, gcc 16 and clang 23 `-O2`, median",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -1485,7 +1485,7 @@
    "slide_title": "Step 5: all memory may have changed",
    "file": "02 - Measuring performance/slides.md",
    "line": 1388,
-   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, `keep_and_clobber`, gcc 16 and clang 23 `-O2`, median",
+   "note": "- Measured: `taskset -c 5 ./elision --benchmark_repetitions=5`, `keep_and_clobber`, gcc 16 and clang 23 `-O2`, median",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -1539,7 +1539,7 @@
    "slide_title": "The library does not save you either",
    "file": "02 - Measuring performance/slides.md",
    "line": 1469,
-   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, `header_result_only` and `header_both`, gcc 16 `-O2`, median; clang 23 hoists it as well",
+   "note": "- Measured: `taskset -c 5 ./elision --benchmark_repetitions=5`, `header_result_only` and `header_both`, gcc 16 `-O2`, median; clang 23 hoists it as well",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -1602,7 +1602,7 @@
    "slide_title": "The ladder, measured",
    "file": "02 - Measuring performance/slides.md",
    "line": 1493,
-   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, rows in source order (`unused_result` to `do_not_optimize_both`), gcc 16 and clang 23 `-O2`, median; three divisions cannot take a third of a nanosecond",
+   "note": "- Measured: `taskset -c 5 ./elision --benchmark_repetitions=5`, rows in source order (`unused_result` to `do_not_optimize_both`), gcc 16 and clang 23 `-O2`, median; three divisions cannot take a third of a nanosecond",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -2217,7 +2217,7 @@
    "slide_title": "Setup that has to be repeated",
    "file": "02 - Measuring performance/slides.md",
    "line": 1853,
-   "note": "- Measured: `taskset -c 2 ./benchmark_tour --benchmark_filter='^sort_manual_time/64' --benchmark_repetitions=5`, gcc 15 `-O2`, median: 279 ns, the two clock readings included",
+   "note": "- Measured: `taskset -c 5 ./benchmark_tour --benchmark_filter='^sort_manual_time/64' --benchmark_repetitions=5`, gcc 16 `-O2`, median: 260 ns, the two clock readings included",
    "kind": "benchmark",
    "compilers": [
     "gcc"
@@ -2237,7 +2237,7 @@
    "values": [
     {
      "label": "sort_manual_time/64 (note)",
-     "slide": 279,
+     "slide": 260,
      "unit": "ns",
      "where": "text",
      "command": "gcc",
@@ -2475,7 +2475,7 @@
    "slide_title": "The order decides the winner",
    "file": "02 - Measuring performance/slides.md",
    "line": 2108,
-   "note": "- Measured: `taskset -c 2 ./first_call x`, gcc 15 `-O2`, one run (any argument selects the two scenarios)",
+   "note": "- Measured: `taskset -c 5 ./first_call x`, gcc 16 `-O2`, one run (any argument selects the two scenarios)",
    "kind": "program",
    "compilers": [
     "gcc"
@@ -2496,7 +2496,7 @@
    "values": [
     {
      "label": "scenario A",
-     "slide": 37890,
+     "slide": 33715,
      "unit": "ns",
      "where": "code",
      "command": "gcc",
@@ -2504,7 +2504,7 @@
     },
     {
      "label": "scenario B",
-     "slide": 11094,
+     "slide": 10655,
      "unit": "ns",
      "where": "code",
      "command": "gcc",
@@ -2920,7 +2920,7 @@
    "slide_title": "This loop measures throughput",
    "file": "02 - Measuring performance/slides.md",
    "line": 2417,
-   "note": "- Measured: `taskset -c 2 ./stream_or_single --benchmark_filter=phase --benchmark_repetitions=5`, gcc 16 `-O2`, median; clang 23: 8.0 and 18.9 ns",
+   "note": "- Measured: `taskset -c 5 ./stream_or_single --benchmark_filter=phase --benchmark_repetitions=5`, gcc 16 `-O2`, median; clang 23: 8.0 and 18.9 ns",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -3140,7 +3140,7 @@
    "slide_title": "Solution: What does the average hide?",
    "file": "02 - Measuring performance/slides.md",
    "line": 2618,
-   "note": "- Measured: `taskset -c 2 ./slow_replies_solution`, gcc 15 `-O2`, one run; this chart: `replies_before.csv`",
+   "note": "- Measured: `taskset -c 5 ./slow_replies_solution`, gcc 16 `-O2`, one run; this chart: `replies_before.csv`",
    "kind": "program",
    "compilers": [
     "gcc"
@@ -3457,7 +3457,7 @@
    "slide_title": "The same four operations, chained",
    "file": "03 - Classifying the bottleneck/slides.md",
    "line": 408,
-   "note": "- Measured: `taskset -c 3 ilp --benchmark_filter=four_operations`, gcc 16 `-O2`, time per element; clang 23: 0.76 and 2.7 ns",
+   "note": "- Measured: `taskset -c 5 ilp --benchmark_filter=four_operations`, gcc 16 `-O2`, time per element; clang 23: 0.76 and 2.7 ns",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -3529,7 +3529,7 @@
    "slide_title": "Measuring a branch",
    "file": "03 - Classifying the bottleneck/slides.md",
    "line": 764,
-   "note": "- Measured: `taskset -c 3 branches --benchmark_filter='alarms_per_channel<count_alarms>/sorted:./limit:500$'`, gcc 16 and clang 23 `-O2`, time / 262 144 samples",
+   "note": "- Measured: `taskset -c 5 branches --benchmark_filter='alarms_per_channel<count_alarms>/sorted:./limit:500$'`, gcc 16 and clang 23 `-O2`, time / 262 144 samples",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -3601,7 +3601,7 @@
    "slide_title": "Predictable is not the same as rare",
    "file": "03 - Classifying the bottleneck/slides.md",
    "line": 818,
-   "note": "- Measured: `taskset -c 3 branches --benchmark_filter='alarms_per_channel<count_alarms>/sorted:0'`, gcc 16 and clang 23 `-O2`, time / 262 144 samples; taken share = 100 - `limit` / 10",
+   "note": "- Measured: `taskset -c 5 branches --benchmark_filter='alarms_per_channel<count_alarms>/sorted:0'`, gcc 16 and clang 23 `-O2`, time / 262 144 samples; taken share = 100 - `limit` / 10",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -9850,7 +9850,7 @@
    "slide_title": "Auto-vectorization",
    "file": "04 - Optimizing CPU-bound code/slides.md",
    "line": 3037,
-   "note": "- Measured: `demo_simd --benchmark_filter='gain|sum_scalar'`, gcc 15 `-O3`, SSE2",
+   "note": "- Measured: `demo_simd --benchmark_filter='gain|sum_scalar'`, gcc 16 `-O3`, SSE2",
    "kind": "benchmark",
    "compilers": [
     "gcc"
@@ -16088,7 +16088,7 @@
    "slide_title": "How large is a cache line?",
    "file": "06 - Concurrency for performance/slides.md",
    "line": 643,
-   "note": "- Measured: `taskset -c 6-9 ./sharing`, gcc 15, columns \"alignas 64\" and \"alignas 128\": equal within noise here",
+   "note": "- Measured: `taskset -c 2-5 ./sharing`, gcc 16, columns \"alignas 64\" and \"alignas 128\": equal within noise here",
    "kind": "program",
    "compilers": [
     "gcc"
@@ -18110,7 +18110,7 @@
    "slide_title": "The hot thread reads: `try_lock`",
    "file": "06 - Concurrency for performance/slides.md",
    "line": 1961,
-   "note": "- Measured: 12 ns, no contention: `taskset -c 8 ./hot_thread_costs --benchmark_filter='^read_try_lock_spinlock$' --benchmark_repetitions=5`, gcc 15, median",
+   "note": "- Measured: 12 ns, no contention: `taskset -c 5 ./hot_thread_costs --benchmark_filter='^read_try_lock_spinlock$' --benchmark_repetitions=5`, gcc 16, median",
    "kind": "benchmark",
    "compilers": [
     "gcc"
@@ -18148,7 +18148,7 @@
    "slide_title": "When may the old object be deleted?",
    "file": "06 - Concurrency for performance/slides.md",
    "line": 2015,
-   "note": "- Measured: 8 ns, `taskset -c 8 ./hot_thread_costs --benchmark_filter='^read_exchanged_pointer$' --benchmark_repetitions=5`, gcc 15, median",
+   "note": "- Measured: 8 ns, `taskset -c 5 ./hot_thread_costs --benchmark_filter='^read_exchanged_pointer$' --benchmark_repetitions=5`, gcc 16, median",
    "kind": "benchmark",
    "compilers": [
     "gcc"
@@ -18186,7 +18186,7 @@
    "slide_title": "The hot thread writes: double buffer",
    "file": "06 - Concurrency for performance/slides.md",
    "line": 2065,
-   "note": "- Measured: 9 ns per write, `taskset -c 8 ./hot_thread_costs --benchmark_filter='^write_double_buffer$' --benchmark_repetitions=5`, gcc 15, median",
+   "note": "- Measured: 9 ns per write, `taskset -c 5 ./hot_thread_costs --benchmark_filter='^write_double_buffer$' --benchmark_repetitions=5`, gcc 16, median",
    "kind": "benchmark",
    "compilers": [
     "gcc"
@@ -18650,7 +18650,7 @@
    "slide_title": "Solution: A configuration read by a hot thread",
    "file": "06 - Concurrency for performance/slides.md",
    "line": 2419,
-   "note": "- Measured: `taskset -c 6-7 ./seqlock_config` and `./seqlock_config_solution`, gcc 15 `-O2`, ns per read over one 1-second run, provisional",
+   "note": "- Measured: `taskset -c 4,5 ./seqlock_config` and `./seqlock_config_solution`, gcc 16 `-O2`, ns per read over one 1-second run",
    "kind": "program",
    "compilers": [
     "gcc"
@@ -19361,10 +19361,91 @@
      "command": "gcc",
      "regex": "(?m)^\\s*16777216 \\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
      "match": 1
+    },
+    {
+     "label": "tone_map: std::execution::par (TBB), 256 elements",
+     "slide": 19,
+     "unit": "ns",
+     "where": "chart",
+     "command": "gcc",
+     "regex": "(?m)^\\s*256 \\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
+     "match": 1
+    },
+    {
+     "label": "tone_map: std::execution::par (TBB), 1K elements",
+     "slide": 6,
+     "unit": "ns",
+     "where": "chart",
+     "command": "gcc",
+     "regex": "(?m)^\\s*1024 \\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
+     "match": 1
+    },
+    {
+     "label": "tone_map: std::execution::par (TBB), 4K elements",
+     "slide": 3,
+     "unit": "ns",
+     "where": "chart",
+     "command": "gcc",
+     "regex": "(?m)^\\s*4096 \\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
+     "match": 1
+    },
+    {
+     "label": "tone_map: std::execution::par (TBB), 16K elements",
+     "slide": 2,
+     "unit": "ns",
+     "where": "chart",
+     "command": "gcc",
+     "regex": "(?m)^\\s*16384 \\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
+     "match": 1
+    },
+    {
+     "label": "tone_map: std::execution::par (TBB), 64K elements",
+     "slide": 1,
+     "unit": "ns",
+     "where": "chart",
+     "command": "gcc",
+     "regex": "(?m)^\\s*65536 \\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
+     "match": 1
+    },
+    {
+     "label": "tone_map: std::execution::par (TBB), 256K elements",
+     "slide": 1,
+     "unit": "ns",
+     "where": "chart",
+     "command": "gcc",
+     "regex": "(?m)^\\s*262144 \\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
+     "match": 1
+    },
+    {
+     "label": "tone_map: std::execution::par (TBB), 1M elements",
+     "slide": 1,
+     "unit": "ns",
+     "where": "chart",
+     "command": "gcc",
+     "regex": "(?m)^\\s*1048576 \\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
+     "match": 1
+    },
+    {
+     "label": "tone_map: std::execution::par (TBB), 4M elements",
+     "slide": 1,
+     "unit": "ns",
+     "where": "chart",
+     "command": "gcc",
+     "regex": "(?m)^\\s*4194304 \\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
+     "match": 1
+    },
+    {
+     "label": "tone_map: std::execution::par (TBB), 16M elements",
+     "slide": 1,
+     "unit": "ns",
+     "where": "chart",
+     "command": "gcc",
+     "regex": "(?m)^\\s*16777216 \\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
+     "match": 1
     }
    ],
    "vague": null,
-   "comment": "par_crossover prints 'scale (cheap)' first (match 0) and 'tone_map (expensive)' second (match 1); one run, best of 7 inside the program; values for columns 1 to 3. The chart's 4th series, std par (TBB), is on the slide but not in this entry yet. The text slide after the charts quotes crossovers: read them off the new table."
+   "comment": "par_crossover prints 'scale (cheap)' first (match 0) and 'tone_map (expensive)' second (match 1); one run, best of 7 inside the program; values for all four columns, std par (TBB) included. The text slide after the charts quotes crossovers: read them off the new table."
   },
   {
    "id": "06-when-is-a-parallel-loop-worth-starting-2",
@@ -19633,10 +19714,91 @@
      "command": "gcc",
      "regex": "(?m)^\\s*16777216 \\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
      "match": 0
+    },
+    {
+     "label": "scale: std::execution::par (TBB), 256 elements",
+     "slide": 18,
+     "unit": "ns",
+     "where": "chart",
+     "command": "gcc",
+     "regex": "(?m)^\\s*256 \\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
+     "match": 0
+    },
+    {
+     "label": "scale: std::execution::par (TBB), 1K elements",
+     "slide": 5,
+     "unit": "ns",
+     "where": "chart",
+     "command": "gcc",
+     "regex": "(?m)^\\s*1024 \\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
+     "match": 0
+    },
+    {
+     "label": "scale: std::execution::par (TBB), 4K elements",
+     "slide": 2,
+     "unit": "ns",
+     "where": "chart",
+     "command": "gcc",
+     "regex": "(?m)^\\s*4096 \\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
+     "match": 0
+    },
+    {
+     "label": "scale: std::execution::par (TBB), 16K elements",
+     "slide": 1,
+     "unit": "ns",
+     "where": "chart",
+     "command": "gcc",
+     "regex": "(?m)^\\s*16384 \\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
+     "match": 0
+    },
+    {
+     "label": "scale: std::execution::par (TBB), 64K elements",
+     "slide": 0.431,
+     "unit": "ns",
+     "where": "chart",
+     "command": "gcc",
+     "regex": "(?m)^\\s*65536 \\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
+     "match": 0
+    },
+    {
+     "label": "scale: std::execution::par (TBB), 256K elements",
+     "slide": 0.292,
+     "unit": "ns",
+     "where": "chart",
+     "command": "gcc",
+     "regex": "(?m)^\\s*262144 \\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
+     "match": 0
+    },
+    {
+     "label": "scale: std::execution::par (TBB), 1M elements",
+     "slide": 0.269,
+     "unit": "ns",
+     "where": "chart",
+     "command": "gcc",
+     "regex": "(?m)^\\s*1048576 \\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
+     "match": 0
+    },
+    {
+     "label": "scale: std::execution::par (TBB), 4M elements",
+     "slide": 0.27,
+     "unit": "ns",
+     "where": "chart",
+     "command": "gcc",
+     "regex": "(?m)^\\s*4194304 \\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
+     "match": 0
+    },
+    {
+     "label": "scale: std::execution::par (TBB), 16M elements",
+     "slide": 0.287,
+     "unit": "ns",
+     "where": "chart",
+     "command": "gcc",
+     "regex": "(?m)^\\s*16777216 \\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*\\|\\s*(-?[0-9.]+)",
+     "match": 0
     }
    ],
    "vague": null,
-   "comment": "par_crossover prints 'scale (cheap)' first (match 0) and 'tone_map (expensive)' second (match 1); one run, best of 7 inside the program; values for columns 1 to 3. The chart's 4th series, std par (TBB), is on the slide but not in this entry yet. The text slide after the charts quotes crossovers: read them off the new table."
+   "comment": "par_crossover prints 'scale (cheap)' first (match 0) and 'tone_map (expensive)' second (match 1); one run, best of 7 inside the program; values for all four columns, std par (TBB) included. The text slide after the charts quotes crossovers: read them off the new table."
   },
   {
    "id": "06-when-is-a-parallel-loop-worth-starting-3",
@@ -23893,7 +24055,7 @@
    "slide_title": "Simultaneous multithreading",
    "file": "08 - Tuning and trade-offs/slides.md",
    "line": 558,
-   "note": "- TODO on the delivery machine (SMT on): `taskset -c 11 jitter_solution`, alone and with a busy loop on the sibling of core 11 (`thread_siblings_list`)",
+   "note": "- TODO on a machine with SMT on: `taskset -c <cpu> jitter_solution`, alone and with a busy loop on its sibling (`thread_siblings_list`)",
    "kind": "program",
    "compilers": [
     "gcc"
@@ -24383,7 +24545,7 @@
    "slide_title": "Change the interface, not the function",
    "file": "08 - Tuning and trade-offs/slides.md",
    "line": 1079,
-   "note": "- Measured: `taskset -c 11 tradeoffs --benchmark_filter=route --benchmark_repetitions=7`, median, gcc 15",
+   "note": "- Measured: `taskset -c 5 tradeoffs --benchmark_filter=route --benchmark_repetitions=7`, median, gcc 16",
    "kind": "benchmark",
    "compilers": [
     "gcc"
@@ -24500,7 +24662,7 @@
    "slide_title": "Comparing two runs",
    "file": "08 - Tuning and trade-offs/slides.md",
    "line": 1287,
-   "note": "- Measured: the two commands on the slide, three times, under `taskset -c 11`, gcc 15; the change of the median and the p-value `compare.py` prints",
+   "note": "- Measured: the two commands on the slide, three times, under `taskset -c 5`, gcc 16; the change of the median and the p-value `compare.py` prints",
    "kind": "script",
    "compilers": [
     "gcc"
@@ -24518,12 +24680,28 @@
      "format": "text",
      "pin": true,
      "runs": 1
+    },
+    {
+     "name": "neighbor",
+     "compiler": "gcc",
+     "cmd": "bash -c 'for i in 1 2 3; do (sleep 7; exec timeout 10 sh -c \"while :; do :; done\") & \"$0\" --benchmark_filter=\"baseline|regressed\" --benchmark_repetitions=10 --benchmark_out={out}/{id}.neighbor$i.json --benchmark_out_format=json >/dev/null; wait; python3 \"${GBENCH_COMPARE:-compare.py}\" -a filters {out}/{id}.neighbor$i.json baseline regressed; done' {bin}/08-tuning/gain_benchmark 2>&1",
+     "format": "text",
+     "pin": true,
+     "runs": 1
+    },
+    {
+     "name": "interleaved",
+     "compiler": "gcc",
+     "cmd": "bash -c 'for i in 1 2 3; do (sleep 7; exec timeout 10 sh -c \"while :; do :; done\") & \"$0\" --benchmark_filter=\"baseline|regressed\" --benchmark_repetitions=10 --benchmark_enable_random_interleaving=true --benchmark_out={out}/{id}.interleaved$i.json --benchmark_out_format=json >/dev/null; wait; python3 \"${GBENCH_COMPARE:-compare.py}\" -a filters {out}/{id}.interleaved$i.json baseline regressed; done' {bin}/08-tuning/gain_benchmark 2>&1",
+     "format": "text",
+     "pin": true,
+     "runs": 1
     }
    ],
    "values": [
     {
-     "label": "try 1 median time change",
-     "slide": -3.5,
+     "label": "quiet, try 1, Time",
+     "slide": 11.2,
      "unit": "%",
      "where": "table",
      "command": "gcc",
@@ -24532,8 +24710,8 @@
      "scale": 100
     },
     {
-     "label": "try 1 U-test p-value",
-     "slide": 0.97,
+     "label": "quiet, try 1, p",
+     "slide": 0.0002,
      "unit": "p",
      "where": "table",
      "command": "gcc",
@@ -24541,8 +24719,8 @@
      "match": 0
     },
     {
-     "label": "try 2 median time change",
-     "slide": 37.9,
+     "label": "quiet, try 2, Time",
+     "slide": 11.2,
      "unit": "%",
      "where": "table",
      "command": "gcc",
@@ -24551,7 +24729,7 @@
      "scale": 100
     },
     {
-     "label": "try 2 U-test p-value",
+     "label": "quiet, try 2, p",
      "slide": 0.0002,
      "unit": "p",
      "where": "table",
@@ -24560,8 +24738,8 @@
      "match": 1
     },
     {
-     "label": "try 3 median time change",
-     "slide": 13.9,
+     "label": "quiet, try 3, Time",
+     "slide": 11.1,
      "unit": "%",
      "where": "table",
      "command": "gcc",
@@ -24570,11 +24748,185 @@
      "scale": 100
     },
     {
-     "label": "try 3 U-test p-value",
-     "slide": 0.0004,
+     "label": "quiet, try 3, p",
+     "slide": 0.0002,
      "unit": "p",
      "where": "table",
      "command": "gcc",
+     "regex": "_pvalue\\s+([0-9.]+)",
+     "match": 2
+    },
+    {
+     "label": "a neighbor on the core, try 1, Time",
+     "slide": 122,
+     "unit": "%",
+     "where": "table",
+     "command": "neighbor",
+     "regex": "_median\\s+([-+]?[0-9.]+)",
+     "match": 0,
+     "scale": 100
+    },
+    {
+     "label": "a neighbor on the core, try 1, CPU",
+     "slide": 11.4,
+     "unit": "%",
+     "where": "table",
+     "command": "neighbor",
+     "regex": "_median\\s+[-+]?[0-9.]+\\s+([-+]?[0-9.]+)",
+     "match": 0,
+     "scale": 100
+    },
+    {
+     "label": "a neighbor on the core, try 1, p",
+     "slide": 0.0004,
+     "unit": "p",
+     "where": "table",
+     "command": "neighbor",
+     "regex": "_pvalue\\s+([0-9.]+)",
+     "match": 0
+    },
+    {
+     "label": "a neighbor on the core, try 2, Time",
+     "slide": 123,
+     "unit": "%",
+     "where": "table",
+     "command": "neighbor",
+     "regex": "_median\\s+([-+]?[0-9.]+)",
+     "match": 1,
+     "scale": 100
+    },
+    {
+     "label": "a neighbor on the core, try 2, CPU",
+     "slide": 11.5,
+     "unit": "%",
+     "where": "table",
+     "command": "neighbor",
+     "regex": "_median\\s+[-+]?[0-9.]+\\s+([-+]?[0-9.]+)",
+     "match": 1,
+     "scale": 100
+    },
+    {
+     "label": "a neighbor on the core, try 2, p",
+     "slide": 0.0004,
+     "unit": "p",
+     "where": "table",
+     "command": "neighbor",
+     "regex": "_pvalue\\s+([0-9.]+)",
+     "match": 1
+    },
+    {
+     "label": "a neighbor on the core, try 3, Time",
+     "slide": 122,
+     "unit": "%",
+     "where": "table",
+     "command": "neighbor",
+     "regex": "_median\\s+([-+]?[0-9.]+)",
+     "match": 2,
+     "scale": 100
+    },
+    {
+     "label": "a neighbor on the core, try 3, CPU",
+     "slide": 11.5,
+     "unit": "%",
+     "where": "table",
+     "command": "neighbor",
+     "regex": "_median\\s+[-+]?[0-9.]+\\s+([-+]?[0-9.]+)",
+     "match": 2,
+     "scale": 100
+    },
+    {
+     "label": "a neighbor on the core, try 3, p",
+     "slide": 0.0004,
+     "unit": "p",
+     "where": "table",
+     "command": "neighbor",
+     "regex": "_pvalue\\s+([0-9.]+)",
+     "match": 2
+    },
+    {
+     "label": "a neighbor, interleaved, try 1, Time",
+     "slide": -4.37,
+     "unit": "%",
+     "where": "table",
+     "command": "interleaved",
+     "regex": "_median\\s+([-+]?[0-9.]+)",
+     "match": 0,
+     "scale": 100
+    },
+    {
+     "label": "a neighbor, interleaved, try 1, CPU",
+     "slide": 11.1,
+     "unit": "%",
+     "where": "table",
+     "command": "interleaved",
+     "regex": "_median\\s+[-+]?[0-9.]+\\s+([-+]?[0-9.]+)",
+     "match": 0,
+     "scale": 100
+    },
+    {
+     "label": "a neighbor, interleaved, try 1, p",
+     "slide": 0.273,
+     "unit": "p",
+     "where": "table",
+     "command": "interleaved",
+     "regex": "_pvalue\\s+([0-9.]+)",
+     "match": 0
+    },
+    {
+     "label": "a neighbor, interleaved, try 2, Time",
+     "slide": -4.25,
+     "unit": "%",
+     "where": "table",
+     "command": "interleaved",
+     "regex": "_median\\s+([-+]?[0-9.]+)",
+     "match": 1,
+     "scale": 100
+    },
+    {
+     "label": "a neighbor, interleaved, try 2, CPU",
+     "slide": 11.2,
+     "unit": "%",
+     "where": "table",
+     "command": "interleaved",
+     "regex": "_median\\s+[-+]?[0-9.]+\\s+([-+]?[0-9.]+)",
+     "match": 1,
+     "scale": 100
+    },
+    {
+     "label": "a neighbor, interleaved, try 2, p",
+     "slide": 0.273,
+     "unit": "p",
+     "where": "table",
+     "command": "interleaved",
+     "regex": "_pvalue\\s+([0-9.]+)",
+     "match": 1
+    },
+    {
+     "label": "a neighbor, interleaved, try 3, Time",
+     "slide": 11.1,
+     "unit": "%",
+     "where": "table",
+     "command": "interleaved",
+     "regex": "_median\\s+([-+]?[0-9.]+)",
+     "match": 2,
+     "scale": 100
+    },
+    {
+     "label": "a neighbor, interleaved, try 3, CPU",
+     "slide": 11.1,
+     "unit": "%",
+     "where": "table",
+     "command": "interleaved",
+     "regex": "_median\\s+[-+]?[0-9.]+\\s+([-+]?[0-9.]+)",
+     "match": 2,
+     "scale": 100
+    },
+    {
+     "label": "a neighbor, interleaved, try 3, p",
+     "slide": 0.104,
+     "unit": "p",
+     "where": "table",
+     "command": "interleaved",
      "regex": "_pvalue\\s+([0-9.]+)",
      "match": 2
     },
@@ -24587,7 +24939,7 @@
     }
    ],
    "vague": null,
-   "comment": "The slide's two commands, three times, pinned. Needs Google Benchmark's tools/compare.py (with scipy) in $GBENCH_COMPARE. Regexes unverified: compare.py is not installed on the development machine. The +10.6% instruction count of the note comes from gain_instructions and is not compared."
+   "comment": "Three experiments of three tries, pinned to one core: quiet; with a busy loop started on the same core 7 s into the 14 s run (the neighbor a shared CI runner has); the same with --benchmark_enable_random_interleaving. The slide shows ranges per experiment. The +10.6% instruction count of the note comes from gain_instructions and is not compared."
   },
   {
    "id": "08-solution-a-gate-that-fails-only-on-a-real-regression",
@@ -24809,7 +25161,7 @@
    "slide_title": "Exercise: Run the whole loop",
    "file": "08 - Tuning and trade-offs/slides.md",
    "line": 1579,
-   "note": "- Measured: `taskset -c 11,12 telemetry 10000 100 11 12`, gcc 15; the average: the best of the 5 runs of `measure_passes.sh`",
+   "note": "- Measured: `taskset -c 4,5 telemetry 10000 100 5 4`, gcc 16; the average: the best of the 5 runs of `measure_passes.sh`",
    "kind": "script",
    "compilers": [
     "gcc"
@@ -24872,7 +25224,7 @@
    "slide_title": "Solution: Run the whole loop",
    "file": "08 - Tuning and trade-offs/slides.md",
    "line": 1725,
-   "note": "- TODO on the delivery machine: `perf record -g taskset -c 11,12 telemetry_pass2 10000 100 11 12`, its flame graph in place of this table",
+   "note": "- Measured: `taskset -c 4,5 perf record --call-graph dwarf ./telemetry_pass2 10000 100 4 5`, then `perf script --no-inline | stackcollapse-perf.pl | flamegraph.pl`, cut to `Service::process()`, gcc 16",
    "kind": "perf",
    "compilers": [
     "gcc"
@@ -24888,7 +25240,7 @@
     {
      "name": "gcc",
      "compiler": "gcc",
-     "cmd": "bash -c 'perf record -g -o {out}/{id}.perf.data taskset -c {core0},{core1} {bin}/08-tuning/capstone/solution/telemetry_pass2 10000 100 {core0} {core1} >/dev/null; perf script -i {out}/{id}.perf.data | {flamegraph}/stackcollapse-perf.pl > {out}/{id}.folded && {flamegraph}/flamegraph.pl {out}/{id}.folded > {out}/{id}.svg && perf report -i {out}/{id}.perf.data --no-children --stdio --percent-limit 2 2>/dev/null | head -60'",
+     "cmd": "bash -c 'taskset -c {core0},{core1} perf record --call-graph dwarf -o {out}/{id}.perf.data {bin}/08-tuning/capstone/solution/telemetry_pass2 10000 100 {core0} {core1} >/dev/null; perf script --no-inline -i {out}/{id}.perf.data | {flamegraph}/stackcollapse-perf.pl > {out}/{id}.folded && {flamegraph}/flamegraph.pl {out}/{id}.folded > {out}/{id}.svg && grep \";Service::process\" {out}/{id}.folded | sed \"s/^.*;main;Service::process/Service::process/; s/std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >/std::string/g; s/@@GLIBC[^;]*//g\" | {flamegraph}/flamegraph.pl --title \"Service::process() after pass 2\" --subtitle \"perf record --call-graph dwarf, gcc 16 -O2\" --width 1200 --fontsize 14 --minwidth 3 --hash --colors java > {out}/{id}.process.svg && perf report -i {out}/{id}.perf.data --no-children --stdio --percent-limit 2 2>/dev/null | head -60'",
      "format": "text",
      "pin": false,
      "runs": 1
@@ -24896,7 +25248,7 @@
     {
      "name": "callgrind",
      "compiler": "gcc",
-     "cmd": "bash -c 'valgrind --tool=callgrind --callgrind-out-file={out}/{id}.callgrind --toggle-collect=\"Service::process*\" {bin}/08-tuning/capstone/solution/telemetry_pass2 10000 3 >/dev/null 2>&1; callgrind_annotate --inclusive=yes {out}/{id}.callgrind | head -40'",
+     "cmd": "bash -c 'valgrind --tool=callgrind --callgrind-out-file={out}/{id}.callgrind --toggle-collect=\"Service::process*\" {bin}/08-tuning/capstone/solution/telemetry_pass2 10000 3 >/dev/null 2>&1; callgrind_annotate --inclusive=yes {out}/{id}.callgrind | grep -E \"PROGRAM TOTALS|parse\\.cpp:parse_batch|aggregate\\.cpp:Aggregator::add|registry\\.cpp:DeviceRegistry::lookup|operator (new|delete)\"'",
      "format": "text",
      "pin": true,
      "runs": 1
@@ -24905,35 +25257,38 @@
    "values": [
     {
      "label": "parse_batch() share (callgrind)",
-     "slide": 63,
+     "slide": 58,
      "unit": "%",
      "where": "table",
-     "command": "callgrind"
+     "command": "callgrind",
+     "regex": "\\(\\s*([0-9.]+)%\\)\\s+\\S*parse\\.cpp:parse_batch"
     },
     {
      "label": "Aggregator::add() share (callgrind)",
-     "slide": 13,
+     "slide": 12,
      "unit": "%",
      "where": "table",
-     "command": "callgrind"
+     "command": "callgrind",
+     "regex": "\\(\\s*([0-9.]+)%\\)\\s+\\S*aggregate\\.cpp:Aggregator::add"
     },
     {
      "label": "DeviceRegistry::lookup() share (callgrind)",
      "slide": 13,
      "unit": "%",
      "where": "table",
-     "command": "callgrind"
+     "command": "callgrind",
+     "regex": "\\(\\s*([0-9.]+)%\\)\\s+\\S*registry\\.cpp:DeviceRegistry::lookup"
     },
     {
-     "label": "operator new/delete share (callgrind)",
-     "slide": 27,
+     "label": "operator new/delete share (callgrind; new + both deletes, summed by hand)",
+     "slide": 35,
      "unit": "%",
      "where": "table",
      "command": "callgrind"
     }
    ],
    "vague": null,
-   "comment": "The TODO: perf record -g of pass 2 and its flame graph ({out}/{id}.svg) in place of the table; read by hand. The callgrind command reproduces the current table's method, but the table was made with gcc 16 before the activity map was added, so its shares will differ: the inclusive cost of each function divided by that of Service::process, read from the annotate output (not parsed)."
+   "comment": "Two slides: the callgrind table (inclusive share of Service::process; operator new and the two operator delete lines are summed by hand) and the perf flame graph of Service::process ({out}/{id}.process.svg, copied to the chapter's img/flame_pass2.svg). taskset goes before perf, so perf runs on the measured cores too: with it after perf, the first samples are taskset's own on an efficiency core, and stackcollapse-perf.pl keeps only the event type it sees first, which on a hybrid CPU drops the program. --call-graph dwarf: with frame pointers, memcmp, a leaf with no frame of its own, was charged to Service::process instead of its caller. --no-inline: inline frames made perf script attach the wrong callers."
   },
   {
    "id": "08-solution-run-the-whole-loop-2",
@@ -24941,7 +25296,7 @@
    "slide_title": "Solution: Run the whole loop",
    "file": "08 - Tuning and trade-offs/slides.md",
    "line": 1898,
-   "note": "- Measured: `taskset -c 11 fade_cost`: `fade()` of 512 KiB in isolation, the best of 50 calls, gcc 16 `-O2`; clang 23: 221 µs to 11.6 µs",
+   "note": "- Measured: `taskset -c 5 fade_cost`: `fade()` of 512 KiB in isolation, the best of 50 calls, gcc 16 `-O2`; clang 23: 221 µs to 11.6 µs",
    "kind": "program",
    "compilers": [
     "gcc",
@@ -25403,7 +25758,7 @@
    ],
    "values": [],
    "vague": null,
-   "comment": "The slide states ratios only: linear against binary, about 2x faster when top_heavy:1, binary about 1.3x faster when top_heavy:0. Compare update<find_linear> with update<find_binary> per argument."
+   "comment": "The slide states ratios only: linear against binary, about 2x faster when top_heavy:1, binary about 1.3x faster when top_heavy:0. Compare update<find_linear> with update<find_binary> per argument. Since 2026-12-15 also update<find_branchless>: the slide's last step quotes its two medians (gcc and clang), about equal in both distributions."
   }
  ],
  "ignored_notes": [
