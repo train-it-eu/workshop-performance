@@ -5659,28 +5659,6 @@
    "comment": "Output block placeholder. strace -c prints its table on stderr."
   },
   {
-   "id": "03-a-flat-profile-todo",
-   "chapter": 3,
-   "slide_title": "A flat profile",
-   "file": "03 - Classifying the bottleneck/slides.md",
-   "line": 1731,
-   "note": "# TODO capture on the delivery machine, on a real application: no exercise has a flat profile",
-   "kind": "manual",
-   "compilers": [
-    "gcc"
-   ],
-   "cores": 1,
-   "needs": [
-    "perf",
-    "counters"
-   ],
-   "repetitions": 1,
-   "commands": [],
-   "values": "unparsed",
-   "vague": null,
-   "comment": "A real application, not an exercise: capture perf report/top-down on it by hand. Skipped by the runner."
-  },
-  {
    "id": "03-solution-four-slow-programs-1",
    "chapter": 3,
    "slide_title": "Solution: Four slow programs",
@@ -8243,6 +8221,72 @@
    ],
    "vague": null,
    "comment": "Chapter rule (slide 1 notes): taskset -c 4 ./<target> <filter> --benchmark_repetitions=9, the median row; gcc 15 RelWithDebInfo -O2 unless the line names another compiler or flag."
+  },
+  {
+   "id": "04-so-how-much-slower-is-it",
+   "chapter": 4,
+   "slide_title": "So how much slower is it?",
+   "file": "04 - Optimizing CPU-bound code/slides.md",
+   "line": 1855,
+   "note": "- Measured: `demo_virtual_call`, gcc 16 `many_objects` (11.2 ns) against clang 23 `cheap_body<run_inline>`",
+   "kind": "benchmark",
+   "compilers": [
+    "gcc",
+    "clang"
+   ],
+   "cores": 1,
+   "needs": [],
+   "repetitions": 9,
+   "commands": [
+    {
+     "name": "gcc",
+     "compiler": "gcc",
+     "cmd": "{bin}/04-cpu/demo_virtual_call --benchmark_filter='many_objects<run_each_virtual>'",
+     "format": "gbench",
+     "pin": true
+    },
+    {
+     "name": "clang",
+     "compiler": "clang",
+     "cmd": "{bin}/04-cpu/demo_virtual_call --benchmark_filter='cheap_body<run_inline>'",
+     "format": "gbench",
+     "pin": true
+    }
+   ],
+   "values": [
+    {
+     "label": "virtual function, random types (gcc 16)",
+     "slide": 11.2,
+     "unit": "ns",
+     "where": "note",
+     "command": "gcc",
+     "bench": "^many_objects<run_each_virtual>$",
+     "field": "ns_per_item",
+     "aggregate": "median"
+    },
+    {
+     "label": "clang 23: regular function inlined, one object (vectorized)",
+     "slide": 0.27,
+     "unit": "ns",
+     "where": "note",
+     "command": "clang",
+     "bench": "^cheap_body<run_inline>$",
+     "field": "ns_per_item",
+     "aggregate": "median"
+    },
+    {
+     "label": "virtual random types (gcc) against clang's vectorized loop",
+     "slide": 41,
+     "unit": "x",
+     "where": "table",
+     "ratio": [
+      "virtual function, random types (gcc 16)",
+      "clang 23: regular function inlined, one object (vectorized)"
+     ]
+    }
+   ],
+   "vague": null,
+   "comment": "The upper end of the 'More than 100 times' row of the summary table (10x to 41x): gcc's virtual call over random types against clang's vectorized inlined loop on one object. The 10x is entry 04-many-objects-of-four-types. Chapter rule: taskset -c <core>, --benchmark_repetitions=9, median."
   },
   {
    "id": "04-objects-of-several-types",
@@ -24050,209 +24094,6 @@
    "comment": "On the configured core ({core}; the note says 11). Sets the governor of that core, runs, and restores the previous governor. Needs cpupower (linux-tools) and root. Under intel_pstate active mode only powersave/performance exist, which is what is asked."
   },
   {
-   "id": "08-simultaneous-multithreading-todo",
-   "chapter": 8,
-   "slide_title": "Simultaneous multithreading",
-   "file": "08 - Tuning and trade-offs/slides.md",
-   "line": 558,
-   "note": "- TODO on a machine with SMT on: `taskset -c <cpu> jitter_solution`, alone and with a busy loop on its sibling (`thread_siblings_list`)",
-   "kind": "program",
-   "compilers": [
-    "gcc"
-   ],
-   "cores": 1,
-   "needs": [
-    "smt"
-   ],
-   "repetitions": 5,
-   "commands": [
-    {
-     "name": "alone",
-     "compiler": "gcc",
-     "cmd": "{bin}/08-tuning/jitter_solution",
-     "format": "text",
-     "pin": true,
-     "runs": 5,
-     "quick_cmd": "{bin}/08-tuning/jitter_solution 2000000"
-    },
-    {
-     "name": "busy_sibling",
-     "compiler": "gcc",
-     "cmd": "bash -c 's=$(tr \",-\" \"  \" < /sys/devices/system/cpu/cpu{core}/topology/thread_siblings_list | tr \" \" \"\\n\" | grep -vx {core} | head -1); [ -n \"$s\" ] || { echo \"core {core} has no SMT sibling\"; exit 2; }; echo \"sibling: $s\"; taskset -c $s bash -c \"while :; do :; done\" & p=$!; taskset -c {core} \"$@\"; r=$?; kill $p; exit $r' _ {bin}/08-tuning/jitter_solution",
-     "format": "text",
-     "pin": false,
-     "runs": 5,
-     "quick_cmd": "bash -c 's=$(tr \",-\" \"  \" < /sys/devices/system/cpu/cpu{core}/topology/thread_siblings_list | tr \" \" \"\\n\" | grep -vx {core} | head -1); [ -n \"$s\" ] || { echo \"core {core} has no SMT sibling\"; exit 2; }; echo \"sibling: $s\"; taskset -c $s bash -c \"while :; do :; done\" & p=$!; taskset -c {core} \"$@\"; r=$?; kill $p; exit $r' _ {bin}/08-tuning/jitter_solution 2000000"
-    }
-   ],
-   "values": [
-    {
-     "label": "alone p50",
-     "slide": "TODO",
-     "unit": "ns",
-     "where": "new",
-     "command": "alone",
-     "regex": "p50 ([0-9.]+) ns",
-     "aggregate": "median"
-    },
-    {
-     "label": "alone p99.9",
-     "slide": "TODO",
-     "unit": "ns",
-     "where": "new",
-     "command": "alone",
-     "regex": "p99\\.9 ([0-9.]+) ns",
-     "aggregate": "median"
-    },
-    {
-     "label": "alone max",
-     "slide": "TODO",
-     "unit": "ns",
-     "where": "new",
-     "command": "alone",
-     "regex": "max ([0-9]+) ns",
-     "aggregate": "median"
-    },
-    {
-     "label": "alone bucket < 100 ns",
-     "slide": "TODO",
-     "unit": "gaps",
-     "where": "new",
-     "command": "alone",
-     "regex": "(?m)^\\s*<\\ 100\\ ns:\\s+([0-9]+) gaps",
-     "aggregate": "median"
-    },
-    {
-     "label": "alone bucket 100 ns - 1 us",
-     "slide": "TODO",
-     "unit": "gaps",
-     "where": "new",
-     "command": "alone",
-     "regex": "(?m)^\\s*100\\ ns\\ \\-\\ 1\\ us:\\s+([0-9]+) gaps",
-     "aggregate": "median"
-    },
-    {
-     "label": "alone bucket 1 - 10 us",
-     "slide": "TODO",
-     "unit": "gaps",
-     "where": "new",
-     "command": "alone",
-     "regex": "(?m)^\\s*1\\ \\-\\ 10\\ us:\\s+([0-9]+) gaps",
-     "aggregate": "median"
-    },
-    {
-     "label": "alone bucket 10 - 100 us",
-     "slide": "TODO",
-     "unit": "gaps",
-     "where": "new",
-     "command": "alone",
-     "regex": "(?m)^\\s*10\\ \\-\\ 100\\ us:\\s+([0-9]+) gaps",
-     "aggregate": "median"
-    },
-    {
-     "label": "alone bucket 100 us - 1 ms",
-     "slide": "TODO",
-     "unit": "gaps",
-     "where": "new",
-     "command": "alone",
-     "regex": "(?m)^\\s*100\\ us\\ \\-\\ 1\\ ms:\\s+([0-9]+) gaps",
-     "aggregate": "median"
-    },
-    {
-     "label": "alone bucket >= 1 ms",
-     "slide": "TODO",
-     "unit": "gaps",
-     "where": "new",
-     "command": "alone",
-     "regex": "(?m)^\\s*>=\\ 1\\ ms:\\s+([0-9]+) gaps",
-     "aggregate": "median"
-    },
-    {
-     "label": "busy sibling p50",
-     "slide": "TODO",
-     "unit": "ns",
-     "where": "new",
-     "command": "busy_sibling",
-     "regex": "p50 ([0-9.]+) ns",
-     "aggregate": "median"
-    },
-    {
-     "label": "busy sibling p99.9",
-     "slide": "TODO",
-     "unit": "ns",
-     "where": "new",
-     "command": "busy_sibling",
-     "regex": "p99\\.9 ([0-9.]+) ns",
-     "aggregate": "median"
-    },
-    {
-     "label": "busy sibling max",
-     "slide": "TODO",
-     "unit": "ns",
-     "where": "new",
-     "command": "busy_sibling",
-     "regex": "max ([0-9]+) ns",
-     "aggregate": "median"
-    },
-    {
-     "label": "busy sibling bucket < 100 ns",
-     "slide": "TODO",
-     "unit": "gaps",
-     "where": "new",
-     "command": "busy_sibling",
-     "regex": "(?m)^\\s*<\\ 100\\ ns:\\s+([0-9]+) gaps",
-     "aggregate": "median"
-    },
-    {
-     "label": "busy sibling bucket 100 ns - 1 us",
-     "slide": "TODO",
-     "unit": "gaps",
-     "where": "new",
-     "command": "busy_sibling",
-     "regex": "(?m)^\\s*100\\ ns\\ \\-\\ 1\\ us:\\s+([0-9]+) gaps",
-     "aggregate": "median"
-    },
-    {
-     "label": "busy sibling bucket 1 - 10 us",
-     "slide": "TODO",
-     "unit": "gaps",
-     "where": "new",
-     "command": "busy_sibling",
-     "regex": "(?m)^\\s*1\\ \\-\\ 10\\ us:\\s+([0-9]+) gaps",
-     "aggregate": "median"
-    },
-    {
-     "label": "busy sibling bucket 10 - 100 us",
-     "slide": "TODO",
-     "unit": "gaps",
-     "where": "new",
-     "command": "busy_sibling",
-     "regex": "(?m)^\\s*10\\ \\-\\ 100\\ us:\\s+([0-9]+) gaps",
-     "aggregate": "median"
-    },
-    {
-     "label": "busy sibling bucket 100 us - 1 ms",
-     "slide": "TODO",
-     "unit": "gaps",
-     "where": "new",
-     "command": "busy_sibling",
-     "regex": "(?m)^\\s*100\\ us\\ \\-\\ 1\\ ms:\\s+([0-9]+) gaps",
-     "aggregate": "median"
-    },
-    {
-     "label": "busy sibling bucket >= 1 ms",
-     "slide": "TODO",
-     "unit": "gaps",
-     "where": "new",
-     "command": "busy_sibling",
-     "regex": "(?m)^\\s*>=\\ 1\\ ms:\\s+([0-9]+) gaps",
-     "aggregate": "median"
-    }
-   ],
-   "vague": null,
-   "comment": "New table for the slide (SMT on). A busy loop on the SMT sibling of the core (thread_siblings_list) while jitter_solution runs on the core; the command fails with 'no SMT sibling' on a machine without SMT. Median of 5 runs, as the jitter table."
-  },
-  {
    "id": "08-isolating-cores-todo",
    "chapter": 8,
    "slide_title": "Isolating cores",
@@ -24354,75 +24195,6 @@
    ],
    "vague": null,
    "comment": "The jitter histogram on an isolated core. Run with --cores set to an isolated (isolcpus, nohz_full, rcu_nocbs) core."
-  },
-  {
-   "id": "08-numa-where-the-memory-is-todo",
-   "chapter": 8,
-   "slide_title": "NUMA: where the memory is",
-   "file": "08 - Tuning and trade-offs/slides.md",
-   "line": 665,
-   "note": "- TODO on a two-socket delivery machine: `numactl --cpunodebind=0 --membind=0 access --benchmark_filter='traverse.*4096/4096'` (chapter 5), then `--membind=1`",
-   "kind": "benchmark",
-   "compilers": [
-    "gcc"
-   ],
-   "cores": 1,
-   "needs": [
-    "numa2"
-   ],
-   "repetitions": 5,
-   "commands": [
-    {
-     "name": "local",
-     "compiler": "gcc",
-     "cmd": "numactl --cpunodebind=0 --membind=0 {bin}/05-memory/access --benchmark_filter='traverse.*4096/4096'",
-     "format": "gbench",
-     "pin": false
-    },
-    {
-     "name": "remote",
-     "compiler": "gcc",
-     "cmd": "numactl --cpunodebind=0 --membind=1 {bin}/05-memory/access --benchmark_filter='traverse.*4096/4096'",
-     "format": "gbench",
-     "pin": false
-    }
-   ],
-   "values": [
-    {
-     "label": "sum_by_rows local",
-     "slide": "TODO",
-     "unit": "ms",
-     "where": "text",
-     "command": "local",
-     "bench": "^traverse<sum_by_rows>/4096/4096$"
-    },
-    {
-     "label": "sum_by_columns local",
-     "slide": "TODO",
-     "unit": "ms",
-     "where": "text",
-     "command": "local",
-     "bench": "^traverse<sum_by_columns>/4096/4096$"
-    },
-    {
-     "label": "sum_by_rows remote",
-     "slide": "TODO",
-     "unit": "ms",
-     "where": "text",
-     "command": "remote",
-     "bench": "^traverse<sum_by_rows>/4096/4096$"
-    },
-    {
-     "label": "sum_by_columns remote",
-     "slide": "TODO",
-     "unit": "ms",
-     "where": "text",
-     "command": "remote",
-     "bench": "^traverse<sum_by_columns>/4096/4096$"
-    }
-   ],
-   "vague": null,
-   "comment": "Exactly the note's two commands; needs a second NUMA node and numactl."
   },
   {
    "id": "08-memory-staying-in-ram-todo",
@@ -25763,14 +25535,13 @@
  ],
  "ignored_notes": [
   "- The `lscpu` above: this laptop under WSL2; the deck was measured on it booted natively (Ubuntu 26.10, kernel 7.3, gcc 16.2, clang 23.1)",
-  "- That run: `performance` governor, turbo off, P-cores 2 to 5; no SMT, one NUMA node: the SMT and NUMA TODOs are still open; isolated cores 4 and 5 in a second run, 2026-12-15",
+  "- That run: `performance` governor, turbo off, P-cores 2 to 5; no SMT, one NUMA node; isolated cores 4 and 5 in a second run, 2026-12-15",
   "- Measured, `tracy_demo`: 20 000 calls, median 713 ns, 216 over 1 ms; the publisher holds the lock for 2 ms",
   "- `-ffunction-sections -Wl,--shuffle-sections='*=<seed>'` needs lld or mold: clang 23 with `-fuse-ld=lld` gives a new function order per seed",
   "- TODO native Ubuntu: re-measure at 262 144 samples; these numbers are from 32 768, which matched within the WSL2 noise",
   "- TODO native Ubuntu: on 2026-12-11 the `[[likely]]` penalty did not reproduce in WSL2 (0.41, 0.41, 0.42 ns at 32 768 and at 262 144 samples); re-measure before trusting the 50%",
   "- TODO native Ubuntu: re-measure; WSL2 gave 1.4 to 2.4 times near the top, 1.3 times the other way when uniform",
   "- Measured under WSL2, transparent huge pages in `madvise` mode: a guest's huge page is only as good as the host's backing",
-  "- TODO: the 50x against clang's vectorized loop needs a clang 23 run on this machine (this run's clang build was gcc)",
   "- Measured: the link's code built here, gcc 16 `-O2`, `--benchmark_repetitions=5 --benchmark_min_time=0.1s`, median; cores 0 and 1 are P-cores"
  ]
 }
