@@ -528,7 +528,7 @@
    "slide_title": "Solution: Is the deadline met?",
    "file": "01 - Performance mindset/slides.md",
    "line": 1010,
-   "note": "- Measured: `taskset -c 2 ./deadline_solution`, gcc 16 `-O2`, one run, every one of the 4 M samples per version",
+   "note": "- Measured: `taskset -c 4 ./deadline_solution`, gcc 16 `-O2`, one run, every one of the 4 M samples per version; core 4 isolated (`isolcpus`, `nohz_full`, `rcu_nocbs`)",
    "kind": "program",
    "compilers": [
     "gcc"
@@ -625,7 +625,7 @@
     }
    ],
    "vague": null,
-   "comment": "One run, as the note says. The note: 'a second run gave 99 against 109 ns before': the mean moves with the few slow samples. The maxima on the slide are WSL2's (see the -todo entry)."
+   "comment": "One run, as the note says. The note: 'a second run gave 99 against 109 ns before': the mean moves with the few slow samples. The maxima on the slide are WSL2's (see the -todo entry). The table on the slide now comes from entry -2 (isolated core); this entry is the not-isolated reference the notes quote."
   },
   {
    "id": "01-solution-is-the-deadline-met-2-todo",
@@ -633,7 +633,7 @@
    "slide_title": "Solution: Is the deadline met?",
    "file": "01 - Performance mindset/slides.md",
    "line": 1012,
-   "note": "- TODO re-measure on the delivery machine, on an isolated core: `taskset -c <isolated core> ./deadline_solution`; this core was not isolated",
+   "note": "- \"After\" misses none here; on a core that is not isolated it missed 2, of up to 28 µs, at random indices: the operating system's, not the code's",
    "kind": "program",
    "compilers": [
     "gcc"
@@ -656,7 +656,7 @@
    "values": [
     {
      "label": "Before: mean",
-     "slide": 109,
+     "slide": 37,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -665,7 +665,7 @@
     },
     {
      "label": "After: mean",
-     "slide": 54,
+     "slide": 19,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -674,7 +674,7 @@
     },
     {
      "label": "Before: median",
-     "slide": 25,
+     "slide": 19,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -683,7 +683,7 @@
     },
     {
      "label": "After: median",
-     "slide": 25,
+     "slide": 19,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -692,7 +692,7 @@
     },
     {
      "label": "Before: p99.9",
-     "slide": 2.3,
+     "slide": 1.5,
      "unit": "us",
      "where": "table",
      "command": "gcc",
@@ -702,7 +702,7 @@
     },
     {
      "label": "After: p99.9",
-     "slide": 0.2,
+     "slide": 0.027,
      "unit": "us",
      "where": "table",
      "command": "gcc",
@@ -712,7 +712,7 @@
     },
     {
      "label": "Before: maximum",
-     "slide": 68,
+     "slide": 22,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -722,7 +722,7 @@
     },
     {
      "label": "After: maximum",
-     "slide": 4,
+     "slide": 0.00124,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -17874,7 +17874,7 @@
    "slide_title": "Measured: the latency of one message",
    "file": "06 - Concurrency for performance/slides.md",
    "line": 1850,
-   "note": "- Measured: `taskset -c 2-5 ./spsc`, gcc 16 `-O2`, second table, median of the run with the lowest 99.9% out of 5",
+   "note": "- Measured: `taskset -c 4,5 ./spsc`, gcc 16 `-O2`, second table, the run with the lowest 99.9% out of 5; cores 4 and 5 isolated (`isolcpus`, `nohz_full`, `rcu_nocbs`)",
    "kind": "program",
    "compilers": [
     "gcc"
@@ -17919,7 +17919,7 @@
     }
    ],
    "vague": null,
-   "comment": "Second table, median column; the program keeps the run with the lowest 99.9% of 5. Same program run as 06-measured-throughput (output copied). Slide µs converted to ns. Provisional."
+   "comment": "Second table, median column; the program keeps the run with the lowest 99.9% of 5. Same program run as 06-measured-throughput (output copied). Slide µs converted to ns. Provisional. The table on the slide now comes from entry -2 (isolated cores); this entry is the not-isolated reference the notes quote."
   },
   {
    "id": "06-measured-the-latency-of-one-message-2-todo",
@@ -17927,12 +17927,12 @@
    "slide_title": "Measured: the latency of one message",
    "file": "06 - Concurrency for performance/slides.md",
    "line": 1853,
-   "note": "- TODO before delivery: re-measure on isolated cores and add the tail columns",
+   "note": "- Look at: the ring's 99.9% is twice its median; the mutexes' five to six times",
    "kind": "program",
    "compilers": [
     "gcc"
    ],
-   "cores": 4,
+   "cores": 2,
    "needs": [
     "isolated"
    ],
@@ -17950,7 +17950,7 @@
    "values": [
     {
      "label": "mutex + condition_variable: 99%",
-     "slide": null,
+     "slide": 11610,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -17958,7 +17958,7 @@
     },
     {
      "label": "mutex + condition_variable: 99.9%",
-     "slide": null,
+     "slide": 16566,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -17966,7 +17966,7 @@
     },
     {
      "label": "mutex + condition_variable: max",
-     "slide": null,
+     "slide": 30959,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -17974,7 +17974,7 @@
     },
     {
      "label": "mutex, consumer polls: 99%",
-     "slide": null,
+     "slide": 1846,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -17982,7 +17982,7 @@
     },
     {
      "label": "mutex, consumer polls: 99.9%",
-     "slide": null,
+     "slide": 4628,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -17990,7 +17990,7 @@
     },
     {
      "label": "mutex, consumer polls: max",
-     "slide": null,
+     "slide": 21556,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -17998,7 +17998,7 @@
     },
     {
      "label": "ring, consumer polls: 99%",
-     "slide": null,
+     "slide": 205,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18006,7 +18006,7 @@
     },
     {
      "label": "ring, consumer polls: 99.9%",
-     "slide": null,
+     "slide": 232,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18014,7 +18014,7 @@
     },
     {
      "label": "ring, consumer polls: max",
-     "slide": null,
+     "slide": 2404,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18022,7 +18022,7 @@
     }
    ],
    "vague": null,
-   "comment": "Run on isolated cores (isolcpus/nohz_full); the 99%, 99.9% and max columns are new on the slide."
+   "comment": "Run on isolated cores (isolcpus/nohz_full); the 99%, 99.9% and max columns are new on the slide. spsc runs two threads, pinned to the first two allowed cores: give it the two isolated ones."
   },
   {
    "id": "06-solution-a-hand-off-between-two-threads",
@@ -23531,7 +23531,7 @@
    "slide_title": "Solution: How quiet is this core?",
    "file": "08 - Tuning and trade-offs/slides.md",
    "line": 383,
-   "note": "- An untuned machine, no isolated core: TODO the same table on the delivery machine, with a tuned core as a third column",
+   "note": "- Isolated: `taskset -c 4 jitter_solution`, core 4 booted with `isolcpus=nohz,domain,managed_irq,4-5 nohz_full=4-5 rcu_nocbs=4-5`, median of 5 runs",
    "kind": "program",
    "compilers": [
     "gcc"
@@ -23554,7 +23554,7 @@
    "values": [
     {
      "label": "isolated p50",
-     "slide": "TODO",
+     "slide": 11,
      "unit": "ns",
      "where": "table",
      "command": "isolated",
@@ -23562,7 +23562,7 @@
     },
     {
      "label": "isolated p99.9",
-     "slide": "TODO",
+     "slide": 13,
      "unit": "ns",
      "where": "table",
      "command": "isolated",
@@ -23570,7 +23570,7 @@
     },
     {
      "label": "isolated max",
-     "slide": "TODO",
+     "slide": 501,
      "unit": "ns",
      "where": "table",
      "command": "isolated",
@@ -23578,7 +23578,7 @@
     },
     {
      "label": "isolated bucket < 100 ns",
-     "slide": "TODO",
+     "slide": 19999939,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -23586,7 +23586,7 @@
     },
     {
      "label": "isolated bucket 100 ns - 1 us",
-     "slide": "TODO",
+     "slide": 61,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -23594,7 +23594,7 @@
     },
     {
      "label": "isolated bucket 1 - 10 us",
-     "slide": "TODO",
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -23602,7 +23602,7 @@
     },
     {
      "label": "isolated bucket 10 - 100 us",
-     "slide": "TODO",
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -23610,7 +23610,7 @@
     },
     {
      "label": "isolated bucket 100 us - 1 ms",
-     "slide": "TODO",
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -23618,7 +23618,7 @@
     },
     {
      "label": "isolated bucket >= 1 ms",
-     "slide": "TODO",
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -23634,7 +23634,7 @@
    "slide_title": "Solution: How quiet is this core?",
    "file": "08 - Tuning and trade-offs/slides.md",
    "line": 392,
-   "note": "{\"title\": {\"text\": \"20 million consecutive rdtsc reads, Intel Core Ultra 9 285H, native Ubuntu, no isolated core, median of 5 runs; a tuned core: TODO on the delivery machine\", \"orient\": \"bottom\", \"anchor\": \"end\", \"fontSize\": 11, \"fontWeight\": \"normal\", \"color\": \"gray\", \"offset\": 12}, \"width\": 600, \"height\": 240, \"data\": {\"values\": [{\"Gap\": \"< 100 ns\", \"Run\": \"pinned\", \"Count\": 19999760}, {\"Gap\": \"100 ns - 1 \\u00b5s\", \"Run\": \"pinned\", \"Count\": 5}, {\"Gap\": \"1 - 10 \\u00b5s\", \"Run\": \"pinned\", \"Count\": 231}, {\"Gap\": \"10 - 100 \\u00b5s\", \"Run\": \"pinned\", \"Count\": 1}, {\"Gap\": \"100 \\u00b5s - 1 ms\", \"Run\": \"pinned\", \"Count\": 1}, {\"Gap\": \">= 1 ms\", \"Run\": \"pinned\", \"Count\": 0}, {\"Gap\": \"< 100 ns\", \"Run\": \"not pinned\", \"Count\": 19999755}, {\"Gap\": \"100 ns - 1 \\u00b5s\", \"Run\": \"not pinned\", \"Count\": 10}, {\"Gap\": \"1 - 10 \\u00b5s\", \"Run\": \"not pinned\", \"Count\": 231}, {\"Gap\": \"10 - 100 \\u00b5s\", \"Run\": \"not pinned\", \"Count\": 2}, {\"Gap\": \"100 \\u00b5s - 1 ms\", \"Run\": \"not pinned\", \"Count\": 0}, {\"Gap\": \">= 1 ms\", \"Run\": \"not pinned\", \"Count\": 0}]}, \"mark\": {\"type\": \"bar\", \"tooltip\": true}, \"encoding\": {\"x\": {\"field\": \"Gap\", \"type\": \"nominal\", \"sort\": [\"< 100 ns\", \"100 ns - 1 \\u00b5s\", \"1 - 10 \\u00b5s\", \"10 - 100 \\u00b5s\", \"100 \\u00b5s - 1 ms\", \">= 1 ms\"], \"title\": \"gap between two consecutive reads\", \"axis\": {\"labelAngle\": 0}}, \"xOffset\": {\"field\": \"Run\", \"sort\": [\"pinned\", \"not pinned\"]}, \"y\": {\"field\": \"Count\", \"type\": \"quantitative\", \"scale\": {\"type\": \"symlog\", \"constant\": 1}, \"title\": \"number of gaps (log scale)\", \"axis\": {\"values\": [1, 10, 100, 1000, 10000, 100000, 1000000, 10000000], \"format\": \",d\"}}, \"color\": {\"field\": \"Run\", \"type\": \"nominal\", \"scale\": {\"domain\": [\"pinned\", \"not pinned\"], \"range\": [\"#1071B4\", \"#CC3333\"]}, \"legend\": {\"title\": null, \"orient\": \"top-right\"}}}}",
+   "note": "{\"title\": {\"text\": \"20 million consecutive rdtsc reads, Intel Core Ultra 9 285H, native Ubuntu, median of 5 runs; isolated: isolcpus, nohz_full, rcu_nocbs\", \"orient\": \"bottom\", \"anchor\": \"end\", \"fontSize\": 11, \"fontWeight\": \"normal\", \"color\": \"gray\", \"offset\": 12}, \"width\": 600, \"height\": 240, \"data\": {\"values\": [{\"Gap\": \"< 100 ns\", \"Run\": \"pinned\", \"Count\": 19999760}, {\"Gap\": \"100 ns - 1 \\u00b5s\", \"Run\": \"pinned\", \"Count\": 5}, {\"Gap\": \"1 - 10 \\u00b5s\", \"Run\": \"pinned\", \"Count\": 231}, {\"Gap\": \"10 - 100 \\u00b5s\", \"Run\": \"pinned\", \"Count\": 1}, {\"Gap\": \"100 \\u00b5s - 1 ms\", \"Run\": \"pinned\", \"Count\": 1}, {\"Gap\": \">= 1 ms\", \"Run\": \"pinned\", \"Count\": 0}, {\"Gap\": \"< 100 ns\", \"Run\": \"not pinned\", \"Count\": 19999755}, {\"Gap\": \"100 ns - 1 \\u00b5s\", \"Run\": \"not pinned\", \"Count\": 10}, {\"Gap\": \"1 - 10 \\u00b5s\", \"Run\": \"not pinned\", \"Count\": 231}, {\"Gap\": \"10 - 100 \\u00b5s\", \"Run\": \"not pinned\", \"Count\": 2}, {\"Gap\": \"100 \\u00b5s - 1 ms\", \"Run\": \"not pinned\", \"Count\": 0}, {\"Gap\": \">= 1 ms\", \"Run\": \"not pinned\", \"Count\": 0}, {\"Gap\": \"< 100 ns\", \"Run\": \"isolated\", \"Count\": 19999939}, {\"Gap\": \"100 ns - 1 \\u00b5s\", \"Run\": \"isolated\", \"Count\": 61}, {\"Gap\": \"1 - 10 \\u00b5s\", \"Run\": \"isolated\", \"Count\": 0}, {\"Gap\": \"10 - 100 \\u00b5s\", \"Run\": \"isolated\", \"Count\": 0}, {\"Gap\": \"100 \\u00b5s - 1 ms\", \"Run\": \"isolated\", \"Count\": 0}, {\"Gap\": \">= 1 ms\", \"Run\": \"isolated\", \"Count\": 0}]}, \"mark\": {\"type\": \"bar\", \"tooltip\": true}, \"encoding\": {\"x\": {\"field\": \"Gap\", \"type\": \"nominal\", \"sort\": [\"< 100 ns\", \"100 ns - 1 \\u00b5s\", \"1 - 10 \\u00b5s\", \"10 - 100 \\u00b5s\", \"100 \\u00b5s - 1 ms\", \">= 1 ms\"], \"title\": \"gap between two consecutive reads\", \"axis\": {\"labelAngle\": 0}}, \"xOffset\": {\"field\": \"Run\", \"sort\": [\"pinned\", \"not pinned\", \"isolated\"]}, \"y\": {\"field\": \"Count\", \"type\": \"quantitative\", \"scale\": {\"type\": \"symlog\", \"constant\": 1}, \"title\": \"number of gaps (log scale)\", \"axis\": {\"values\": [1, 10, 100, 1000, 10000, 100000, 1000000, 10000000], \"format\": \",d\"}}, \"color\": {\"field\": \"Run\", \"type\": \"nominal\", \"scale\": {\"domain\": [\"pinned\", \"not pinned\", \"isolated\"], \"range\": [\"#1071B4\", \"#CC3333\", \"#2E8B57\"]}, \"legend\": {\"title\": null, \"orient\": \"top-right\"}}}}",
    "kind": "program",
    "compilers": [
     "gcc"
@@ -23673,7 +23673,7 @@
    "values": [
     {
      "label": "isolated p50",
-     "slide": "TODO",
+     "slide": 11,
      "unit": "ns",
      "where": "table",
      "command": "isolated",
@@ -23681,7 +23681,7 @@
     },
     {
      "label": "isolated p99.9",
-     "slide": "TODO",
+     "slide": 13,
      "unit": "ns",
      "where": "table",
      "command": "isolated",
@@ -23689,7 +23689,7 @@
     },
     {
      "label": "isolated max",
-     "slide": "TODO",
+     "slide": 501,
      "unit": "ns",
      "where": "table",
      "command": "isolated",
@@ -23697,7 +23697,7 @@
     },
     {
      "label": "isolated bucket < 100 ns",
-     "slide": "TODO",
+     "slide": 19999939,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -23705,7 +23705,7 @@
     },
     {
      "label": "isolated bucket 100 ns - 1 us",
-     "slide": "TODO",
+     "slide": 61,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -23713,7 +23713,7 @@
     },
     {
      "label": "isolated bucket 1 - 10 us",
-     "slide": "TODO",
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -23721,7 +23721,7 @@
     },
     {
      "label": "isolated bucket 10 - 100 us",
-     "slide": "TODO",
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -23729,7 +23729,7 @@
     },
     {
      "label": "isolated bucket 100 us - 1 ms",
-     "slide": "TODO",
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -23737,7 +23737,7 @@
     },
     {
      "label": "isolated bucket >= 1 ms",
-     "slide": "TODO",
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -23745,7 +23745,7 @@
     },
     {
      "label": "pinned bucket < 100 ns",
-     "slide": 19979759,
+     "slide": 19999760,
      "unit": "gaps",
      "where": "chart",
      "command": "pinned",
@@ -23753,7 +23753,7 @@
     },
     {
      "label": "pinned bucket 100 ns - 1 us",
-     "slide": 19661,
+     "slide": 5,
      "unit": "gaps",
      "where": "chart",
      "command": "pinned",
@@ -23761,7 +23761,7 @@
     },
     {
      "label": "pinned bucket 1 - 10 us",
-     "slide": 113,
+     "slide": 231,
      "unit": "gaps",
      "where": "chart",
      "command": "pinned",
@@ -23769,7 +23769,7 @@
     },
     {
      "label": "pinned bucket 10 - 100 us",
-     "slide": 447,
+     "slide": 1,
      "unit": "gaps",
      "where": "chart",
      "command": "pinned",
@@ -23777,7 +23777,7 @@
     },
     {
      "label": "pinned bucket 100 us - 1 ms",
-     "slide": 33,
+     "slide": 1,
      "unit": "gaps",
      "where": "chart",
      "command": "pinned",
@@ -23785,7 +23785,7 @@
     },
     {
      "label": "pinned bucket >= 1 ms",
-     "slide": 2,
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "pinned",
@@ -23793,7 +23793,7 @@
     },
     {
      "label": "not pinned bucket < 100 ns",
-     "slide": 19979843,
+     "slide": 19999755,
      "unit": "gaps",
      "where": "chart",
      "command": "not_pinned",
@@ -23801,7 +23801,7 @@
     },
     {
      "label": "not pinned bucket 100 ns - 1 us",
-     "slide": 19634,
+     "slide": 10,
      "unit": "gaps",
      "where": "chart",
      "command": "not_pinned",
@@ -23809,7 +23809,7 @@
     },
     {
      "label": "not pinned bucket 1 - 10 us",
-     "slide": 82,
+     "slide": 231,
      "unit": "gaps",
      "where": "chart",
      "command": "not_pinned",
@@ -23817,7 +23817,7 @@
     },
     {
      "label": "not pinned bucket 10 - 100 us",
-     "slide": 409,
+     "slide": 2,
      "unit": "gaps",
      "where": "chart",
      "command": "not_pinned",
@@ -23825,7 +23825,7 @@
     },
     {
      "label": "not pinned bucket 100 us - 1 ms",
-     "slide": 35,
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "not_pinned",
@@ -23833,7 +23833,7 @@
     },
     {
      "label": "not pinned bucket >= 1 ms",
-     "slide": 1,
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "not_pinned",
@@ -23841,7 +23841,7 @@
     }
    ],
    "vague": null,
-   "comment": "The chart's third series: a tuned core. Run with --cores set to an isolated (isolcpus, nohz_full, rcu_nocbs) core. The pinned/not-pinned series of the chart are re-measured here too (median of 5)."
+   "comment": "The chart's third series: a tuned core. Run with --cores set to an isolated (isolcpus, nohz_full, rcu_nocbs) core. The pinned/not-pinned series of the chart are re-measured here too (median of 5). The pinned series runs on the first core of --cores: on a machine with isolated cores give it a core that is not isolated, or it measures the isolated core twice (2026-12-15)."
   },
   {
    "id": "08-solution-how-quiet-is-this-core-4-todo",
@@ -23849,7 +23849,7 @@
    "slide_title": "Solution: How quiet is this core?",
    "file": "08 - Tuning and trade-offs/slides.md",
    "line": 426,
-   "note": "- TODO on the delivery machine: the histogram of an isolated, tickless core next to this one",
+   "note": "- The isolated, tickless core is the green series of the previous slide: none of these left a gap of 1 µs or more",
    "kind": "program",
    "compilers": [
     "gcc"
@@ -23872,7 +23872,7 @@
    "values": [
     {
      "label": "isolated p50",
-     "slide": "TODO",
+     "slide": 11,
      "unit": "ns",
      "where": "table",
      "command": "isolated",
@@ -23880,7 +23880,7 @@
     },
     {
      "label": "isolated p99.9",
-     "slide": "TODO",
+     "slide": 13,
      "unit": "ns",
      "where": "table",
      "command": "isolated",
@@ -23888,7 +23888,7 @@
     },
     {
      "label": "isolated max",
-     "slide": "TODO",
+     "slide": 501,
      "unit": "ns",
      "where": "table",
      "command": "isolated",
@@ -23896,7 +23896,7 @@
     },
     {
      "label": "isolated bucket < 100 ns",
-     "slide": "TODO",
+     "slide": 19999939,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -23904,7 +23904,7 @@
     },
     {
      "label": "isolated bucket 100 ns - 1 us",
-     "slide": "TODO",
+     "slide": 61,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -23912,7 +23912,7 @@
     },
     {
      "label": "isolated bucket 1 - 10 us",
-     "slide": "TODO",
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -23920,7 +23920,7 @@
     },
     {
      "label": "isolated bucket 10 - 100 us",
-     "slide": "TODO",
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -23928,7 +23928,7 @@
     },
     {
      "label": "isolated bucket 100 us - 1 ms",
-     "slide": "TODO",
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -23936,7 +23936,7 @@
     },
     {
      "label": "isolated bucket >= 1 ms",
-     "slide": "TODO",
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -24258,7 +24258,7 @@
    "slide_title": "Isolating cores",
    "file": "08 - Tuning and trade-offs/slides.md",
    "line": 600,
-   "note": "- TODO on the delivery machine: the jitter histogram on an isolated core",
+   "note": "- Measured on this laptop: `isolcpus=nohz,domain,managed_irq,4-5 nohz_full=4-5 rcu_nocbs=4-5`; core 4's maximum gap 0.5 µs against 20 to 120 µs (the \"How quiet is this core\" table)",
    "kind": "program",
    "compilers": [
     "gcc"
@@ -24281,7 +24281,7 @@
    "values": [
     {
      "label": "isolated p50",
-     "slide": "TODO",
+     "slide": 11,
      "unit": "ns",
      "where": "table",
      "command": "isolated",
@@ -24289,7 +24289,7 @@
     },
     {
      "label": "isolated p99.9",
-     "slide": "TODO",
+     "slide": 13,
      "unit": "ns",
      "where": "table",
      "command": "isolated",
@@ -24297,7 +24297,7 @@
     },
     {
      "label": "isolated max",
-     "slide": "TODO",
+     "slide": 501,
      "unit": "ns",
      "where": "table",
      "command": "isolated",
@@ -24305,7 +24305,7 @@
     },
     {
      "label": "isolated bucket < 100 ns",
-     "slide": "TODO",
+     "slide": 19999939,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -24313,7 +24313,7 @@
     },
     {
      "label": "isolated bucket 100 ns - 1 us",
-     "slide": "TODO",
+     "slide": 61,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -24321,7 +24321,7 @@
     },
     {
      "label": "isolated bucket 1 - 10 us",
-     "slide": "TODO",
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -24329,7 +24329,7 @@
     },
     {
      "label": "isolated bucket 10 - 100 us",
-     "slide": "TODO",
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -24337,7 +24337,7 @@
     },
     {
      "label": "isolated bucket 100 us - 1 ms",
-     "slide": "TODO",
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -24345,7 +24345,7 @@
     },
     {
      "label": "isolated bucket >= 1 ms",
-     "slide": "TODO",
+     "slide": 0,
      "unit": "gaps",
      "where": "chart",
      "command": "isolated",
@@ -25763,7 +25763,7 @@
  ],
  "ignored_notes": [
   "- The `lscpu` above: this laptop under WSL2; the deck was measured on it booted natively (Ubuntu 26.10, kernel 7.3, gcc 16.2, clang 23.1)",
-  "- That run: `performance` governor, turbo off, P-cores 2 to 5; no SMT, no isolated core, one NUMA node: the SMT, isolation and NUMA TODOs are still open",
+  "- That run: `performance` governor, turbo off, P-cores 2 to 5; no SMT, one NUMA node: the SMT and NUMA TODOs are still open; isolated cores 4 and 5 in a second run, 2026-12-15",
   "- Measured, `tracy_demo`: 20 000 calls, median 713 ns, 216 over 1 ms; the publisher holds the lock for 2 ms",
   "- `-ffunction-sections -Wl,--shuffle-sections='*=<seed>'` needs lld or mold: clang 23 with `-fuse-ld=lld` gives a new function order per seed",
   "- TODO native Ubuntu: re-measure at 262 144 samples; these numbers are from 32 768, which matched within the WSL2 noise",
