@@ -1186,7 +1186,7 @@
    "slide_title": "Solution: A benchmark that lies",
    "file": "02 - Measuring performance/slides.md",
    "line": 1137,
-   "note": "- Measured: `taskset -c 2 ./lying_benchmark_solution --benchmark_filter='/1024$' --benchmark_repetitions=5`, gcc 15 and clang 22 `-O2`, median",
+   "note": "- Measured: `taskset -c 5 ./lying_benchmark_solution --benchmark_filter='/1024$' --benchmark_repetitions=5`, gcc 15, gcc 16 and clang 23 `-O2`, median",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -1213,8 +1213,8 @@
    ],
    "values": [
     {
-     "label": "checksum() gcc 15",
-     "slide": 52,
+     "label": "checksum() gcc 16",
+     "slide": 68,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -1222,8 +1222,8 @@
      "aggregate": "median"
     },
     {
-     "label": "checksum_unrolled() gcc 15",
-     "slide": 144,
+     "label": "checksum_unrolled() gcc 16",
+     "slide": 68,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -1231,8 +1231,8 @@
      "aggregate": "median"
     },
     {
-     "label": "checksum() clang 22",
-     "slide": 61,
+     "label": "checksum() clang 23",
+     "slide": 90,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -1240,8 +1240,8 @@
      "aggregate": "median"
     },
     {
-     "label": "checksum_unrolled() clang 22",
-     "slide": 160,
+     "label": "checksum_unrolled() clang 23",
+     "slide": 214,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -1249,19 +1249,19 @@
      "aggregate": "median"
     },
     {
-     "label": "about 2.7 times slower (144 / 52)",
-     "slide": 2.7,
+     "label": "2.4 times: 214 / 90 (clang 23)",
+     "slide": 2.4,
      "unit": "x",
      "where": "text",
-     "command": "gcc",
+     "command": "clang",
      "ratio": [
-      "checksum_unrolled() gcc 15",
-      "checksum() gcc 15"
+      "checksum_unrolled() clang 23",
+      "checksum() clang 23"
      ]
     }
    ],
    "vague": null,
-   "comment": "Time of one 1024-byte frame (real_time)."
+   "comment": "Time of one 1024-byte frame (real_time). The slide's gcc 15 column is measured by hand (g++-15 build of the same file, same core), not by this harness."
   },
   {
    "id": "02-step-1-nobody-reads-the-result",
@@ -1269,7 +1269,7 @@
    "slide_title": "Step 1: nobody reads the result",
    "file": "02 - Measuring performance/slides.md",
    "line": 1217,
-   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, `unused_result`, gcc 15 and clang 22 `-O2`",
+   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, `unused_result`, gcc 16 and clang 23 `-O2`",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -1297,7 +1297,7 @@
    "values": [
     {
      "label": "unused_result gcc",
-     "slide": 0.0,
+     "slide": 2.56e-10,
      "unit": "ns",
      "where": "code",
      "command": "gcc",
@@ -1323,7 +1323,7 @@
    "slide_title": "Step 2: the input is a constant",
    "file": "02 - Measuring performance/slides.md",
    "line": 1252,
-   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, `constant_input`, gcc 15 `-O2`, median; clang 22: 0.25 ns",
+   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, `constant_input`, gcc 16 `-O2`, median; clang 23: 0.35 ns",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -1351,7 +1351,7 @@
    "values": [
     {
      "label": "constant_input gcc",
-     "slide": 0.167,
+     "slide": 0.173,
      "unit": "ns",
      "where": "code",
      "command": "gcc",
@@ -1360,7 +1360,7 @@
     },
     {
      "label": "constant_input clang (note)",
-     "slide": 0.25,
+     "slide": 0.35,
      "unit": "ns",
      "where": "text",
      "command": "clang",
@@ -1377,7 +1377,7 @@
    "slide_title": "Step 3: a `volatile` variable",
    "file": "02 - Measuring performance/slides.md",
    "line": 1285,
-   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, `volatile_sink`, gcc 15 `-O2`, median; clang 22: 0.11 ns",
+   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, `volatile_sink`, gcc 16 `-O2`, median; clang 23: 0.17 ns",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -1405,7 +1405,7 @@
    "values": [
     {
      "label": "volatile_sink gcc",
-     "slide": 0.352,
+     "slide": 0.346,
      "unit": "ns",
      "where": "code",
      "command": "gcc",
@@ -1414,7 +1414,7 @@
     },
     {
      "label": "volatile_sink clang (note)",
-     "slide": 0.11,
+     "slide": 0.17,
      "unit": "ns",
      "where": "text",
      "command": "clang",
@@ -1431,7 +1431,7 @@
    "slide_title": "Step 4: an empty assembly statement",
    "file": "02 - Measuring performance/slides.md",
    "line": 1354,
-   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, `keep_result`, gcc 15 and clang 22 `-O2`, median",
+   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, `keep_result`, gcc 16 and clang 23 `-O2`, median",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -1458,8 +1458,8 @@
    ],
    "values": [
     {
-     "label": "keep_result gcc 15",
-     "slide": 0.18,
+     "label": "keep_result gcc 16",
+     "slide": 0.17,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -1467,8 +1467,8 @@
      "aggregate": "median"
     },
     {
-     "label": "keep_result clang 22",
-     "slide": 4.9,
+     "label": "keep_result clang 23",
+     "slide": 7.9,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -1485,7 +1485,7 @@
    "slide_title": "Step 5: all memory may have changed",
    "file": "02 - Measuring performance/slides.md",
    "line": 1388,
-   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, `keep_and_clobber`, gcc 15 and clang 22 `-O2`, median",
+   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, `keep_and_clobber`, gcc 16 and clang 23 `-O2`, median",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -1512,8 +1512,8 @@
    ],
    "values": [
     {
-     "label": "keep_and_clobber gcc 15",
-     "slide": 9.3,
+     "label": "keep_and_clobber gcc 16",
+     "slide": 10.9,
      "unit": "ns",
      "where": "text",
      "command": "gcc",
@@ -1521,8 +1521,8 @@
      "aggregate": "median"
     },
     {
-     "label": "keep_and_clobber clang 22",
-     "slide": 5.7,
+     "label": "keep_and_clobber clang 23",
+     "slide": 7.9,
      "unit": "ns",
      "where": "text",
      "command": "clang",
@@ -1539,7 +1539,7 @@
    "slide_title": "The library does not save you either",
    "file": "02 - Measuring performance/slides.md",
    "line": 1469,
-   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, `header_result_only` and `header_both`, gcc 15 `-O2`, median; clang 22 hoists it as well",
+   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, `header_result_only` and `header_both`, gcc 16 `-O2`, median; clang 23 hoists it as well",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -1567,7 +1567,7 @@
    "values": [
     {
      "label": "header_result_only gcc",
-     "slide": 0.168,
+     "slide": 0.173,
      "unit": "ns",
      "where": "code",
      "command": "gcc",
@@ -1576,7 +1576,7 @@
     },
     {
      "label": "header_both gcc",
-     "slide": 1.1,
+     "slide": 1.4,
      "unit": "ns",
      "where": "code",
      "command": "gcc",
@@ -1585,7 +1585,7 @@
     },
     {
      "label": "header_result_only clang (note: 'hoists it as well', no number)",
-     "slide": "hoisted",
+     "slide": 0.347,
      "unit": "ns",
      "where": "text",
      "command": "clang",
@@ -1602,7 +1602,7 @@
    "slide_title": "The ladder, measured",
    "file": "02 - Measuring performance/slides.md",
    "line": 1493,
-   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, rows in source order (`unused_result` to `do_not_optimize_both`), gcc 15 and clang 22 `-O2`, median; three divisions cannot take a third of a nanosecond",
+   "note": "- Measured: `taskset -c 2 ./elision --benchmark_repetitions=5`, rows in source order (`unused_result` to `do_not_optimize_both`), gcc 16 and clang 23 `-O2`, median; three divisions cannot take a third of a nanosecond",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -1629,8 +1629,8 @@
    ],
    "values": [
     {
-     "label": "Result not used gcc 15",
-     "slide": 0.0,
+     "label": "Result not used gcc 16",
+     "slide": 2.56e-10,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -1638,7 +1638,7 @@
      "aggregate": "median"
     },
     {
-     "label": "Constant input gcc 15",
+     "label": "Constant input gcc 16",
      "slide": 0.17,
      "unit": "ns",
      "where": "table",
@@ -1647,7 +1647,7 @@
      "aggregate": "median"
     },
     {
-     "label": "volatile variable gcc 15",
+     "label": "volatile variable gcc 16",
      "slide": 0.35,
      "unit": "ns",
      "where": "table",
@@ -1656,8 +1656,8 @@
      "aggregate": "median"
     },
     {
-     "label": "Result kept by hand gcc 15",
-     "slide": 0.18,
+     "label": "Result kept by hand gcc 16",
+     "slide": 0.17,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -1665,8 +1665,8 @@
      "aggregate": "median"
     },
     {
-     "label": "DoNotOptimize(result) gcc 15",
-     "slide": 8.9,
+     "label": "DoNotOptimize(result) gcc 16",
+     "slide": 10.9,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -1674,8 +1674,8 @@
      "aggregate": "median"
     },
     {
-     "label": "DoNotOptimize(input) and (result) gcc 15",
-     "slide": 8.9,
+     "label": "DoNotOptimize(input) and (result) gcc 16",
+     "slide": 10.9,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -1683,8 +1683,8 @@
      "aggregate": "median"
     },
     {
-     "label": "Result not used clang 22",
-     "slide": 0.0,
+     "label": "Result not used clang 23",
+     "slide": 2.34e-10,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -1692,8 +1692,8 @@
      "aggregate": "median"
     },
     {
-     "label": "Constant input clang 22",
-     "slide": 0.25,
+     "label": "Constant input clang 23",
+     "slide": 0.35,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -1701,8 +1701,8 @@
      "aggregate": "median"
     },
     {
-     "label": "volatile variable clang 22",
-     "slide": 0.11,
+     "label": "volatile variable clang 23",
+     "slide": 0.17,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -1710,8 +1710,8 @@
      "aggregate": "median"
     },
     {
-     "label": "Result kept by hand clang 22",
-     "slide": 4.9,
+     "label": "Result kept by hand clang 23",
+     "slide": 7.9,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -1719,8 +1719,8 @@
      "aggregate": "median"
     },
     {
-     "label": "DoNotOptimize(result) clang 22",
-     "slide": 4.9,
+     "label": "DoNotOptimize(result) clang 23",
+     "slide": 7.9,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -1728,8 +1728,8 @@
      "aggregate": "median"
     },
     {
-     "label": "DoNotOptimize(input) and (result) clang 22",
-     "slide": 4.9,
+     "label": "DoNotOptimize(input) and (result) clang 23",
+     "slide": 7.9,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -2920,7 +2920,7 @@
    "slide_title": "This loop measures throughput",
    "file": "02 - Measuring performance/slides.md",
    "line": 2417,
-   "note": "- Measured: `taskset -c 2 ./stream_or_single --benchmark_filter=phase --benchmark_repetitions=5`, gcc 15 `-O2`, median; clang 22: 5.1 and 12.3 ns",
+   "note": "- Measured: `taskset -c 2 ./stream_or_single --benchmark_filter=phase --benchmark_repetitions=5`, gcc 16 `-O2`, median; clang 23: 8.0 and 18.9 ns",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -2948,7 +2948,7 @@
    "values": [
     {
      "label": "stream gcc",
-     "slide": 6.6,
+     "slide": 10.9,
      "unit": "ns",
      "where": "text",
      "command": "gcc",
@@ -2957,7 +2957,7 @@
     },
     {
      "label": "chain gcc",
-     "slide": 14,
+     "slide": 21,
      "unit": "ns",
      "where": "text",
      "command": "gcc",
@@ -2966,7 +2966,7 @@
     },
     {
      "label": "stream clang (note)",
-     "slide": 5.1,
+     "slide": 8,
      "unit": "ns",
      "where": "text",
      "command": "clang",
@@ -2975,7 +2975,7 @@
     },
     {
      "label": "chain clang (note)",
-     "slide": 12.3,
+     "slide": 18.9,
      "unit": "ns",
      "where": "text",
      "command": "clang",
@@ -3457,7 +3457,7 @@
    "slide_title": "The same four operations, chained",
    "file": "03 - Classifying the bottleneck/slides.md",
    "line": 408,
-   "note": "- Measured: `taskset -c 3 ilp --benchmark_filter=four_operations`, gcc 15 `-O2`, time per element; clang 22: 0.65 and 2.3 ns",
+   "note": "- Measured: `taskset -c 3 ilp --benchmark_filter=four_operations`, gcc 16 `-O2`, time per element; clang 23: 0.76 and 2.7 ns",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -3485,7 +3485,7 @@
    "values": [
     {
      "label": "four operations, independent (gcc)",
-     "slide": 0.5,
+     "slide": 0.7,
      "unit": "ns",
      "where": "text",
      "command": "gcc",
@@ -3494,7 +3494,7 @@
     },
     {
      "label": "four operations, chained (gcc)",
-     "slide": 2.4,
+     "slide": 2.7,
      "unit": "ns",
      "where": "text",
      "command": "gcc",
@@ -3503,7 +3503,7 @@
     },
     {
      "label": "four operations, independent (clang, note)",
-     "slide": 0.65,
+     "slide": 0.76,
      "unit": "ns",
      "where": "text",
      "command": "clang",
@@ -3512,7 +3512,7 @@
     },
     {
      "label": "four operations, chained (clang, note)",
-     "slide": 2.3,
+     "slide": 2.7,
      "unit": "ns",
      "where": "text",
      "command": "clang",
@@ -3529,7 +3529,7 @@
    "slide_title": "Measuring a branch",
    "file": "03 - Classifying the bottleneck/slides.md",
    "line": 764,
-   "note": "- Measured: `taskset -c 3 branches --benchmark_filter='alarms_per_channel<count_alarms>/sorted:./limit:500$'`, gcc 15 and clang 22 `-O2`, time / 262 144 samples",
+   "note": "- Measured: `taskset -c 3 branches --benchmark_filter='alarms_per_channel<count_alarms>/sorted:./limit:500$'`, gcc 16 and clang 23 `-O2`, time / 262 144 samples",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -3557,7 +3557,7 @@
    "values": [
     {
      "label": "count_alarms random (gcc)",
-     "slide": 6.01,
+     "slide": 4.77,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -3566,7 +3566,7 @@
     },
     {
      "label": "count_alarms sorted (gcc)",
-     "slide": 0.62,
+     "slide": 0.35,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -3575,7 +3575,7 @@
     },
     {
      "label": "count_alarms random (clang)",
-     "slide": 6.41,
+     "slide": 4.19,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -3584,7 +3584,7 @@
     },
     {
      "label": "count_alarms sorted (clang)",
-     "slide": 0.5,
+     "slide": 0.3,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -3601,7 +3601,7 @@
    "slide_title": "Predictable is not the same as rare",
    "file": "03 - Classifying the bottleneck/slides.md",
    "line": 818,
-   "note": "- Measured: `taskset -c 3 branches --benchmark_filter='alarms_per_channel<count_alarms>/sorted:0'`, gcc 15 and clang 22 `-O2`, time / 262 144 samples; taken share = 100 - `limit` / 10",
+   "note": "- Measured: `taskset -c 3 branches --benchmark_filter='alarms_per_channel<count_alarms>/sorted:0'`, gcc 16 and clang 23 `-O2`, time / 262 144 samples; taken share = 100 - `limit` / 10",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -3629,7 +3629,7 @@
    "values": [
     {
      "label": "taken 100% (gcc)",
-     "slide": 0.534,
+     "slide": 0.462,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -3638,7 +3638,7 @@
     },
     {
      "label": "taken 99% (gcc)",
-     "slide": 0.729,
+     "slide": 0.522,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -3647,7 +3647,7 @@
     },
     {
      "label": "taken 95% (gcc)",
-     "slide": 1.137,
+     "slide": 0.874,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -3656,7 +3656,7 @@
     },
     {
      "label": "taken 90% (gcc)",
-     "slide": 1.18,
+     "slide": 1.59,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -3665,7 +3665,7 @@
     },
     {
      "label": "taken 75% (gcc)",
-     "slide": 3.305,
+     "slide": 2.862,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -3674,7 +3674,7 @@
     },
     {
      "label": "taken 50% (gcc)",
-     "slide": 6.009,
+     "slide": 4.785,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -3683,7 +3683,7 @@
     },
     {
      "label": "taken 25% (gcc)",
-     "slide": 4.36,
+     "slide": 3.39,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -3692,7 +3692,7 @@
     },
     {
      "label": "taken 10% (gcc)",
-     "slide": 1.638,
+     "slide": 1.698,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -3701,7 +3701,7 @@
     },
     {
      "label": "taken 5% (gcc)",
-     "slide": 0.957,
+     "slide": 1.008,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -3710,7 +3710,7 @@
     },
     {
      "label": "taken 1% (gcc)",
-     "slide": 0.71,
+     "slide": 0.44,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -3719,7 +3719,7 @@
     },
     {
      "label": "taken 0% (gcc)",
-     "slide": 0.387,
+     "slide": 0.242,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -3728,7 +3728,7 @@
     },
     {
      "label": "taken 100% (clang)",
-     "slide": 0.829,
+     "slide": 0.461,
      "unit": "ns",
      "where": "chart",
      "command": "clang",
@@ -3737,7 +3737,7 @@
     },
     {
      "label": "taken 99% (clang)",
-     "slide": 0.818,
+     "slide": 0.52,
      "unit": "ns",
      "where": "chart",
      "command": "clang",
@@ -3746,7 +3746,7 @@
     },
     {
      "label": "taken 95% (clang)",
-     "slide": 1.024,
+     "slide": 0.875,
      "unit": "ns",
      "where": "chart",
      "command": "clang",
@@ -3755,7 +3755,7 @@
     },
     {
      "label": "taken 90% (clang)",
-     "slide": 1.214,
+     "slide": 1.234,
      "unit": "ns",
      "where": "chart",
      "command": "clang",
@@ -3764,7 +3764,7 @@
     },
     {
      "label": "taken 75% (clang)",
-     "slide": 3.401,
+     "slide": 2.455,
      "unit": "ns",
      "where": "chart",
      "command": "clang",
@@ -3773,7 +3773,7 @@
     },
     {
      "label": "taken 50% (clang)",
-     "slide": 6.411,
+     "slide": 4.183,
      "unit": "ns",
      "where": "chart",
      "command": "clang",
@@ -3782,7 +3782,7 @@
     },
     {
      "label": "taken 25% (clang)",
-     "slide": 2.851,
+     "slide": 2.664,
      "unit": "ns",
      "where": "chart",
      "command": "clang",
@@ -3791,7 +3791,7 @@
     },
     {
      "label": "taken 10% (clang)",
-     "slide": 1.135,
+     "slide": 1.383,
      "unit": "ns",
      "where": "chart",
      "command": "clang",
@@ -3800,7 +3800,7 @@
     },
     {
      "label": "taken 5% (clang)",
-     "slide": 0.864,
+     "slide": 0.871,
      "unit": "ns",
      "where": "chart",
      "command": "clang",
@@ -3809,7 +3809,7 @@
     },
     {
      "label": "taken 1% (clang)",
-     "slide": 0.577,
+     "slide": 0.38,
      "unit": "ns",
      "where": "chart",
      "command": "clang",
@@ -3818,7 +3818,7 @@
     },
     {
      "label": "taken 0% (clang)",
-     "slide": 0.415,
+     "slide": 0.241,
      "unit": "ns",
      "where": "chart",
      "command": "clang",
@@ -6887,8 +6887,8 @@
    ],
    "values": [
     {
-     "label": "random order, gcc 15",
-     "slide": 0.44,
+     "label": "random order, gcc 16",
+     "slide": 0.69,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -6897,8 +6897,8 @@
      "aggregate": "median"
     },
     {
-     "label": "sorted, gcc 15",
-     "slide": 0.45,
+     "label": "sorted, gcc 16",
+     "slide": 0.69,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -6907,8 +6907,8 @@
      "aggregate": "median"
     },
     {
-     "label": "random order, clang 22",
-     "slide": 0.11,
+     "label": "random order, clang 23",
+     "slide": 0.18,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -6917,8 +6917,8 @@
      "aggregate": "median"
     },
     {
-     "label": "sorted, clang 22",
-     "slide": 0.12,
+     "label": "sorted, clang 23",
+     "slide": 0.18,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -7958,7 +7958,7 @@
    "values": [
     {
      "label": "calibrate() inlined",
-     "slide": 0.48,
+     "slide": 0.45,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -7968,7 +7968,7 @@
     },
     {
      "label": "calibrate() not inlined",
-     "slide": 1.07,
+     "slide": 0.93,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -7977,8 +7977,8 @@
      "aggregate": "median"
     },
     {
-     "label": "clang 22, inlined (note)",
-     "slide": 0.26,
+     "label": "clang 23, inlined (note)",
+     "slide": 0.27,
      "unit": "ns",
      "where": "note",
      "command": "clang",
@@ -7987,8 +7987,8 @@
      "aggregate": "median"
     },
     {
-     "label": "clang 22, not inlined (note)",
-     "slide": 1.07,
+     "label": "clang 23, not inlined (note)",
+     "slide": 0.98,
      "unit": "ns",
      "where": "note",
      "command": "clang",
@@ -8250,7 +8250,7 @@
    "slide_title": "Objects of several types",
    "file": "04 - Optimizing CPU-bound code/slides.md",
    "line": 1887,
-   "note": "- Measured: `dispatch_solution`, gcc 15",
+   "note": "- Measured: `dispatch_solution`, gcc 16",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -8278,7 +8278,7 @@
    "values": [
     {
      "label": "virtual, random order",
-     "slide": 8.9,
+     "slide": 9.4,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -8288,7 +8288,7 @@
     },
     {
      "label": "virtual, sorted by type",
-     "slide": 3.2,
+     "slide": 3.5,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -8298,7 +8298,7 @@
     },
     {
      "label": "std::variant, random order",
-     "slide": 1.5,
+     "slide": 1.2,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -8308,7 +8308,7 @@
     },
     {
      "label": "std::variant, sorted by type",
-     "slide": 0.8,
+     "slide": 0.7,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -8318,7 +8318,7 @@
     },
     {
      "label": "one vector per type",
-     "slide": 0.62,
+     "slide": 0.68,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -8327,8 +8327,8 @@
      "aggregate": "median"
     },
     {
-     "label": "clang 22, std::variant, random order (note)",
-     "slide": 6.9,
+     "label": "clang 23, std::variant, random order (note)",
+     "slide": 7.9,
      "unit": "ns",
      "where": "note",
      "command": "clang",
@@ -8337,8 +8337,8 @@
      "aggregate": "median"
     },
     {
-     "label": "clang 22, std::variant, sorted (note)",
-     "slide": 0.72,
+     "label": "clang 23, std::variant, sorted (note)",
+     "slide": 0.81,
      "unit": "ns",
      "where": "note",
      "command": "clang",
@@ -9617,8 +9617,8 @@
    ],
    "values": [
     {
-     "label": "* 0.1, gcc 15",
-     "slide": 0.33,
+     "label": "* 0.1, gcc 16",
+     "slide": 0.53,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -9627,8 +9627,8 @@
      "aggregate": "median"
     },
     {
-     "label": "* 0.1f, gcc 15",
-     "slide": 0.22,
+     "label": "* 0.1f, gcc 16",
+     "slide": 0.23,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -9637,8 +9637,8 @@
      "aggregate": "median"
     },
     {
-     "label": "* 0.1, clang 22",
-     "slide": 0.19,
+     "label": "* 0.1, clang 23",
+     "slide": 0.27,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -9647,8 +9647,8 @@
      "aggregate": "median"
     },
     {
-     "label": "* 0.1f, clang 22",
-     "slide": 0.046,
+     "label": "* 0.1f, clang 23",
+     "slide": 0.048,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -14018,7 +14018,7 @@
    "slide_title": "Seeing the allocations",
    "file": "05 - Optimizing memory and IO/slides.md",
    "line": 2066,
-   "note": "- TODO capture on the delivery machine: `heaptrack ./telemetry_lines --benchmark_filter=collector`, then `heaptrack_print -f heaptrack.telemetry_lines.*.zst | head -40`",
+   "note": "- Measured: `setarch -R heaptrack ./telemetry_lines --benchmark_filter=collector`, then `heaptrack_print -f heaptrack.telemetry_lines.*.zst | head -40`, gcc 16",
    "kind": "perf",
    "compilers": [
     "gcc"
@@ -17591,7 +17591,7 @@
    "slide_title": "Ask the compiler",
    "file": "06 - Concurrency for performance/slides.md",
    "line": 1496,
-   "note": "- Measured: `./lock_free_report` built with gcc 15 and with clang 22, x86-64 defaults; then each with `-mcx16`",
+   "note": "- Measured: `./lock_free_report` built with gcc 16 and with clang 23, x86-64 defaults; then each with `-mcx16`",
    "kind": "program",
    "compilers": [
     "gcc",
@@ -18737,7 +18737,7 @@
    "slide_title": "The standard parallel algorithms",
    "file": "06 - Concurrency for performance/slides.md",
    "line": 2463,
-   "note": "- TODO before delivery: `par_crossover` pins its main thread to one core first, and TBB's workers inherit that mask: fix, re-run with TBB, compare \"std par\" with \"thread pool\"",
+   "note": "- With TBB, gcc 16: std par matches the pool on the expensive function from 64 K elements; on the cheap one it is 2.5 to 3.6 times slower than the pool from 16 K to 1 M",
    "kind": "program",
    "compilers": [
     "gcc"
@@ -18760,7 +18760,7 @@
    "values": [
     {
      "label": "scale: thread pool, 256 elements",
-     "slide": null,
+     "slide": 15,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18769,7 +18769,7 @@
     },
     {
      "label": "scale: std par, 256 elements",
-     "slide": null,
+     "slide": 18,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18778,7 +18778,7 @@
     },
     {
      "label": "scale: thread pool, 1024 elements",
-     "slide": null,
+     "slide": 4,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18787,7 +18787,7 @@
     },
     {
      "label": "scale: std par, 1024 elements",
-     "slide": null,
+     "slide": 5,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18796,7 +18796,7 @@
     },
     {
      "label": "scale: thread pool, 4096 elements",
-     "slide": null,
+     "slide": 1,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18805,7 +18805,7 @@
     },
     {
      "label": "scale: std par, 4096 elements",
-     "slide": null,
+     "slide": 2,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18814,7 +18814,7 @@
     },
     {
      "label": "scale: thread pool, 16384 elements",
-     "slide": null,
+     "slide": 0.296,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18823,7 +18823,7 @@
     },
     {
      "label": "scale: std par, 16384 elements",
-     "slide": null,
+     "slide": 1,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18832,7 +18832,7 @@
     },
     {
      "label": "scale: thread pool, 65536 elements",
-     "slide": null,
+     "slide": 0.15,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18841,7 +18841,7 @@
     },
     {
      "label": "scale: std par, 65536 elements",
-     "slide": null,
+     "slide": 0.431,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18850,7 +18850,7 @@
     },
     {
      "label": "scale: thread pool, 262144 elements",
-     "slide": null,
+     "slide": 0.083,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18859,7 +18859,7 @@
     },
     {
      "label": "scale: std par, 262144 elements",
-     "slide": null,
+     "slide": 0.292,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18868,7 +18868,7 @@
     },
     {
      "label": "scale: thread pool, 1048576 elements",
-     "slide": null,
+     "slide": 0.074,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18877,7 +18877,7 @@
     },
     {
      "label": "scale: std par, 1048576 elements",
-     "slide": null,
+     "slide": 0.269,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18886,7 +18886,7 @@
     },
     {
      "label": "scale: thread pool, 4194304 elements",
-     "slide": null,
+     "slide": 0.105,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18895,7 +18895,7 @@
     },
     {
      "label": "scale: std par, 4194304 elements",
-     "slide": null,
+     "slide": 0.27,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18904,7 +18904,7 @@
     },
     {
      "label": "scale: thread pool, 16777216 elements",
-     "slide": null,
+     "slide": 0.178,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18913,7 +18913,7 @@
     },
     {
      "label": "scale: std par, 16777216 elements",
-     "slide": null,
+     "slide": 0.287,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18922,7 +18922,7 @@
     },
     {
      "label": "tone_map: thread pool, 256 elements",
-     "slide": null,
+     "slide": 15,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18931,7 +18931,7 @@
     },
     {
      "label": "tone_map: std par, 256 elements",
-     "slide": null,
+     "slide": 19,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18940,7 +18940,7 @@
     },
     {
      "label": "tone_map: thread pool, 1024 elements",
-     "slide": null,
+     "slide": 5,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18949,7 +18949,7 @@
     },
     {
      "label": "tone_map: std par, 1024 elements",
-     "slide": null,
+     "slide": 6,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18958,7 +18958,7 @@
     },
     {
      "label": "tone_map: thread pool, 4096 elements",
-     "slide": null,
+     "slide": 2,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18967,7 +18967,7 @@
     },
     {
      "label": "tone_map: std par, 4096 elements",
-     "slide": null,
+     "slide": 3,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18976,7 +18976,7 @@
     },
     {
      "label": "tone_map: thread pool, 16384 elements",
-     "slide": null,
+     "slide": 1,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18985,7 +18985,7 @@
     },
     {
      "label": "tone_map: std par, 16384 elements",
-     "slide": null,
+     "slide": 2,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -18994,7 +18994,7 @@
     },
     {
      "label": "tone_map: thread pool, 65536 elements",
-     "slide": null,
+     "slide": 1,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -19003,7 +19003,7 @@
     },
     {
      "label": "tone_map: std par, 65536 elements",
-     "slide": null,
+     "slide": 1,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -19012,7 +19012,7 @@
     },
     {
      "label": "tone_map: thread pool, 262144 elements",
-     "slide": null,
+     "slide": 1,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -19021,7 +19021,7 @@
     },
     {
      "label": "tone_map: std par, 262144 elements",
-     "slide": null,
+     "slide": 1,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -19030,7 +19030,7 @@
     },
     {
      "label": "tone_map: thread pool, 1048576 elements",
-     "slide": null,
+     "slide": 1,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -19039,7 +19039,7 @@
     },
     {
      "label": "tone_map: std par, 1048576 elements",
-     "slide": null,
+     "slide": 1,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -19048,7 +19048,7 @@
     },
     {
      "label": "tone_map: thread pool, 4194304 elements",
-     "slide": null,
+     "slide": 1,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -19057,7 +19057,7 @@
     },
     {
      "label": "tone_map: std par, 4194304 elements",
-     "slide": null,
+     "slide": 1,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -19066,7 +19066,7 @@
     },
     {
      "label": "tone_map: thread pool, 16777216 elements",
-     "slide": null,
+     "slide": 1,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -19075,7 +19075,7 @@
     },
     {
      "label": "tone_map: std par, 16777216 elements",
-     "slide": null,
+     "slide": 1,
      "unit": "ns",
      "where": "new",
      "command": "gcc",
@@ -19100,7 +19100,7 @@
    "slide_title": "When is a parallel loop worth starting?",
    "file": "06 - Concurrency for performance/slides.md",
    "line": 2551,
-   "note": "- Measured: `taskset -c 6-9 ./par_crossover`, gcc 15 `-O2`, second table (`tone_map`), columns 1 to 3, the program's best of 7 per point",
+   "note": "- Measured: `taskset -c 2-5 ./par_crossover`, gcc 16 `-O2`, second table (`tone_map`), the program's best of 7 per point",
    "kind": "program",
    "compilers": [
     "gcc"
@@ -19121,7 +19121,7 @@
    "values": [
     {
      "label": "tone_map: sequential, 256 elements",
-     "slide": 4.438,
+     "slide": 4.574,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19130,7 +19130,7 @@
     },
     {
      "label": "tone_map: 4 new threads per call, 256 elements",
-     "slide": 205.17,
+     "slide": 195.88,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19139,7 +19139,7 @@
     },
     {
      "label": "tone_map: pool of 4 threads, 256 elements",
-     "slide": 204.469,
+     "slide": 15.373,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19148,7 +19148,7 @@
     },
     {
      "label": "tone_map: sequential, 1K elements",
-     "slide": 8.913,
+     "slide": 4.58,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19157,7 +19157,7 @@
     },
     {
      "label": "tone_map: 4 new threads per call, 1K elements",
-     "slide": 99.847,
+     "slide": 51.089,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19166,7 +19166,7 @@
     },
     {
      "label": "tone_map: pool of 4 threads, 1K elements",
-     "slide": 64.675,
+     "slide": 4.543,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19175,7 +19175,7 @@
     },
     {
      "label": "tone_map: sequential, 4K elements",
-     "slide": 8.536,
+     "slide": 4.568,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19184,7 +19184,7 @@
     },
     {
      "label": "tone_map: 4 new threads per call, 4K elements",
-     "slide": 25.812,
+     "slide": 13.829,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19193,7 +19193,7 @@
     },
     {
      "label": "tone_map: pool of 4 threads, 4K elements",
-     "slide": 27.621,
+     "slide": 2.009,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19202,7 +19202,7 @@
     },
     {
      "label": "tone_map: sequential, 16K elements",
-     "slide": 5.262,
+     "slide": 4.577,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19211,7 +19211,7 @@
     },
     {
      "label": "tone_map: 4 new threads per call, 16K elements",
-     "slide": 12.366,
+     "slide": 5.089,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19220,7 +19220,7 @@
     },
     {
      "label": "tone_map: pool of 4 threads, 16K elements",
-     "slide": 7.314,
+     "slide": 1.381,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19229,7 +19229,7 @@
     },
     {
      "label": "tone_map: sequential, 64K elements",
-     "slide": 6.451,
+     "slide": 4.574,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19238,7 +19238,7 @@
     },
     {
      "label": "tone_map: 4 new threads per call, 64K elements",
-     "slide": 7.447,
+     "slide": 3.016,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19247,7 +19247,7 @@
     },
     {
      "label": "tone_map: pool of 4 threads, 64K elements",
-     "slide": 3.397,
+     "slide": 1.234,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19256,7 +19256,7 @@
     },
     {
      "label": "tone_map: sequential, 256K elements",
-     "slide": 5.676,
+     "slide": 4.576,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19265,7 +19265,7 @@
     },
     {
      "label": "tone_map: 4 new threads per call, 256K elements",
-     "slide": 8.319,
+     "slide": 2.809,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19274,7 +19274,7 @@
     },
     {
      "label": "tone_map: pool of 4 threads, 256K elements",
-     "slide": 2.722,
+     "slide": 1.245,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19283,7 +19283,7 @@
     },
     {
      "label": "tone_map: sequential, 1M elements",
-     "slide": 7.748,
+     "slide": 4.584,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19292,7 +19292,7 @@
     },
     {
      "label": "tone_map: 4 new threads per call, 1M elements",
-     "slide": 6.977,
+     "slide": 2.523,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19301,7 +19301,7 @@
     },
     {
      "label": "tone_map: pool of 4 threads, 1M elements",
-     "slide": 2.061,
+     "slide": 1.223,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19310,7 +19310,7 @@
     },
     {
      "label": "tone_map: sequential, 4M elements",
-     "slide": 7.297,
+     "slide": 4.594,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19319,7 +19319,7 @@
     },
     {
      "label": "tone_map: 4 new threads per call, 4M elements",
-     "slide": 9.713,
+     "slide": 1.79,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19328,7 +19328,7 @@
     },
     {
      "label": "tone_map: pool of 4 threads, 4M elements",
-     "slide": 3.304,
+     "slide": 1.162,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19337,7 +19337,7 @@
     },
     {
      "label": "tone_map: sequential, 16M elements",
-     "slide": 5.43,
+     "slide": 4.6,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19346,7 +19346,7 @@
     },
     {
      "label": "tone_map: 4 new threads per call, 16M elements",
-     "slide": 7.287,
+     "slide": 1.202,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19355,7 +19355,7 @@
     },
     {
      "label": "tone_map: pool of 4 threads, 16M elements",
-     "slide": 1.365,
+     "slide": 1.15,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19364,7 +19364,7 @@
     }
    ],
    "vague": null,
-   "comment": "par_crossover prints 'scale (cheap)' first (match 0) and 'tone_map (expensive)' second (match 1); one run, best of 7 inside the program; columns 1 to 3 (the 4th, std par, is the TBB TODO). The text slide after the charts quotes crossovers (a pool wins from about 65 000 elements at 5 ns per element, from about 250 000 at 0.3 ns): read them off the new table. Provisional."
+   "comment": "par_crossover prints 'scale (cheap)' first (match 0) and 'tone_map (expensive)' second (match 1); one run, best of 7 inside the program; values for columns 1 to 3. The chart's 4th series, std par (TBB), is on the slide but not in this entry yet. The text slide after the charts quotes crossovers: read them off the new table."
   },
   {
    "id": "06-when-is-a-parallel-loop-worth-starting-2",
@@ -19372,7 +19372,7 @@
    "slide_title": "When is a parallel loop worth starting?",
    "file": "06 - Concurrency for performance/slides.md",
    "line": 2606,
-   "note": "- Measured: `taskset -c 6-9 ./par_crossover`, gcc 15 `-O2`, first table (`scale`), columns 1 to 3, the program's best of 7 per point",
+   "note": "- Measured: `taskset -c 2-5 ./par_crossover`, gcc 16 `-O2`, first table (`scale`), the program's best of 7 per point",
    "kind": "program",
    "compilers": [
     "gcc"
@@ -19393,7 +19393,7 @@
    "values": [
     {
      "label": "scale: sequential, 256 elements",
-     "slide": 0.201,
+     "slide": 0.328,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19402,7 +19402,7 @@
     },
     {
      "label": "scale: 4 new threads per call, 256 elements",
-     "slide": 173.232,
+     "slide": 198.175,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19411,7 +19411,7 @@
     },
     {
      "label": "scale: pool of 4 threads, 256 elements",
-     "slide": 150.545,
+     "slide": 14.877,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19420,7 +19420,7 @@
     },
     {
      "label": "scale: sequential, 1K elements",
-     "slide": 0.25,
+     "slide": 0.27,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19429,7 +19429,7 @@
     },
     {
      "label": "scale: 4 new threads per call, 1K elements",
-     "slide": 49.006,
+     "slide": 48.353,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19438,7 +19438,7 @@
     },
     {
      "label": "scale: pool of 4 threads, 1K elements",
-     "slide": 78.704,
+     "slide": 3.532,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19447,7 +19447,7 @@
     },
     {
      "label": "scale: sequential, 4K elements",
-     "slide": 0.241,
+     "slide": 0.265,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19456,7 +19456,7 @@
     },
     {
      "label": "scale: 4 new threads per call, 4K elements",
-     "slide": 12.584,
+     "slide": 12.355,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19465,7 +19465,7 @@
     },
     {
      "label": "scale: pool of 4 threads, 4K elements",
-     "slide": 9.667,
+     "slide": 0.948,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19474,7 +19474,7 @@
     },
     {
      "label": "scale: sequential, 16K elements",
-     "slide": 0.368,
+     "slide": 0.384,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19483,7 +19483,7 @@
     },
     {
      "label": "scale: 4 new threads per call, 16K elements",
-     "slide": 4.852,
+     "slide": 3.291,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19492,7 +19492,7 @@
     },
     {
      "label": "scale: pool of 4 threads, 16K elements",
-     "slide": 3.121,
+     "slide": 0.296,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19501,7 +19501,7 @@
     },
     {
      "label": "scale: sequential, 64K elements",
-     "slide": 0.297,
+     "slide": 0.271,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19510,7 +19510,7 @@
     },
     {
      "label": "scale: 4 new threads per call, 64K elements",
-     "slide": 1.114,
+     "slide": 0.888,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19519,7 +19519,7 @@
     },
     {
      "label": "scale: pool of 4 threads, 64K elements",
-     "slide": 1.1,
+     "slide": 0.1,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19528,7 +19528,7 @@
     },
     {
      "label": "scale: sequential, 256K elements",
-     "slide": 0.419,
+     "slide": 0.271,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19537,7 +19537,7 @@
     },
     {
      "label": "scale: 4 new threads per call, 256K elements",
-     "slide": 0.531,
+     "slide": 0.316,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19546,7 +19546,7 @@
     },
     {
      "label": "scale: pool of 4 threads, 256K elements",
-     "slide": 0.367,
+     "slide": 0.083,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19555,7 +19555,7 @@
     },
     {
      "label": "scale: sequential, 1M elements",
-     "slide": 0.327,
+     "slide": 0.283,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19564,7 +19564,7 @@
     },
     {
      "label": "scale: 4 new threads per call, 1M elements",
-     "slide": 0.499,
+     "slide": 0.211,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19573,7 +19573,7 @@
     },
     {
      "label": "scale: pool of 4 threads, 1M elements",
-     "slide": 0.159,
+     "slide": 0.074,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19582,7 +19582,7 @@
     },
     {
      "label": "scale: sequential, 4M elements",
-     "slide": 1.03,
+     "slide": 0.43,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19591,7 +19591,7 @@
     },
     {
      "label": "scale: 4 new threads per call, 4M elements",
-     "slide": 2.204,
+     "slide": 0.233,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19600,7 +19600,7 @@
     },
     {
      "label": "scale: pool of 4 threads, 4M elements",
-     "slide": 0.289,
+     "slide": 0.105,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19609,7 +19609,7 @@
     },
     {
      "label": "scale: sequential, 16M elements",
-     "slide": 0.908,
+     "slide": 0.44,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19618,7 +19618,7 @@
     },
     {
      "label": "scale: 4 new threads per call, 16M elements",
-     "slide": 0.891,
+     "slide": 0.249,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19627,7 +19627,7 @@
     },
     {
      "label": "scale: pool of 4 threads, 16M elements",
-     "slide": 0.315,
+     "slide": 0.178,
      "unit": "ns",
      "where": "chart",
      "command": "gcc",
@@ -19636,7 +19636,7 @@
     }
    ],
    "vague": null,
-   "comment": "par_crossover prints 'scale (cheap)' first (match 0) and 'tone_map (expensive)' second (match 1); one run, best of 7 inside the program; columns 1 to 3 (the 4th, std par, is the TBB TODO). The text slide after the charts quotes crossovers (a pool wins from about 65 000 elements at 5 ns per element, from about 250 000 at 0.3 ns): read them off the new table. Provisional."
+   "comment": "par_crossover prints 'scale (cheap)' first (match 0) and 'tone_map (expensive)' second (match 1); one run, best of 7 inside the program; values for columns 1 to 3. The chart's 4th series, std par (TBB), is on the slide but not in this entry yet. The text slide after the charts quotes crossovers: read them off the new table."
   },
   {
    "id": "06-when-is-a-parallel-loop-worth-starting-3",
@@ -19682,7 +19682,7 @@
    "slide_title": "The same function, in a `.cpp` and in a header",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 553,
-   "note": "- Measured: `inlining --benchmark_filter='over_buffer'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 10`; gcc 15 and clang 22 builds; the slide shows the fastest repetition (min CPU time)",
+   "note": "- Measured: `inlining --benchmark_filter='over_buffer'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 5`; gcc 16 and clang 23 builds; the slide shows the fastest repetition (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -19709,8 +19709,8 @@
    ],
    "values": [
     {
-     "label": "calibrate() in another .cpp (gcc 15)",
-     "slide": 17.2,
+     "label": "calibrate() in another .cpp (gcc 16)",
+     "slide": 14.1,
      "unit": "us",
      "where": "table",
      "command": "gcc",
@@ -19719,8 +19719,8 @@
      "aggregate": "min"
     },
     {
-     "label": "calibrate() in another .cpp (clang 22)",
-     "slide": 10.6,
+     "label": "calibrate() in another .cpp (clang 23)",
+     "slide": 14.4,
      "unit": "us",
      "where": "table",
      "command": "clang",
@@ -19729,8 +19729,8 @@
      "aggregate": "min"
     },
     {
-     "label": "calibrate() inline in the header (gcc 15)",
-     "slide": 3.0,
+     "label": "calibrate() inline in the header (gcc 16)",
+     "slide": 3,
      "unit": "us",
      "where": "table",
      "command": "gcc",
@@ -19739,8 +19739,8 @@
      "aggregate": "min"
     },
     {
-     "label": "calibrate() inline in the header (clang 22)",
-     "slide": 2.0,
+     "label": "calibrate() inline in the header (clang 23)",
+     "slide": 3,
      "unit": "us",
      "where": "table",
      "command": "clang",
@@ -19749,7 +19749,7 @@
      "aggregate": "min"
     },
     {
-     "label": "speed-up from inlining (gcc 15)",
+     "label": "speed-up from inlining (gcc 16)",
      "slide": "more than 5 times",
      "unit": "x",
      "where": "text",
@@ -19760,7 +19760,7 @@
      ]
     },
     {
-     "label": "speed-up from inlining (clang 22)",
+     "label": "speed-up from inlining (clang 23)",
      "slide": "more than 5 times",
      "unit": "x",
      "where": "text",
@@ -19780,7 +19780,7 @@
    "slide_title": "When inlining hurts",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 670,
-   "note": "- Measured: `size` (text column) of the `inline_size_never`, `inline_size_heuristic`, `inline_size_always` object files, `-O2`, gcc 15 and clang 22 builds; exact, no statistic",
+   "note": "- Measured: `size` (text column) of the `inline_size_never`, `inline_size_heuristic`, `inline_size_always` object files, `-O2`, gcc 16 and clang 23 builds; exact, no statistic",
    "kind": "program",
    "compilers": [
     "gcc",
@@ -19809,7 +19809,7 @@
    ],
    "values": [
     {
-     "label": "Parser never inlined (gcc 15)",
+     "label": "Parser never inlined (gcc 16)",
      "slide": 6.2,
      "unit": "KB",
      "where": "table",
@@ -19818,8 +19818,8 @@
      "aggregate": "min"
     },
     {
-     "label": "Compiler's own choice (gcc 15)",
-     "slide": 59.7,
+     "label": "Compiler's own choice (gcc 16)",
+     "slide": 59.6,
      "unit": "KB",
      "where": "table",
      "command": "gcc",
@@ -19827,8 +19827,8 @@
      "aggregate": "min"
     },
     {
-     "label": "always_inline (gcc 15)",
-     "slide": 64.6,
+     "label": "always_inline (gcc 16)",
+     "slide": 60.6,
      "unit": "KB",
      "where": "table",
      "command": "gcc",
@@ -19836,7 +19836,7 @@
      "aggregate": "min"
     },
     {
-     "label": "Parser never inlined (clang 22)",
+     "label": "Parser never inlined (clang 23)",
      "slide": 7.9,
      "unit": "KB",
      "where": "table",
@@ -19845,7 +19845,7 @@
      "aggregate": "min"
     },
     {
-     "label": "Compiler's own choice (clang 22)",
+     "label": "Compiler's own choice (clang 23)",
      "slide": 43.6,
      "unit": "KB",
      "where": "table",
@@ -19854,8 +19854,8 @@
      "aggregate": "min"
     },
     {
-     "label": "always_inline (clang 22)",
-     "slide": 51.3,
+     "label": "always_inline (clang 23)",
+     "slide": 51.5,
      "unit": "KB",
      "where": "table",
      "command": "clang",
@@ -19872,7 +19872,7 @@
    "slide_title": "Keep the rare path out of the hot one",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 743,
-   "note": "- Measured: `inlining --benchmark_filter='record_samples'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 10`; gcc 15 and clang 22 builds; the slide shows the fastest repetition (min CPU time)",
+   "note": "- Measured: `inlining --benchmark_filter='record_samples'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 5`; gcc 16 and clang 23 builds; the slide shows the fastest repetition (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -19899,8 +19899,8 @@
    ],
    "values": [
     {
-     "label": "close() written inside append() (gcc 15)",
-     "slide": 1.6,
+     "label": "close() written inside append() (gcc 16)",
+     "slide": 1.7,
      "unit": "us",
      "where": "table",
      "command": "gcc",
@@ -19909,8 +19909,8 @@
      "aggregate": "min"
     },
     {
-     "label": "close() written inside append() (clang 22)",
-     "slide": 2.2,
+     "label": "close() written inside append() (clang 23)",
+     "slide": 2.8,
      "unit": "us",
      "where": "table",
      "command": "clang",
@@ -19919,8 +19919,8 @@
      "aggregate": "min"
     },
     {
-     "label": "close() cold and out of line (gcc 15)",
-     "slide": 1.7,
+     "label": "close() cold and out of line (gcc 16)",
+     "slide": 1.6,
      "unit": "us",
      "where": "table",
      "command": "gcc",
@@ -19929,8 +19929,8 @@
      "aggregate": "min"
     },
     {
-     "label": "close() cold and out of line (clang 22)",
-     "slide": 1.0,
+     "label": "close() cold and out of line (clang 23)",
+     "slide": 1,
      "unit": "us",
      "where": "table",
      "command": "clang",
@@ -19970,7 +19970,7 @@
    "slide_title": "Solution: The slow byte",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 814,
-   "note": "- Measured: `byte_increment --benchmark_filter='brighten_image'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 10`; gcc 15 and clang 22 builds; the slide shows the fastest repetition (min CPU time)",
+   "note": "- Measured: `byte_increment --benchmark_filter='brighten_image'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 5`; gcc 16 and clang 23 builds; the slide shows the fastest repetition (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -19997,8 +19997,8 @@
    ],
    "values": [
     {
-     "label": "char (gcc 15)",
-     "slide": 1077,
+     "label": "char (gcc 16)",
+     "slide": 1524,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20007,8 +20007,8 @@
      "aggregate": "min"
     },
     {
-     "label": "char (clang 22)",
-     "slide": 1791,
+     "label": "char (clang 23)",
+     "slide": 1533,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20017,8 +20017,8 @@
      "aggregate": "min"
     },
     {
-     "label": "signed char (gcc 15)",
-     "slide": 1097,
+     "label": "signed char (gcc 16)",
+     "slide": 1522,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20027,8 +20027,8 @@
      "aggregate": "min"
     },
     {
-     "label": "signed char (clang 22)",
-     "slide": 1713,
+     "label": "signed char (clang 23)",
+     "slide": 1532,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20037,8 +20037,8 @@
      "aggregate": "min"
     },
     {
-     "label": "unsigned char (gcc 15)",
-     "slide": 1239,
+     "label": "unsigned char (gcc 16)",
+     "slide": 1521,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20047,8 +20047,8 @@
      "aggregate": "min"
     },
     {
-     "label": "unsigned char (clang 22)",
-     "slide": 1095,
+     "label": "unsigned char (clang 23)",
+     "slide": 1549,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20057,8 +20057,8 @@
      "aggregate": "min"
     },
     {
-     "label": "std::byte (gcc 15)",
-     "slide": 1194,
+     "label": "std::byte (gcc 16)",
+     "slide": 1458,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20067,8 +20067,8 @@
      "aggregate": "min"
     },
     {
-     "label": "std::byte (clang 22)",
-     "slide": 1052,
+     "label": "std::byte (clang 23)",
+     "slide": 1532,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20077,8 +20077,8 @@
      "aggregate": "min"
     },
     {
-     "label": "char8_t (gcc 15)",
-     "slide": 112,
+     "label": "char8_t (gcc 16)",
+     "slide": 73,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20087,8 +20087,8 @@
      "aggregate": "min"
     },
     {
-     "label": "char8_t (clang 22)",
-     "slide": 46,
+     "label": "char8_t (clang 23)",
+     "slide": 60,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20097,7 +20097,7 @@
      "aggregate": "min"
     },
     {
-     "label": "char / char8_t (gcc 15)",
+     "label": "char / char8_t (gcc 16)",
      "slide": "factor of 10 to 40",
      "unit": "x",
      "where": "text",
@@ -20108,7 +20108,7 @@
      ]
     },
     {
-     "label": "char / char8_t (clang 22)",
+     "label": "char / char8_t (clang 23)",
      "slide": "factor of 10 to 40",
      "unit": "x",
      "where": "text",
@@ -20128,7 +20128,7 @@
    "slide_title": "Solution: The slow byte",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 939,
-   "note": "- Measured: `byte_increment_solution --benchmark_filter='brighten_image'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 10`; gcc 15 and clang 22 builds; the slide shows the fastest repetition (min CPU time)",
+   "note": "- Measured: `byte_increment_solution --benchmark_filter='brighten_image'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 5`; gcc 16 and clang 23 builds; the slide shows the fastest repetition (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -20155,8 +20155,8 @@
    ],
    "values": [
     {
-     "label": "char (gcc 15)",
-     "slide": 90,
+     "label": "char (gcc 16)",
+     "slide": 76,
      "unit": "ns",
      "where": "text",
      "command": "gcc",
@@ -20165,8 +20165,8 @@
      "aggregate": "min"
     },
     {
-     "label": "char (clang 22)",
-     "slide": 50,
+     "label": "char (clang 23)",
+     "slide": 59,
      "unit": "ns",
      "where": "text",
      "command": "clang",
@@ -20175,8 +20175,8 @@
      "aggregate": "min"
     },
     {
-     "label": "signed char (gcc 15)",
-     "slide": 90,
+     "label": "signed char (gcc 16)",
+     "slide": 70,
      "unit": "ns",
      "where": "text",
      "command": "gcc",
@@ -20185,8 +20185,8 @@
      "aggregate": "min"
     },
     {
-     "label": "signed char (clang 22)",
-     "slide": 50,
+     "label": "signed char (clang 23)",
+     "slide": 58,
      "unit": "ns",
      "where": "text",
      "command": "clang",
@@ -20195,8 +20195,8 @@
      "aggregate": "min"
     },
     {
-     "label": "unsigned char (gcc 15)",
-     "slide": 90,
+     "label": "unsigned char (gcc 16)",
+     "slide": 77,
      "unit": "ns",
      "where": "text",
      "command": "gcc",
@@ -20205,8 +20205,8 @@
      "aggregate": "min"
     },
     {
-     "label": "unsigned char (clang 22)",
-     "slide": 50,
+     "label": "unsigned char (clang 23)",
+     "slide": 59,
      "unit": "ns",
      "where": "text",
      "command": "clang",
@@ -20215,8 +20215,8 @@
      "aggregate": "min"
     },
     {
-     "label": "std::byte (gcc 15)",
-     "slide": 90,
+     "label": "std::byte (gcc 16)",
+     "slide": 70,
      "unit": "ns",
      "where": "text",
      "command": "gcc",
@@ -20225,8 +20225,8 @@
      "aggregate": "min"
     },
     {
-     "label": "std::byte (clang 22)",
-     "slide": 50,
+     "label": "std::byte (clang 23)",
+     "slide": 58,
      "unit": "ns",
      "where": "text",
      "command": "clang",
@@ -20235,8 +20235,8 @@
      "aggregate": "min"
     },
     {
-     "label": "char8_t (gcc 15)",
-     "slide": 90,
+     "label": "char8_t (gcc 16)",
+     "slide": 70,
      "unit": "ns",
      "where": "text",
      "command": "gcc",
@@ -20245,8 +20245,8 @@
      "aggregate": "min"
     },
     {
-     "label": "char8_t (clang 22)",
-     "slide": 50,
+     "label": "char8_t (clang 23)",
+     "slide": 59,
      "unit": "ns",
      "where": "text",
      "command": "clang",
@@ -20264,7 +20264,7 @@
    "slide_title": "A reference parameter",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 1058,
-   "note": "- Measured: `aliasing --benchmark_filter='amplify_buffer'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 10`; gcc 15 and clang 22 builds; the slide shows the fastest repetition (min CPU time)",
+   "note": "- Measured: `aliasing --benchmark_filter='amplify_buffer'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 5`; gcc 16 and clang 23 builds; the slide shows the fastest repetition (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -20291,8 +20291,8 @@
    ],
    "values": [
     {
-     "label": "const float& gain (gcc 15)",
-     "slide": 1246,
+     "label": "const float& gain (gcc 16)",
+     "slide": 1030,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20301,8 +20301,8 @@
      "aggregate": "min"
     },
     {
-     "label": "const float& gain (clang 22)",
-     "slide": 236,
+     "label": "const float& gain (clang 23)",
+     "slide": 192,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20311,8 +20311,8 @@
      "aggregate": "min"
     },
     {
-     "label": "float gain (gcc 15)",
-     "slide": 304,
+     "label": "float gain (gcc 16)",
+     "slide": 238,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20321,8 +20321,8 @@
      "aggregate": "min"
     },
     {
-     "label": "float gain (clang 22)",
-     "slide": 226,
+     "label": "float gain (clang 23)",
+     "slide": 197,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20340,7 +20340,7 @@
    "slide_title": "Buffers that may overlap",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 1133,
-   "note": "- Measured: `aliasing --benchmark_filter='mix_buffers'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 10`; gcc 15 and clang 22 builds; the slide shows the fastest repetition (min CPU time)",
+   "note": "- Measured: `aliasing --benchmark_filter='mix_buffers'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 5`; gcc 16 and clang 23 builds; the slide shows the fastest repetition (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -20367,8 +20367,8 @@
    ],
    "values": [
     {
-     "label": "mix() (gcc 15)",
-     "slide": 1212,
+     "label": "mix() (gcc 16)",
+     "slide": 984,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20377,8 +20377,8 @@
      "aggregate": "min"
     },
     {
-     "label": "mix() (clang 22)",
-     "slide": 354,
+     "label": "mix() (clang 23)",
+     "slide": 267,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20387,8 +20387,8 @@
      "aggregate": "min"
     },
     {
-     "label": "mix_restrict() (gcc 15)",
-     "slide": 314,
+     "label": "mix_restrict() (gcc 16)",
+     "slide": 303,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20397,8 +20397,8 @@
      "aggregate": "min"
     },
     {
-     "label": "mix_restrict() (clang 22)",
-     "slide": 285,
+     "label": "mix_restrict() (clang 23)",
+     "slide": 265,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20416,7 +20416,7 @@
    "slide_title": "Members and `this`",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 1202,
-   "note": "- Measured: `aliasing --benchmark_filter='run_gain_stage'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 10`; gcc 15 and clang 22 builds; the slide shows the fastest repetition (min CPU time)",
+   "note": "- Measured: `aliasing --benchmark_filter='run_gain_stage'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 5`; gcc 16 and clang 23 builds; the slide shows the fastest repetition (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -20443,8 +20443,8 @@
    ],
    "values": [
     {
-     "label": "run() (gcc 15)",
-     "slide": 1008,
+     "label": "run() (gcc 16)",
+     "slide": 1023,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20453,8 +20453,8 @@
      "aggregate": "min"
     },
     {
-     "label": "run() (clang 22)",
-     "slide": 241,
+     "label": "run() (clang 23)",
+     "slide": 191,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20463,8 +20463,8 @@
      "aggregate": "min"
     },
     {
-     "label": "run_local() (gcc 15)",
-     "slide": 271,
+     "label": "run_local() (gcc 16)",
+     "slide": 254,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20473,8 +20473,8 @@
      "aggregate": "min"
     },
     {
-     "label": "run_local() (clang 22)",
-     "slide": 236,
+     "label": "run_local() (clang 23)",
+     "slide": 190,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20492,7 +20492,7 @@
    "slide_title": "Globals",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 1274,
-   "note": "- Measured: `aliasing --benchmark_filter='copy_with_counter'` (4096 elements), `-O2`, `--benchmark_repetitions=11`, `taskset -c 10`; gcc 15 and clang 22 builds; the slide shows the fastest repetition (min CPU time)",
+   "note": "- Measured: `aliasing --benchmark_filter='copy_with_counter'` (4096 elements), `-O2`, `--benchmark_repetitions=11`, `taskset -c 5`; gcc 16 and clang 23 builds; the slide shows the fastest repetition (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -20519,8 +20519,8 @@
    ],
    "values": [
     {
-     "label": "Counter updated in the loop (gcc 15)",
-     "slide": 14.0,
+     "label": "Counter updated in the loop (gcc 16)",
+     "slide": 11,
      "unit": "us",
      "where": "table",
      "command": "gcc",
@@ -20529,8 +20529,8 @@
      "aggregate": "min"
     },
     {
-     "label": "Counter updated in the loop (clang 22)",
-     "slide": 15.9,
+     "label": "Counter updated in the loop (clang 23)",
+     "slide": 10.3,
      "unit": "us",
      "where": "table",
      "command": "clang",
@@ -20539,8 +20539,8 @@
      "aggregate": "min"
     },
     {
-     "label": "Counted in a local, stored once (gcc 15)",
-     "slide": 1.9,
+     "label": "Counted in a local, stored once (gcc 16)",
+     "slide": 1.3,
      "unit": "us",
      "where": "table",
      "command": "gcc",
@@ -20549,8 +20549,8 @@
      "aggregate": "min"
     },
     {
-     "label": "Counted in a local, stored once (clang 22)",
-     "slide": 1.0,
+     "label": "Counted in a local, stored once (clang 23)",
+     "slide": 1,
      "unit": "us",
      "where": "table",
      "command": "clang",
@@ -20568,7 +20568,7 @@
    "slide_title": "The type of a loop index",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 1571,
-   "note": "- Measured: `undefined_behavior --benchmark_filter='scale_tail'`, `-O3`, `--benchmark_repetitions=11`, `taskset -c 10`; gcc 15 and clang 22 builds; the slide shows the fastest repetition (min CPU time)",
+   "note": "- Measured: `undefined_behavior --benchmark_filter='scale_tail'`, `-O3`, `--benchmark_repetitions=11`, `taskset -c 5`; gcc 16 and clang 23 builds; the slide shows the fastest repetition (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -20595,8 +20595,8 @@
    ],
    "values": [
     {
-     "label": "unsigned (gcc 15)",
-     "slide": 1706,
+     "label": "unsigned (gcc 16)",
+     "slide": 1651,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20605,8 +20605,8 @@
      "aggregate": "min"
     },
     {
-     "label": "unsigned (clang 22)",
-     "slide": 338,
+     "label": "unsigned (clang 23)",
+     "slide": 283,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20615,8 +20615,8 @@
      "aggregate": "min"
     },
     {
-     "label": "int (gcc 15)",
-     "slide": 277,
+     "label": "int (gcc 16)",
+     "slide": 282,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20625,8 +20625,8 @@
      "aggregate": "min"
     },
     {
-     "label": "int (clang 22)",
-     "slide": 342,
+     "label": "int (clang 23)",
+     "slide": 276,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20635,8 +20635,8 @@
      "aggregate": "min"
     },
     {
-     "label": "std::size_t (gcc 15)",
-     "slide": 353,
+     "label": "std::size_t (gcc 16)",
+     "slide": 303,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20645,8 +20645,8 @@
      "aggregate": "min"
     },
     {
-     "label": "std::size_t (clang 22)",
-     "slide": 302,
+     "label": "std::size_t (clang 23)",
+     "slide": 277,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20664,7 +20664,7 @@
    "slide_title": "Solution: Which assumptions earn their place?",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 1828,
-   "note": "- Measured: `assumptions_solution --benchmark_filter='limit_block<.*>/4096|magnitudes_of_spectrum|ring_positions|clipped_share'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 10`, three runs; gcc 15 and clang 22 builds; the slide shows the fastest repetition of all runs (min CPU time)",
+   "note": "- Measured: `assumptions_solution --benchmark_filter='limit_block<.*>/4096|magnitudes_of_spectrum|ring_positions|clipped_share'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 5`, three runs; gcc 16 and clang 23 builds; the slide shows the fastest repetition of all runs (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -20691,8 +20691,8 @@
    ],
    "values": [
     {
-     "label": "limit(), 4096 samples, without (gcc 15)",
-     "slide": 595,
+     "label": "limit(), 4096 samples, without (gcc 16)",
+     "slide": 820,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20701,8 +20701,8 @@
      "aggregate": "min"
     },
     {
-     "label": "limit(), 4096 samples, without (clang 22)",
-     "slide": 329,
+     "label": "limit(), 4096 samples, without (clang 23)",
+     "slide": 542,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20711,8 +20711,8 @@
      "aggregate": "min"
     },
     {
-     "label": "limit(), 4096 samples, with (gcc 15)",
-     "slide": 606,
+     "label": "limit(), 4096 samples, with (gcc 16)",
+     "slide": 819,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20721,8 +20721,8 @@
      "aggregate": "min"
     },
     {
-     "label": "limit(), 4096 samples, with (clang 22)",
-     "slide": 327,
+     "label": "limit(), 4096 samples, with (clang 23)",
+     "slide": 540,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20731,8 +20731,8 @@
      "aggregate": "min"
     },
     {
-     "label": "magnitudes(), 1024 values, without (gcc 15)",
-     "slide": 913,
+     "label": "magnitudes(), 1024 values, without (gcc 16)",
+     "slide": 1241,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20741,8 +20741,8 @@
      "aggregate": "min"
     },
     {
-     "label": "magnitudes(), 1024 values, without (clang 22)",
-     "slide": 751,
+     "label": "magnitudes(), 1024 values, without (clang 23)",
+     "slide": 1242,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20751,8 +20751,8 @@
      "aggregate": "min"
     },
     {
-     "label": "magnitudes(), 1024 values, with (gcc 15)",
-     "slide": 889,
+     "label": "magnitudes(), 1024 values, with (gcc 16)",
+     "slide": 1241,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20761,8 +20761,8 @@
      "aggregate": "min"
     },
     {
-     "label": "magnitudes(), 1024 values, with (clang 22)",
-     "slide": 189,
+     "label": "magnitudes(), 1024 values, with (clang 23)",
+     "slide": 311,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20771,28 +20771,28 @@
      "aggregate": "min"
     },
     {
-     "label": "ring_position(), without (gcc 15)",
-     "slide": 4.3,
+     "label": "ring_position(), without (gcc 16)",
+     "slide": 6.1,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
-     "bench": "^ring_positions<ring_position>$",
+     "bench": "^ring_positions<ring_position_modulo>$",
      "field": "cpu_time",
      "aggregate": "min"
     },
     {
-     "label": "ring_position(), without (clang 22)",
-     "slide": 3.7,
+     "label": "ring_position(), without (clang 23)",
+     "slide": 6.1,
      "unit": "ns",
      "where": "table",
      "command": "clang",
-     "bench": "^ring_positions<ring_position>$",
+     "bench": "^ring_positions<ring_position_modulo>$",
      "field": "cpu_time",
      "aggregate": "min"
     },
     {
-     "label": "ring_position(), with (gcc 15)",
-     "slide": 4.3,
+     "label": "ring_position(), with (gcc 16)",
+     "slide": 6.1,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20801,8 +20801,8 @@
      "aggregate": "min"
     },
     {
-     "label": "ring_position(), with (clang 22)",
-     "slide": 0.4,
+     "label": "ring_position(), with (clang 23)",
+     "slide": 0.7,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20811,8 +20811,8 @@
      "aggregate": "min"
     },
     {
-     "label": "clipped_percent(), without (gcc 15)",
-     "slide": 1.5,
+     "label": "clipped_percent(), without (gcc 16)",
+     "slide": 2.1,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20821,8 +20821,8 @@
      "aggregate": "min"
     },
     {
-     "label": "clipped_percent(), without (clang 22)",
-     "slide": 1.3,
+     "label": "clipped_percent(), without (clang 23)",
+     "slide": 2.1,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20831,8 +20831,8 @@
      "aggregate": "min"
     },
     {
-     "label": "clipped_percent(), with (gcc 15)",
-     "slide": 1.6,
+     "label": "clipped_percent(), with (gcc 16)",
+     "slide": 2.1,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20841,8 +20841,8 @@
      "aggregate": "min"
     },
     {
-     "label": "clipped_percent(), with (clang 22)",
-     "slide": 1.3,
+     "label": "clipped_percent(), with (clang 23)",
+     "slide": 2.1,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20852,7 +20852,7 @@
     }
    ],
    "vague": null,
-   "comment": "ring_positions<ring_position_modulo> (the solution's rewrite) is not on this slide. The note's three runs of 11 repetitions are one run of 33 here: the fastest repetition of all of them either way. Every timing in this chapter is the fastest of 11 repetitions (min CPU time), pinned to one core (the note's taskset -c 10 is the runner's configured core)."
+   "comment": "The slide's ring_position row is the modulo without and with the assumption: ring_positions<ring_position_modulo> against ring_positions<ring_position_assumed>; ring_positions<ring_position> is the solution's mask rewrite, not on this slide. The note's three runs of 11 repetitions are one run of 33 here: the fastest repetition of all of them either way. Every timing in this chapter is the fastest of 11 repetitions (min CPU time), pinned to one core (the note's taskset -c 10 is the runner's configured core)."
   },
   {
    "id": "07-1-the-trip-count-is-not-known",
@@ -20860,7 +20860,7 @@
    "slide_title": "1. The trip count is not known",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 2152,
-   "note": "- Measured: `vectorize_reasons --benchmark_filter='find_first_over'`, `-O3 -fopenmp-simd`, `--benchmark_repetitions=11`, `taskset -c 10`; gcc 15 and clang 22 builds; the slide shows the fastest repetition (min CPU time)",
+   "note": "- Measured: `vectorize_reasons --benchmark_filter='find_first_over'`, `-O3 -fopenmp-simd`, `--benchmark_repetitions=11`, `taskset -c 5`; gcc 16 and clang 23 builds; the slide shows the fastest repetition (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -20887,8 +20887,8 @@
    ],
    "values": [
     {
-     "label": "first_over() (gcc 15)",
-     "slide": 1628,
+     "label": "first_over() (gcc 16)",
+     "slide": 1434,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20897,8 +20897,8 @@
      "aggregate": "min"
     },
     {
-     "label": "first_over() (clang 22)",
-     "slide": 1718,
+     "label": "first_over() (clang 23)",
+     "slide": 1437,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20907,8 +20907,8 @@
      "aggregate": "min"
     },
     {
-     "label": "first_over_blocks() (gcc 15)",
-     "slide": 367,
+     "label": "first_over_blocks() (gcc 16)",
+     "slide": 304,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -20917,8 +20917,8 @@
      "aggregate": "min"
     },
     {
-     "label": "first_over_blocks() (clang 22)",
-     "slide": 555,
+     "label": "first_over_blocks() (clang 23)",
+     "slide": 447,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -20936,7 +20936,7 @@
    "slide_title": "2. An iteration needs the previous one",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 2197,
-   "note": "- Measured: `vectorize_reasons --benchmark_filter='smooth_'`, `-O3 -fopenmp-simd`, `--benchmark_repetitions=11`, `taskset -c 10`; gcc 15 and clang 22 builds; the slide shows the fastest repetition (min CPU time)",
+   "note": "- Measured: `vectorize_reasons --benchmark_filter='smooth_'`, `-O3 -fopenmp-simd`, `--benchmark_repetitions=11`, `taskset -c 5`; gcc 16 and clang 23 builds; the slide shows the fastest repetition (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -20963,8 +20963,8 @@
    ],
    "values": [
     {
-     "label": "Recursive, in place (gcc 15)",
-     "slide": 10.1,
+     "label": "Recursive, in place (gcc 16)",
+     "slide": 8.4,
      "unit": "us",
      "where": "table",
      "command": "gcc",
@@ -20973,8 +20973,8 @@
      "aggregate": "min"
     },
     {
-     "label": "Recursive, in place (clang 22)",
-     "slide": 10.8,
+     "label": "Recursive, in place (clang 23)",
+     "slide": 8.4,
      "unit": "us",
      "where": "table",
      "command": "clang",
@@ -20983,8 +20983,8 @@
      "aggregate": "min"
     },
     {
-     "label": "A window over the input, to another buffer (gcc 15)",
-     "slide": 0.5,
+     "label": "A window over the input, to another buffer (gcc 16)",
+     "slide": 0.4,
      "unit": "us",
      "where": "table",
      "command": "gcc",
@@ -20993,8 +20993,8 @@
      "aggregate": "min"
     },
     {
-     "label": "A window over the input, to another buffer (clang 22)",
-     "slide": 0.6,
+     "label": "A window over the input, to another buffer (clang 23)",
+     "slide": 0.4,
      "unit": "us",
      "where": "table",
      "command": "clang",
@@ -21003,7 +21003,7 @@
      "aggregate": "min"
     },
     {
-     "label": "recursive / windowed (gcc 15)",
+     "label": "recursive / windowed (gcc 16)",
      "slide": "more than ten times",
      "unit": "x",
      "where": "text",
@@ -21014,7 +21014,7 @@
      ]
     },
     {
-     "label": "recursive / windowed (clang 22)",
+     "label": "recursive / windowed (clang 23)",
      "slide": "more than ten times",
      "unit": "x",
      "where": "text",
@@ -21034,7 +21034,7 @@
    "slide_title": "Allowing the reordering",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 2312,
-   "note": "- Measured: `vectorize_reasons --benchmark_filter='total_of_buffer'` (`total`, `total_simd`, `relaxed::total`), `-O3 -fopenmp-simd`, `--benchmark_repetitions=11`, `taskset -c 10`; gcc 15 and clang 22 builds; the slide shows the fastest repetition (min CPU time)",
+   "note": "- Measured: `vectorize_reasons --benchmark_filter='total_of_buffer'` (`total`, `total_simd`, `relaxed::total`), `-O3 -fopenmp-simd`, `--benchmark_repetitions=11`, `taskset -c 5`; gcc 16 and clang 23 builds; the slide shows the fastest repetition (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -21061,8 +21061,8 @@
    ],
    "values": [
     {
-     "label": "As written (gcc 15)",
-     "slide": 3098,
+     "label": "As written (gcc 16)",
+     "slide": 2762,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -21071,8 +21071,8 @@
      "aggregate": "min"
     },
     {
-     "label": "As written (clang 22)",
-     "slide": 3334,
+     "label": "As written (clang 23)",
+     "slide": 2766,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -21081,8 +21081,8 @@
      "aggregate": "min"
     },
     {
-     "label": "#pragma omp simd (gcc 15)",
-     "slide": 683,
+     "label": "#pragma omp simd (gcc 16)",
+     "slide": 646,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -21091,8 +21091,8 @@
      "aggregate": "min"
     },
     {
-     "label": "#pragma omp simd (clang 22)",
-     "slide": 391,
+     "label": "#pragma omp simd (clang 23)",
+     "slide": 338,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -21101,8 +21101,8 @@
      "aggregate": "min"
     },
     {
-     "label": "The three flags (gcc 15)",
-     "slide": 579,
+     "label": "The three flags (gcc 16)",
+     "slide": 645,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -21111,8 +21111,8 @@
      "aggregate": "min"
     },
     {
-     "label": "The three flags (clang 22)",
-     "slide": 407,
+     "label": "The three flags (clang 23)",
+     "slide": 337,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -21130,7 +21130,7 @@
    "slide_title": "`-fno-math-errno`",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 2375,
-   "note": "- Measured: `vectorize_reasons --benchmark_filter='magnitudes_of_spectrum'`, `-O3`, relaxed flags in `CMakeLists.txt`, `--benchmark_repetitions=11`, `taskset -c 10`; gcc 15 and clang 22 builds; the slide shows the fastest repetition (min CPU time)",
+   "note": "- Measured: `vectorize_reasons --benchmark_filter='magnitudes_of_spectrum'`, `-O3`, relaxed flags in `CMakeLists.txt`, `--benchmark_repetitions=11`, `taskset -c 5`; gcc 16 and clang 23 builds; the slide shows the fastest repetition (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -21157,8 +21157,8 @@
    ],
    "values": [
     {
-     "label": "Default (gcc 15)",
-     "slide": 3466,
+     "label": "Default (gcc 16)",
+     "slide": 4964,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -21167,8 +21167,8 @@
      "aggregate": "min"
     },
     {
-     "label": "Default (clang 22)",
-     "slide": 5797,
+     "label": "Default (clang 23)",
+     "slide": 4976,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -21177,8 +21177,8 @@
      "aggregate": "min"
     },
     {
-     "label": "-fno-math-errno and the three flags (gcc 15)",
-     "slide": 920,
+     "label": "-fno-math-errno and the three flags (gcc 16)",
+     "slide": 1241,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -21187,8 +21187,8 @@
      "aggregate": "min"
     },
     {
-     "label": "-fno-math-errno and the three flags (clang 22)",
-     "slide": 1526,
+     "label": "-fno-math-errno and the three flags (clang 23)",
+     "slide": 1243,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -21206,7 +21206,7 @@
    "slide_title": "Solution: Make it vectorize",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 2490,
-   "note": "- Measured: `loudness` and `loudness_solution --benchmark_filter='block_level'`, `-O2 -fopenmp-simd`, `--benchmark_repetitions=11`, `taskset -c 10`; gcc 15 and clang 22 builds; the slide shows the fastest repetition (min CPU time)",
+   "note": "- Measured: `loudness` and `loudness_solution --benchmark_filter='block_level'`, `-O2 -fopenmp-simd`, `--benchmark_repetitions=11`, `taskset -c 5`; gcc 16 and clang 23 builds; the slide shows the fastest repetition (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -21247,8 +21247,8 @@
    ],
    "values": [
     {
-     "label": "Starter (gcc 15)",
-     "slide": 20.6,
+     "label": "Starter (gcc 16)",
+     "slide": 14.1,
      "unit": "us",
      "where": "table",
      "command": "gcc_starter",
@@ -21257,8 +21257,8 @@
      "aggregate": "min"
     },
     {
-     "label": "Starter (clang 22)",
-     "slide": 15.7,
+     "label": "Starter (clang 23)",
+     "slide": 14.1,
      "unit": "us",
      "where": "table",
      "command": "clang_starter",
@@ -21267,8 +21267,8 @@
      "aggregate": "min"
     },
     {
-     "label": "Both reasons removed (gcc 15)",
-     "slide": 0.87,
+     "label": "Both reasons removed (gcc 16)",
+     "slide": 0.69,
      "unit": "us",
      "where": "table",
      "command": "gcc_solution",
@@ -21277,8 +21277,8 @@
      "aggregate": "min"
     },
     {
-     "label": "Both reasons removed (clang 22)",
-     "slide": 0.42,
+     "label": "Both reasons removed (clang 23)",
+     "slide": 0.39,
      "unit": "us",
      "where": "table",
      "command": "clang_solution",
@@ -21287,7 +21287,7 @@
      "aggregate": "min"
     },
     {
-     "label": "speed-up (gcc 15)",
+     "label": "speed-up (gcc 16)",
      "slide": "20 to 40 times",
      "unit": "x",
      "where": "text",
@@ -21298,7 +21298,7 @@
      ]
     },
     {
-     "label": "speed-up (clang 22)",
+     "label": "speed-up (clang 23)",
      "slide": "20 to 40 times",
      "unit": "x",
      "where": "text",
@@ -21806,7 +21806,7 @@
    "slide_title": "A newer instruction set",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 2627,
-   "note": "- Measured: `opt_levels --benchmark_filter='<O2::|<O2_avx2::|<O3_native::'`, gcc 15 and clang 22 builds, `--benchmark_repetitions=11`, `taskset -c 10`; fastest repetition (min CPU time), divided by the `-O2` one",
+   "note": "- Measured: `opt_levels --benchmark_filter='<O2::|<O2_avx2::|<O3_native::'`, gcc 16 and clang 23 builds, `--benchmark_repetitions=11`, `taskset -c 5`; fastest repetition (min CPU time), divided by the `-O2` one",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -21833,8 +21833,8 @@
    ],
    "values": [
     {
-     "label": "algorithm + lambda O2 (gcc 15) time",
-     "slide": "not shown",
+     "label": "algorithm + lambda O2 (gcc 16) time",
+     "slide": 2968,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -21843,8 +21843,8 @@
      "aggregate": "min"
     },
     {
-     "label": "algorithm + lambda O2_avx2 (gcc 15) time",
-     "slide": "not shown",
+     "label": "algorithm + lambda O2_avx2 (gcc 16) time",
+     "slide": 2982,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -21853,8 +21853,8 @@
      "aggregate": "min"
     },
     {
-     "label": "algorithm + lambda O3_native (gcc 15) time",
-     "slide": "not shown",
+     "label": "algorithm + lambda O3_native (gcc 16) time",
+     "slide": 851,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -21863,7 +21863,7 @@
      "aggregate": "min"
     },
     {
-     "label": "algorithm + lambda -march=x86-64-v3 / -O2 (gcc 15)",
+     "label": "algorithm + lambda -march=x86-64-v3 / -O2 (gcc 16)",
      "slide": 1.14,
      "unit": "x",
      "where": "table",
@@ -21874,7 +21874,7 @@
      ]
     },
     {
-     "label": "algorithm + lambda -O3 -march=native / -O2 -march=x86-64-v3 (gcc 15)",
+     "label": "algorithm + lambda -O3 -march=native / -O2 -march=x86-64-v3 (gcc 16)",
      "slide": "nothing gained (text)",
      "unit": "x",
      "where": "text",
@@ -21885,8 +21885,8 @@
      ]
     },
     {
-     "label": "float loop O2 (gcc 15) time",
-     "slide": "not shown",
+     "label": "float loop O2 (gcc 16) time",
+     "slide": 238,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -21895,8 +21895,8 @@
      "aggregate": "min"
     },
     {
-     "label": "float loop O2_avx2 (gcc 15) time",
-     "slide": "not shown",
+     "label": "float loop O2_avx2 (gcc 16) time",
+     "slide": 124,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -21905,8 +21905,8 @@
      "aggregate": "min"
     },
     {
-     "label": "float loop O3_native (gcc 15) time",
-     "slide": "not shown",
+     "label": "float loop O3_native (gcc 16) time",
+     "slide": 125,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -21915,7 +21915,7 @@
      "aggregate": "min"
     },
     {
-     "label": "float loop -march=x86-64-v3 / -O2 (gcc 15)",
+     "label": "float loop -march=x86-64-v3 / -O2 (gcc 16)",
      "slide": 0.62,
      "unit": "x",
      "where": "table",
@@ -21926,7 +21926,7 @@
      ]
     },
     {
-     "label": "float loop -O3 -march=native / -O2 -march=x86-64-v3 (gcc 15)",
+     "label": "float loop -O3 -march=native / -O2 -march=x86-64-v3 (gcc 16)",
      "slide": "nothing gained (text)",
      "unit": "x",
      "where": "text",
@@ -21937,8 +21937,8 @@
      ]
     },
     {
-     "label": "branchy text O2 (gcc 15) time",
-     "slide": "not shown",
+     "label": "branchy text O2 (gcc 16) time",
+     "slide": 2749,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -21947,8 +21947,8 @@
      "aggregate": "min"
     },
     {
-     "label": "branchy text O2_avx2 (gcc 15) time",
-     "slide": "not shown",
+     "label": "branchy text O2_avx2 (gcc 16) time",
+     "slide": 2766,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -21957,8 +21957,8 @@
      "aggregate": "min"
     },
     {
-     "label": "branchy text O3_native (gcc 15) time",
-     "slide": "not shown",
+     "label": "branchy text O3_native (gcc 16) time",
+     "slide": 2758,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -21967,7 +21967,7 @@
      "aggregate": "min"
     },
     {
-     "label": "branchy text -march=x86-64-v3 / -O2 (gcc 15)",
+     "label": "branchy text -march=x86-64-v3 / -O2 (gcc 16)",
      "slide": 1.31,
      "unit": "x",
      "where": "table",
@@ -21978,7 +21978,7 @@
      ]
     },
     {
-     "label": "branchy text -O3 -march=native / -O2 -march=x86-64-v3 (gcc 15)",
+     "label": "branchy text -O3 -march=native / -O2 -march=x86-64-v3 (gcc 16)",
      "slide": "nothing gained (text)",
      "unit": "x",
      "where": "text",
@@ -21989,8 +21989,8 @@
      ]
     },
     {
-     "label": "short loops O2 (gcc 15) time",
-     "slide": "not shown",
+     "label": "short loops O2 (gcc 16) time",
+     "slide": 4095,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -21999,8 +21999,8 @@
      "aggregate": "min"
     },
     {
-     "label": "short loops O2_avx2 (gcc 15) time",
-     "slide": "not shown",
+     "label": "short loops O2_avx2 (gcc 16) time",
+     "slide": 4185,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -22009,8 +22009,8 @@
      "aggregate": "min"
     },
     {
-     "label": "short loops O3_native (gcc 15) time",
-     "slide": "not shown",
+     "label": "short loops O3_native (gcc 16) time",
+     "slide": 2650,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -22019,7 +22019,7 @@
      "aggregate": "min"
     },
     {
-     "label": "short loops -march=x86-64-v3 / -O2 (gcc 15)",
+     "label": "short loops -march=x86-64-v3 / -O2 (gcc 16)",
      "slide": 1.08,
      "unit": "x",
      "where": "table",
@@ -22030,7 +22030,7 @@
      ]
     },
     {
-     "label": "short loops -O3 -march=native / -O2 -march=x86-64-v3 (gcc 15)",
+     "label": "short loops -O3 -march=native / -O2 -march=x86-64-v3 (gcc 16)",
      "slide": "nothing gained (text)",
      "unit": "x",
      "where": "text",
@@ -22041,8 +22041,8 @@
      ]
     },
     {
-     "label": "algorithm + lambda O2 (clang 22) time",
-     "slide": "not shown",
+     "label": "algorithm + lambda O2 (clang 23) time",
+     "slide": 1502,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22051,8 +22051,8 @@
      "aggregate": "min"
     },
     {
-     "label": "algorithm + lambda O2_avx2 (clang 22) time",
-     "slide": "not shown",
+     "label": "algorithm + lambda O2_avx2 (clang 23) time",
+     "slide": 780,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22061,8 +22061,8 @@
      "aggregate": "min"
     },
     {
-     "label": "algorithm + lambda O3_native (clang 22) time",
-     "slide": "not shown",
+     "label": "algorithm + lambda O3_native (clang 23) time",
+     "slide": 781,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22071,7 +22071,7 @@
      "aggregate": "min"
     },
     {
-     "label": "algorithm + lambda -march=x86-64-v3 / -O2 (clang 22)",
+     "label": "algorithm + lambda -march=x86-64-v3 / -O2 (clang 23)",
      "slide": 0.52,
      "unit": "x",
      "where": "table",
@@ -22082,7 +22082,7 @@
      ]
     },
     {
-     "label": "algorithm + lambda -O3 -march=native / -O2 -march=x86-64-v3 (clang 22)",
+     "label": "algorithm + lambda -O3 -march=native / -O2 -march=x86-64-v3 (clang 23)",
      "slide": "nothing gained (text)",
      "unit": "x",
      "where": "text",
@@ -22093,8 +22093,8 @@
      ]
     },
     {
-     "label": "float loop O2 (clang 22) time",
-     "slide": "not shown",
+     "label": "float loop O2 (clang 23) time",
+     "slide": 196,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22103,8 +22103,8 @@
      "aggregate": "min"
     },
     {
-     "label": "float loop O2_avx2 (clang 22) time",
-     "slide": "not shown",
+     "label": "float loop O2_avx2 (clang 23) time",
+     "slide": 111,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22113,8 +22113,8 @@
      "aggregate": "min"
     },
     {
-     "label": "float loop O3_native (clang 22) time",
-     "slide": "not shown",
+     "label": "float loop O3_native (clang 23) time",
+     "slide": 112,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22123,7 +22123,7 @@
      "aggregate": "min"
     },
     {
-     "label": "float loop -march=x86-64-v3 / -O2 (clang 22)",
+     "label": "float loop -march=x86-64-v3 / -O2 (clang 23)",
      "slide": 0.59,
      "unit": "x",
      "where": "table",
@@ -22134,7 +22134,7 @@
      ]
     },
     {
-     "label": "float loop -O3 -march=native / -O2 -march=x86-64-v3 (clang 22)",
+     "label": "float loop -O3 -march=native / -O2 -march=x86-64-v3 (clang 23)",
      "slide": "nothing gained (text)",
      "unit": "x",
      "where": "text",
@@ -22145,8 +22145,8 @@
      ]
     },
     {
-     "label": "branchy text O2 (clang 22) time",
-     "slide": "not shown",
+     "label": "branchy text O2 (clang 23) time",
+     "slide": 2265,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22155,8 +22155,8 @@
      "aggregate": "min"
     },
     {
-     "label": "branchy text O2_avx2 (clang 22) time",
-     "slide": "not shown",
+     "label": "branchy text O2_avx2 (clang 23) time",
+     "slide": 1930,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22165,8 +22165,8 @@
      "aggregate": "min"
     },
     {
-     "label": "branchy text O3_native (clang 22) time",
-     "slide": "not shown",
+     "label": "branchy text O3_native (clang 23) time",
+     "slide": 1885,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22175,7 +22175,7 @@
      "aggregate": "min"
     },
     {
-     "label": "branchy text -march=x86-64-v3 / -O2 (clang 22)",
+     "label": "branchy text -march=x86-64-v3 / -O2 (clang 23)",
      "slide": 0.88,
      "unit": "x",
      "where": "table",
@@ -22186,7 +22186,7 @@
      ]
     },
     {
-     "label": "branchy text -O3 -march=native / -O2 -march=x86-64-v3 (clang 22)",
+     "label": "branchy text -O3 -march=native / -O2 -march=x86-64-v3 (clang 23)",
      "slide": "nothing gained (text)",
      "unit": "x",
      "where": "text",
@@ -22197,8 +22197,8 @@
      ]
     },
     {
-     "label": "short loops O2 (clang 22) time",
-     "slide": "not shown",
+     "label": "short loops O2 (clang 23) time",
+     "slide": 3892,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22207,8 +22207,8 @@
      "aggregate": "min"
     },
     {
-     "label": "short loops O2_avx2 (clang 22) time",
-     "slide": "not shown",
+     "label": "short loops O2_avx2 (clang 23) time",
+     "slide": 3103,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22217,8 +22217,8 @@
      "aggregate": "min"
     },
     {
-     "label": "short loops O3_native (clang 22) time",
-     "slide": "not shown",
+     "label": "short loops O3_native (clang 23) time",
+     "slide": 3106,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22227,7 +22227,7 @@
      "aggregate": "min"
     },
     {
-     "label": "short loops -march=x86-64-v3 / -O2 (clang 22)",
+     "label": "short loops -march=x86-64-v3 / -O2 (clang 23)",
      "slide": 1.12,
      "unit": "x",
      "where": "table",
@@ -22238,7 +22238,7 @@
      ]
     },
     {
-     "label": "short loops -O3 -march=native / -O2 -march=x86-64-v3 (clang 22)",
+     "label": "short loops -O3 -march=native / -O2 -march=x86-64-v3 (clang 23)",
      "slide": "nothing gained (text)",
      "unit": "x",
      "where": "text",
@@ -22291,7 +22291,7 @@
    ],
    "values": [
     {
-     "label": "-O2 (gcc 15)",
+     "label": "-O2 (gcc 16)",
      "slide": 28,
      "unit": "ns",
      "where": "table",
@@ -22300,7 +22300,7 @@
      "aggregate": "min"
     },
     {
-     "label": "-O3 (gcc 15)",
+     "label": "-O3 (gcc 16)",
      "slide": 28.9,
      "unit": "ns",
      "where": "table",
@@ -22309,7 +22309,7 @@
      "aggregate": "min"
     },
     {
-     "label": "-O2 -flto (gcc 15)",
+     "label": "-O2 -flto (gcc 16)",
      "slide": 16.1,
      "unit": "ns",
      "where": "table",
@@ -22318,7 +22318,7 @@
      "aggregate": "min"
     },
     {
-     "label": "-O2 -flto + profile (gcc 15)",
+     "label": "-O2 -flto + profile (gcc 16)",
      "slide": 15.4,
      "unit": "ns",
      "where": "table",
@@ -22327,7 +22327,7 @@
      "aggregate": "min"
     },
     {
-     "label": "-O3 -flto + profile (gcc 15)",
+     "label": "-O3 -flto + profile (gcc 16)",
      "slide": 15.4,
      "unit": "ns",
      "where": "table",
@@ -22336,7 +22336,7 @@
      "aggregate": "min"
     },
     {
-     "label": "-O2 (clang 22)",
+     "label": "-O2 (clang 23)",
      "slide": 26.4,
      "unit": "ns",
      "where": "table",
@@ -22345,7 +22345,7 @@
      "aggregate": "min"
     },
     {
-     "label": "-O3 (clang 22)",
+     "label": "-O3 (clang 23)",
      "slide": 26.2,
      "unit": "ns",
      "where": "table",
@@ -22354,7 +22354,7 @@
      "aggregate": "min"
     },
     {
-     "label": "-O2 -flto (clang 22)",
+     "label": "-O2 -flto (clang 23)",
      "slide": 15.4,
      "unit": "ns",
      "where": "table",
@@ -22363,7 +22363,7 @@
      "aggregate": "min"
     },
     {
-     "label": "-O2 -flto + profile (clang 22)",
+     "label": "-O2 -flto + profile (clang 23)",
      "slide": 15.3,
      "unit": "ns",
      "where": "table",
@@ -22372,7 +22372,7 @@
      "aggregate": "min"
     },
     {
-     "label": "-O3 -flto + profile (clang 22)",
+     "label": "-O3 -flto + profile (clang 23)",
      "slide": 15.4,
      "unit": "ns",
      "where": "table",
@@ -22381,7 +22381,7 @@
      "aggregate": "min"
     },
     {
-     "label": "LTO speed-up (gcc 15)",
+     "label": "LTO speed-up (gcc 16)",
      "slide": 1.7,
      "unit": "x",
      "where": "text",
@@ -22401,7 +22401,7 @@
    "slide_title": "What the safety nets cost",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 2905,
-   "note": "- Measured: each `hardening_*` target, `--benchmark_filter='decode_packet'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 10`, two or three runs; gcc 15 and clang 22 builds; fastest repetition of all runs (min CPU time)",
+   "note": "- Measured: each `hardening_*` target, `--benchmark_filter='decode_packet'`, `-O2`, `--benchmark_repetitions=33`, `taskset -c 5`; gcc 16 and clang 23 builds; fastest repetition (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -22526,8 +22526,8 @@
    ],
    "values": [
     {
-     "label": "No hardening (gcc 15)",
-     "slide": 311,
+     "label": "No hardening (gcc 16)",
+     "slide": 423,
      "unit": "ns",
      "where": "table",
      "command": "gcc_none",
@@ -22536,8 +22536,8 @@
      "aggregate": "min"
     },
     {
-     "label": "-fstack-protector-strong (gcc 15)",
-     "slide": 305,
+     "label": "-fstack-protector-strong (gcc 16)",
+     "slide": 423,
      "unit": "ns",
      "where": "table",
      "command": "gcc_stack_protector",
@@ -22546,8 +22546,8 @@
      "aggregate": "min"
     },
     {
-     "label": "-D_FORTIFY_SOURCE=3 (gcc 15)",
-     "slide": 305,
+     "label": "-D_FORTIFY_SOURCE=3 (gcc 16)",
+     "slide": 423,
      "unit": "ns",
      "where": "table",
      "command": "gcc_fortify",
@@ -22556,8 +22556,8 @@
      "aggregate": "min"
     },
     {
-     "label": "-fcf-protection=full (gcc 15)",
-     "slide": 307,
+     "label": "-fcf-protection=full (gcc 16)",
+     "slide": 423,
      "unit": "ns",
      "where": "table",
      "command": "gcc_cf_protection",
@@ -22566,8 +22566,8 @@
      "aggregate": "min"
     },
     {
-     "label": "-ftrivial-auto-var-init=zero (gcc 15)",
-     "slide": 304,
+     "label": "-ftrivial-auto-var-init=zero (gcc 16)",
+     "slide": 423,
      "unit": "ns",
      "where": "table",
      "command": "gcc_auto_init",
@@ -22576,8 +22576,8 @@
      "aggregate": "min"
     },
     {
-     "label": "-D_GLIBCXX_ASSERTIONS (gcc 15)",
-     "slide": 532,
+     "label": "-D_GLIBCXX_ASSERTIONS (gcc 16)",
+     "slide": 659,
      "unit": "ns",
      "where": "table",
      "command": "gcc_assertions",
@@ -22586,8 +22586,8 @@
      "aggregate": "min"
     },
     {
-     "label": "-fsanitize=address (gcc 15)",
-     "slide": 1353,
+     "label": "-fsanitize=address (gcc 16)",
+     "slide": 1586,
      "unit": "ns",
      "where": "table",
      "command": "gcc_asan",
@@ -22596,8 +22596,8 @@
      "aggregate": "min"
     },
     {
-     "label": "-fsanitize=undefined (gcc 15)",
-     "slide": 4074,
+     "label": "-fsanitize=undefined (gcc 16)",
+     "slide": 4625,
      "unit": "ns",
      "where": "table",
      "command": "gcc_ubsan",
@@ -22606,7 +22606,7 @@
      "aggregate": "min"
     },
     {
-     "label": "_GLIBCXX_ASSERTIONS / none (gcc 15)",
+     "label": "_GLIBCXX_ASSERTIONS / none (gcc 16)",
      "slide": "1.7 times (gcc; next slide)",
      "unit": "x",
      "where": "text",
@@ -22617,7 +22617,7 @@
      ]
     },
     {
-     "label": "ubsan / none (gcc 15)",
+     "label": "ubsan / none (gcc 16)",
      "slide": "4 to 16 times (sanitizers, next slide)",
      "unit": "x",
      "where": "text",
@@ -22628,8 +22628,8 @@
      ]
     },
     {
-     "label": "No hardening (clang 22)",
-     "slide": 219,
+     "label": "No hardening (clang 23)",
+     "slide": 356,
      "unit": "ns",
      "where": "table",
      "command": "clang_none",
@@ -22638,8 +22638,8 @@
      "aggregate": "min"
     },
     {
-     "label": "-fstack-protector-strong (clang 22)",
-     "slide": 219,
+     "label": "-fstack-protector-strong (clang 23)",
+     "slide": 356,
      "unit": "ns",
      "where": "table",
      "command": "clang_stack_protector",
@@ -22648,8 +22648,8 @@
      "aggregate": "min"
     },
     {
-     "label": "-D_FORTIFY_SOURCE=3 (clang 22)",
-     "slide": 219,
+     "label": "-D_FORTIFY_SOURCE=3 (clang 23)",
+     "slide": 355,
      "unit": "ns",
      "where": "table",
      "command": "clang_fortify",
@@ -22658,8 +22658,8 @@
      "aggregate": "min"
     },
     {
-     "label": "-fcf-protection=full (clang 22)",
-     "slide": 220,
+     "label": "-fcf-protection=full (clang 23)",
+     "slide": 355,
      "unit": "ns",
      "where": "table",
      "command": "clang_cf_protection",
@@ -22668,8 +22668,8 @@
      "aggregate": "min"
     },
     {
-     "label": "-ftrivial-auto-var-init=zero (clang 22)",
-     "slide": 224,
+     "label": "-ftrivial-auto-var-init=zero (clang 23)",
+     "slide": 356,
      "unit": "ns",
      "where": "table",
      "command": "clang_auto_init",
@@ -22678,8 +22678,8 @@
      "aggregate": "min"
     },
     {
-     "label": "-D_GLIBCXX_ASSERTIONS (clang 22)",
-     "slide": 236,
+     "label": "-D_GLIBCXX_ASSERTIONS (clang 23)",
+     "slide": 374,
      "unit": "ns",
      "where": "table",
      "command": "clang_assertions",
@@ -22688,8 +22688,8 @@
      "aggregate": "min"
     },
     {
-     "label": "-fsanitize=address (clang 22)",
-     "slide": 1482,
+     "label": "-fsanitize=address (clang 23)",
+     "slide": 1300,
      "unit": "ns",
      "where": "table",
      "command": "clang_asan",
@@ -22698,8 +22698,8 @@
      "aggregate": "min"
     },
     {
-     "label": "-fsanitize=undefined (clang 22)",
-     "slide": 3433,
+     "label": "-fsanitize=undefined (clang 23)",
+     "slide": 2769,
      "unit": "ns",
      "where": "table",
      "command": "clang_ubsan",
@@ -22708,7 +22708,7 @@
      "aggregate": "min"
     },
     {
-     "label": "_GLIBCXX_ASSERTIONS / none (clang 22)",
+     "label": "_GLIBCXX_ASSERTIONS / none (clang 23)",
      "slide": "almost nothing (next slide)",
      "unit": "x",
      "where": "text",
@@ -22719,7 +22719,7 @@
      ]
     },
     {
-     "label": "ubsan / none (clang 22)",
+     "label": "ubsan / none (clang 23)",
      "slide": "4 to 16 times (sanitizers, next slide)",
      "unit": "x",
      "where": "text",
@@ -22739,7 +22739,7 @@
    "slide_title": "A table built by the compiler",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 3016,
-   "note": "- Measured: `compile_time --benchmark_filter='hex_text'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 10`; gcc 15 and clang 22 builds; the slide shows the fastest repetition (min CPU time)",
+   "note": "- Measured: `compile_time --benchmark_filter='hex_text'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 5`; gcc 16 and clang 23 builds; the slide shows the fastest repetition (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -22766,8 +22766,8 @@
    ],
    "values": [
     {
-     "label": "hex_digit() for every character (gcc 15)",
-     "slide": 3676,
+     "label": "hex_digit() for every character (gcc 16)",
+     "slide": 4345,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -22776,8 +22776,8 @@
      "aggregate": "min"
     },
     {
-     "label": "hex_digit() for every character (clang 22)",
-     "slide": 6019,
+     "label": "hex_digit() for every character (clang 23)",
+     "slide": 3621,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22786,8 +22786,8 @@
      "aggregate": "min"
     },
     {
-     "label": "A table filled on first use (gcc 15)",
-     "slide": 1042,
+     "label": "A table filled on first use (gcc 16)",
+     "slide": 1593,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -22796,8 +22796,8 @@
      "aggregate": "min"
     },
     {
-     "label": "A table filled on first use (clang 22)",
-     "slide": 2788,
+     "label": "A table filled on first use (clang 23)",
+     "slide": 1483,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22806,8 +22806,8 @@
      "aggregate": "min"
     },
     {
-     "label": "The constexpr table (gcc 15)",
-     "slide": 1119,
+     "label": "The constexpr table (gcc 16)",
+     "slide": 1424,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -22816,8 +22816,8 @@
      "aggregate": "min"
     },
     {
-     "label": "The constexpr table (clang 22)",
-     "slide": 1306,
+     "label": "The constexpr table (clang 23)",
+     "slide": 969,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22835,7 +22835,7 @@
    "slide_title": "A decision per element, or per instantiation",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 3149,
-   "note": "- Measured: `compile_time --benchmark_filter='process_'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 10`; gcc 15 and clang 22 builds; the slide shows the fastest repetition (min CPU time)",
+   "note": "- Measured: `compile_time --benchmark_filter='process_'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 5`; gcc 16 and clang 23 builds; the slide shows the fastest repetition (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -22862,8 +22862,8 @@
    ],
    "values": [
     {
-     "label": "A function pointer, called per sample (gcc 15)",
-     "slide": 3852,
+     "label": "A function pointer, called per sample (gcc 16)",
+     "slide": 4311,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -22872,8 +22872,8 @@
      "aggregate": "min"
     },
     {
-     "label": "A function pointer, called per sample (clang 22)",
-     "slide": 5688,
+     "label": "A function pointer, called per sample (clang 23)",
+     "slide": 4362,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22882,8 +22882,8 @@
      "aggregate": "min"
     },
     {
-     "label": "An enum tested inside the loop (gcc 15)",
-     "slide": 1010,
+     "label": "An enum tested inside the loop (gcc 16)",
+     "slide": 1080,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -22892,8 +22892,8 @@
      "aggregate": "min"
     },
     {
-     "label": "An enum tested inside the loop (clang 22)",
-     "slide": 296,
+     "label": "An enum tested inside the loop (clang 23)",
+     "slide": 194,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22902,8 +22902,8 @@
      "aggregate": "min"
     },
     {
-     "label": "A template parameter (gcc 15)",
-     "slide": 343,
+     "label": "A template parameter (gcc 16)",
+     "slide": 247,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -22912,8 +22912,8 @@
      "aggregate": "min"
     },
     {
-     "label": "A template parameter (clang 22)",
-     "slide": 246,
+     "label": "A template parameter (clang 23)",
+     "slide": 192,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22931,7 +22931,7 @@
    "slide_title": "When it does not matter",
    "file": "07 - Compiler optimizations/slides.md",
    "line": 3178,
-   "note": "- Measured: `compile_time --benchmark_filter='frame_crc'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 10`; gcc 15 and clang 22 builds; the slide shows the fastest repetition (min CPU time)",
+   "note": "- Measured: `compile_time --benchmark_filter='frame_crc'`, `-O2`, `--benchmark_repetitions=11`, `taskset -c 5`; gcc 16 and clang 23 builds; the slide shows the fastest repetition (min CPU time)",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -22958,8 +22958,8 @@
    ],
    "values": [
     {
-     "label": "Eight shifts per byte (gcc 15)",
-     "slide": 1472,
+     "label": "Eight shifts per byte (gcc 16)",
+     "slide": 2052,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -22968,8 +22968,8 @@
      "aggregate": "min"
     },
     {
-     "label": "Eight shifts per byte (clang 22)",
-     "slide": 2280,
+     "label": "Eight shifts per byte (clang 23)",
+     "slide": 1947,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -22978,8 +22978,8 @@
      "aggregate": "min"
     },
     {
-     "label": "A constexpr table (gcc 15)",
-     "slide": 1653,
+     "label": "A constexpr table (gcc 16)",
+     "slide": 2052,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -22988,8 +22988,8 @@
      "aggregate": "min"
     },
     {
-     "label": "A constexpr table (clang 22)",
-     "slide": 2760,
+     "label": "A constexpr table (clang 23)",
+     "slide": 1947,
      "unit": "ns",
      "where": "table",
      "command": "clang",
@@ -23152,7 +23152,7 @@
    "slide_title": "Warming up",
    "file": "08 - Tuning and trade-offs/slides.md",
    "line": 228,
-   "note": "- Measured: `taskset -c 11 warm_up`, 300 messages, median, gcc 15; a lookup in a 128 KiB table and one update",
+   "note": "- Measured: `taskset -c 5 warm_up`, 300 messages, median, gcc 16; a lookup in a 128 KiB table and one update",
    "kind": "program",
    "compilers": [
     "gcc"
@@ -23173,7 +23173,7 @@
    "values": [
     {
      "label": "back to back (hot) median",
-     "slide": 12,
+     "slide": 26,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -23181,7 +23181,7 @@
     },
     {
      "label": "after other work (cold) median",
-     "slide": 1.2,
+     "slide": 0.7,
      "unit": "us",
      "where": "table",
      "command": "gcc",
@@ -23190,7 +23190,7 @@
     },
     {
      "label": "after a dummy message (warmed) median",
-     "slide": 33,
+     "slide": 27,
      "unit": "ns",
      "where": "table",
      "command": "gcc",
@@ -24595,7 +24595,7 @@
    "slide_title": "Solution: A gate that fails only on a real regression",
    "file": "08 - Tuning and trade-offs/slides.md",
    "line": 1372,
-   "note": "- Measured: `gate/run_gate.sh perf_gate refactored 50` and the three other combinations, gcc 15, not pinned",
+   "note": "- Measured: `gate/run_gate.sh perf_gate refactored 50` and the three other combinations, gcc 16, not pinned",
    "kind": "script",
    "compilers": [
     "gcc",
@@ -24705,7 +24705,7 @@
    "values": [
     {
      "label": "perf_gate refactored",
-     "slide": 16,
+     "slide": 22,
      "unit": "runs of 50",
      "where": "table",
      "command": "gcc_perf_gate_refactored",
@@ -24721,7 +24721,7 @@
     },
     {
      "label": "perf_gate_solution refactored",
-     "slide": 1,
+     "slide": 0,
      "unit": "runs of 50",
      "where": "table",
      "command": "gcc_perf_gate_solution_refactored",
@@ -24737,7 +24737,7 @@
     },
     {
      "label": "perf_gate refactored pinned (note)",
-     "slide": 26,
+     "slide": 24,
      "unit": "runs of 50",
      "where": "text",
      "command": "gcc_perf_gate_refactored_pinned",
@@ -24745,7 +24745,7 @@
     },
     {
      "label": "perf_gate regressed pinned (note)",
-     "slide": 43,
+     "slide": 49,
      "unit": "runs of 50",
      "where": "text",
      "command": "gcc_perf_gate_regressed_pinned",
@@ -24753,7 +24753,7 @@
     },
     {
      "label": "perf_gate_solution refactored pinned (note)",
-     "slide": 2,
+     "slide": 0,
      "unit": "runs of 50",
      "where": "text",
      "command": "gcc_perf_gate_solution_refactored_pinned",
@@ -24761,7 +24761,7 @@
     },
     {
      "label": "perf_gate_solution regressed pinned (note)",
-     "slide": 49,
+     "slide": 50,
      "unit": "runs of 50",
      "where": "text",
      "command": "gcc_perf_gate_solution_regressed_pinned",
@@ -24769,7 +24769,7 @@
     },
     {
      "label": "perf_gate refactored clang (note)",
-     "slide": 24,
+     "slide": 23,
      "unit": "runs of 50",
      "where": "text",
      "command": "clang_perf_gate_refactored",
@@ -24777,7 +24777,7 @@
     },
     {
      "label": "perf_gate regressed clang (note)",
-     "slide": 49,
+     "slide": 50,
      "unit": "runs of 50",
      "where": "text",
      "command": "clang_perf_gate_regressed",
@@ -24941,7 +24941,7 @@
    "slide_title": "Solution: Run the whole loop",
    "file": "08 - Tuning and trade-offs/slides.md",
    "line": 1898,
-   "note": "- Measured: `taskset -c 11 fade_cost`: `fade()` of 512 KiB in isolation, the best of 50 calls, gcc 15 `-O2`; clang 22: 134 µs to 7.3 µs",
+   "note": "- Measured: `taskset -c 11 fade_cost`: `fade()` of 512 KiB in isolation, the best of 50 calls, gcc 16 `-O2`; clang 23: 221 µs to 11.6 µs",
    "kind": "program",
    "compilers": [
     "gcc",
@@ -24970,32 +24970,32 @@
    ],
    "values": [
     {
-     "label": "fade() as written, member (gcc 15)",
-     "slide": 134,
+     "label": "fade() as written, member (gcc 16)",
+     "slide": 219,
      "unit": "us",
      "where": "text",
      "command": "gcc",
      "regex": "member ([0-9.]+) us"
     },
     {
-     "label": "fade() through a local span (gcc 15)",
-     "slide": 7.2,
+     "label": "fade() through a local span (gcc 16)",
+     "slide": 11.7,
      "unit": "us",
      "where": "text",
      "command": "gcc",
      "regex": "span ([0-9.]+) us"
     },
     {
-     "label": "fade() as written, member (clang 22, note)",
-     "slide": 134,
+     "label": "fade() as written, member (clang 23, note)",
+     "slide": 221,
      "unit": "us",
      "where": "text",
      "command": "clang",
      "regex": "member ([0-9.]+) us"
     },
     {
-     "label": "fade() through a local span (clang 22, note)",
-     "slide": 7.3,
+     "label": "fade() through a local span (clang 23, note)",
+     "slide": 11.6,
      "unit": "us",
      "where": "text",
      "command": "clang",
@@ -25011,7 +25011,7 @@
    "slide_title": "Solution: Run the whole loop",
    "file": "08 - Tuning and trade-offs/slides.md",
    "line": 1991,
-   "note": "- Measured: `capstone/measure_passes.sh <build>/08-tuning/capstone 11 12 5 300`: gcc 15, 300 batches (60 for passes 1 and 2), the best of 5 runs for every statistic",
+   "note": "- Measured: `capstone/measure_passes.sh <build>/08-tuning/capstone 11 12 5 300`: gcc 16, 300 batches (60 for passes 1 and 2), the best of 5 runs for every statistic",
    "kind": "script",
    "compilers": [
     "gcc",
@@ -25045,7 +25045,7 @@
    "values": [
     {
      "label": "pass1 The benchmark p50 (gcc)",
-     "slide": 42,
+     "slide": 55,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -25053,7 +25053,7 @@
     },
     {
      "label": "pass1 The benchmark p99 (gcc)",
-     "slide": 59,
+     "slide": 56,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -25061,7 +25061,7 @@
     },
     {
      "label": "pass2 Built with -O2 p50 (gcc)",
-     "slide": 14,
+     "slide": 15,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -25069,7 +25069,7 @@
     },
     {
      "label": "pass2 Built with -O2 p99 (gcc)",
-     "slide": 18,
+     "slide": 16,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -25077,7 +25077,7 @@
     },
     {
      "label": "pass3 No hidden copies p50 (gcc)",
-     "slide": 11,
+     "slide": 13,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -25085,7 +25085,7 @@
     },
     {
      "label": "pass3 No hidden copies p99 (gcc)",
-     "slide": 24,
+     "slide": 14,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -25093,7 +25093,7 @@
     },
     {
      "label": "pass4 A parser that does not allocate p50 (gcc)",
-     "slide": 7.2,
+     "slide": 10.1,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -25101,7 +25101,7 @@
     },
     {
      "label": "pass4 A parser that does not allocate p99 (gcc)",
-     "slide": 15,
+     "slide": 10,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -25109,7 +25109,7 @@
     },
     {
      "label": "pass5 No strings as keys p50 (gcc)",
-     "slide": 1.9,
+     "slide": 2.5,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -25125,7 +25125,7 @@
     },
     {
      "label": "pass6 One lock per batch, no false sharing p50 (gcc)",
-     "slide": 1.4,
+     "slide": 1.5,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -25133,7 +25133,7 @@
     },
     {
      "label": "pass6 One lock per batch, no false sharing p99 (gcc)",
-     "slide": 3.8,
+     "slide": 2.9,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -25141,7 +25141,7 @@
     },
     {
      "label": "pass7 A loop the compiler can vectorize p50 (gcc)",
-     "slide": 1.2,
+     "slide": 1.3,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -25149,7 +25149,7 @@
     },
     {
      "label": "pass7 A loop the compiler can vectorize p99 (gcc)",
-     "slide": 3.0,
+     "slide": 3,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -25157,7 +25157,7 @@
     },
     {
      "label": "pass8 No IO under the lock p50 (gcc)",
-     "slide": 1.1,
+     "slide": 1.3,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -25165,7 +25165,7 @@
     },
     {
      "label": "pass8 No IO under the lock p99 (gcc)",
-     "slide": 2.0,
+     "slide": 1,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -25173,7 +25173,7 @@
     },
     {
      "label": "pass9 No unpredictable branch p50 (gcc)",
-     "slide": 0.98,
+     "slide": 1.19,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -25181,7 +25181,7 @@
     },
     {
      "label": "pass9 No unpredictable branch p99 (gcc)",
-     "slide": 1.9,
+     "slide": 1.2,
      "unit": "ms",
      "where": "table",
      "command": "gcc",
@@ -25189,7 +25189,7 @@
     },
     {
      "label": "pass1 The benchmark p50 (clang)",
-     "slide": 49,
+     "slide": 60,
      "unit": "ms",
      "where": "text",
      "command": "clang",
@@ -25197,7 +25197,7 @@
     },
     {
      "label": "pass1 The benchmark p99 (clang)",
-     "slide": 78,
+     "slide": 61,
      "unit": "ms",
      "where": "text",
      "command": "clang",
@@ -25213,7 +25213,7 @@
     },
     {
      "label": "pass2 Built with -O2 p99 (clang)",
-     "slide": 32,
+     "slide": 21,
      "unit": "ms",
      "where": "text",
      "command": "clang",
@@ -25221,7 +25221,7 @@
     },
     {
      "label": "pass3 No hidden copies p50 (clang)",
-     "slide": 16,
+     "slide": 15,
      "unit": "ms",
      "where": "text",
      "command": "clang",
@@ -25229,7 +25229,7 @@
     },
     {
      "label": "pass3 No hidden copies p99 (clang)",
-     "slide": 32,
+     "slide": 17,
      "unit": "ms",
      "where": "text",
      "command": "clang",
@@ -25237,7 +25237,7 @@
     },
     {
      "label": "pass4 A parser that does not allocate p50 (clang)",
-     "slide": 11,
+     "slide": 12,
      "unit": "ms",
      "where": "text",
      "command": "clang",
@@ -25245,7 +25245,7 @@
     },
     {
      "label": "pass4 A parser that does not allocate p99 (clang)",
-     "slide": 19,
+     "slide": 14,
      "unit": "ms",
      "where": "text",
      "command": "clang",
@@ -25253,7 +25253,7 @@
     },
     {
      "label": "pass5 No strings as keys p50 (clang)",
-     "slide": 1.7,
+     "slide": 2.4,
      "unit": "ms",
      "where": "text",
      "command": "clang",
@@ -25261,7 +25261,7 @@
     },
     {
      "label": "pass5 No strings as keys p99 (clang)",
-     "slide": 5.5,
+     "slide": 4.6,
      "unit": "ms",
      "where": "text",
      "command": "clang",
@@ -25269,7 +25269,7 @@
     },
     {
      "label": "pass6 One lock per batch, no false sharing p50 (clang)",
-     "slide": 1.4,
+     "slide": 1.6,
      "unit": "ms",
      "where": "text",
      "command": "clang",
@@ -25277,7 +25277,7 @@
     },
     {
      "label": "pass6 One lock per batch, no false sharing p99 (clang)",
-     "slide": 3.7,
+     "slide": 3.6,
      "unit": "ms",
      "where": "text",
      "command": "clang",
@@ -25285,7 +25285,7 @@
     },
     {
      "label": "pass7 A loop the compiler can vectorize p50 (clang)",
-     "slide": 1.4,
+     "slide": 1.3,
      "unit": "ms",
      "where": "text",
      "command": "clang",
@@ -25293,7 +25293,7 @@
     },
     {
      "label": "pass7 A loop the compiler can vectorize p99 (clang)",
-     "slide": 3.4,
+     "slide": 1.6,
      "unit": "ms",
      "where": "text",
      "command": "clang",
@@ -25301,7 +25301,7 @@
     },
     {
      "label": "pass8 No IO under the lock p50 (clang)",
-     "slide": 1.1,
+     "slide": 1.3,
      "unit": "ms",
      "where": "text",
      "command": "clang",
@@ -25309,7 +25309,7 @@
     },
     {
      "label": "pass8 No IO under the lock p99 (clang)",
-     "slide": 2.3,
+     "slide": 1.3,
      "unit": "ms",
      "where": "text",
      "command": "clang",
@@ -25317,7 +25317,7 @@
     },
     {
      "label": "pass9 No unpredictable branch p50 (clang)",
-     "slide": 0.98,
+     "slide": 1.18,
      "unit": "ms",
      "where": "text",
      "command": "clang",
@@ -25325,7 +25325,7 @@
     },
     {
      "label": "pass9 No unpredictable branch p99 (clang)",
-     "slide": 2.6,
+     "slide": 1.2,
      "unit": "ms",
      "where": "text",
      "command": "clang",
@@ -25376,7 +25376,7 @@
    "slide_title": "When the keys are not uniform",
    "file": "05 - Optimizing memory and IO/slides.md",
    "line": 1328,
-   "note": "- Measured: `order_book`, geometric depth with mean 4 against uniform, gcc 15 and clang 22 `-O2`",
+   "note": "- Measured: `order_book`, geometric depth with mean 4 against uniform, gcc 16 and clang 23 `-O2`, median of 5",
    "kind": "benchmark",
    "compilers": [
     "gcc",
@@ -25415,8 +25415,7 @@
   "- TODO native Ubuntu: on 2026-12-11 the `[[likely]]` penalty did not reproduce in WSL2 (0.41, 0.41, 0.42 ns at 32 768 and at 262 144 samples); re-measure before trusting the 50%",
   "- TODO native Ubuntu: re-measure; WSL2 gave 1.4 to 2.4 times near the top, 1.3 times the other way when uniform",
   "- Measured under WSL2, transparent huge pages in `madvise` mode: a guest's huge page is only as good as the host's backing",
-  "- TODO the link, run once on 2026-12-14: `Adjacent` 22.6 µs, `OwnLine` 24.4 µs, no 5.4x; settle before showing it",
-  "- Measured: Compiler Explorer benchmark pane, 2026-12-10, gcc 16.2 `-O2`, `benchmark` 1.6.2, median of 5, `cv` for the spread; a probe with the same loop and layout",
-  "- TODO: the 50x against clang's vectorized loop needs a clang 23 run on this machine (this run's clang build was gcc)"
+  "- TODO: the 50x against clang's vectorized loop needs a clang 23 run on this machine (this run's clang build was gcc)",
+  "- Measured: the link's code built here, gcc 16 `-O2`, `--benchmark_repetitions=5 --benchmark_min_time=0.1s`, median; cores 0 and 1 are P-cores"
  ]
 }

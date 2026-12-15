@@ -4,7 +4,7 @@
 // one entry. Between two real messages a real system does other work, which takes the
 // handler's data out of the caches and its branches out of the predictor.
 //
-//   hot:     the handler is called back to back
+//   hot:     the handler is called twice back to back, the second call timed
 //   cold:    other work runs between two calls
 //   warmed:  other work runs, then the handler processes a dummy message, then the real one
 //
@@ -90,7 +90,11 @@ int main(int argc, char* argv[])
     const std::uint64_t id = any_id(rng);
     const double value = 90.0 + static_cast<double>(i % 30);
 
-    for (int k = 0; k < 64; ++k) sink += static_cast<std::uint64_t>(handler.on_message(id, value));
+    // One call before the timed one, as the warmed case has its dummy: then the two differ only by
+    // the other work. A run of 16 or more calls made the timed call 26 or 125 ns at p50, depending
+    // only on the alignment of the code (2026-12-14: -fno-omit-frame-pointer or -falign-loops
+    // flipped it).
+    sink += static_cast<std::uint64_t>(handler.on_message(id, value));
     std::uint64_t start = ticks_fenced();
     sink += static_cast<std::uint64_t>(handler.on_message(id, value));
     hot.push_back(static_cast<double>(ticks_fenced() - start) * ns_per_tick);
